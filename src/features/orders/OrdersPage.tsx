@@ -1,0 +1,160 @@
+import { useId, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { findMarket } from '../../domain/commission'
+import { FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { formatAmount, formatPoints } from '../../shared/format'
+import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, yearMonthOf } from '../../shared/year-month'
+import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
+import { useSessionState } from '../../state/use-session-state'
+import { ProspectSheets } from './ProspectSheets'
+import { OrderLines } from './OrderLines'
+import { OrdersResult } from './OrdersResult'
+import { PartnerList } from './PartnerList'
+import { selectClass } from './ProductSelect'
+
+const legendClass = 'mb-2 text-xl font-semibold text-tcg-heading'
+const radioClass = 'rounded border border-tcg-primary px-3 py-2 text-sm font-semibold text-tcg-primary aria-checked:bg-tcg-primary aria-checked:text-white'
+
+/** Only the Spanish points table exists so far (Q-15): the simulation uses Spain (D-027). */
+const SPAIN = findMarket('ES')!
+
+/**
+ * Tab 4 «Simular con pedidos» (D-027, PF-06): estimate a commission from example customer orders.
+ * Two modes sharing orders and partners: a prospective partner's first statement (registration
+ * option, Founder Bonus Set, Fast Track, with/without comparison) or any month.
+ */
+export function OrdersPage() {
+  const { t, i18n } = useTranslation('calculator')
+  const locale = i18n.language
+  const founderId = useId()
+  const monthId = useId()
+  const [data, setData, reset] = useSessionState<OrdersData>(ORDERS_STORAGE_KEY, initialOrdersData, isOrdersData, isEmptyOrdersData)
+  const update = (patch: Partial<OrdersData>) => setData((current) => ({ ...current, ...patch }))
+  const [today] = useState(() => new Date())
+  const thisMonth = yearMonthOf(today)
+  const registration = parseYearMonth(data.registrationMonth) ?? thisMonth
+  const monthOptions = nextMonths(thisMonth, 13)
+  if (!monthOptions.some((m) => formatYearMonth(m) === formatYearMonth(registration))) monthOptions.unshift(registration)
+
+  const prospect = data.mode === 'prospect'
+  const starter = findStarterSet(data.modality) ?? STARTER_SETS[0]
+  const founderSet = (prospect && starter.founderSets && findFounderSet(data.founderSetId)) || null
+  const parsed = useMemo(() => parseOrdersData(data), [data])
+  const simulation = useMemo(() => simulateOrders({ orders: parsed.orders, founderSet, partners: parsed.partners }, SPAIN), [parsed, founderSet])
+  const withFastTrack = prospect && starter.fastTrack
+  const fastTrack = withFastTrack ? fastTrackMonth(1, simulation.result.level, parsed.partners.length) : null
+  const withoutFounder = useMemo(() => {
+    if (!founderSet) return null
+    const without = simulateOrders({ orders: parsed.orders, partners: parsed.partners }, SPAIN)
+    return { simulation: without, fastTrack: withFastTrack ? fastTrackMonth(1, without.result.level, parsed.partners.length) : null }
+  }, [founderSet, parsed, withFastTrack])
+  const dates = prospect ? { statement: monthLabel(locale, addMonths(registration, 1)), payDate: dayLabel(locale, addMonths(registration, 2), 14) } : null
+  const hasInput = parsed.orders.some((line) => line.quantity > 0) || parsed.partners.length > 0 || founderSet !== null
+  const money = (value: number) => formatAmount(locale, value, 'EUR')
+
+  return (
+    <div className="flex flex-col gap-6">
+      <p>{t('orders.intro', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeZone: 'UTC' }).format(new Date(POINTS_TABLE_DATE)) })}</p>
+
+      <div role="radiogroup" aria-label={t('orders.mode.label')} className="grid grid-cols-2 gap-2">
+        {ORDER_MODES.map((mode) => (
+          <button key={mode} type="button" role="radio" aria-checked={data.mode === mode} onClick={() => update({ mode })} className={radioClass}>
+            {t(`orders.mode.${mode}`)}
+          </button>
+        ))}
+      </div>
+
+      {prospect && (
+        <>
+          <fieldset className="flex min-w-0 flex-col gap-3">
+            <legend className={legendClass}>{t('orders.modality.legend')}</legend>
+            <div role="radiogroup" aria-label={t('orders.modality.legend')} className="grid gap-2 sm:grid-cols-2">
+              {STARTER_SETS.map((set) => (
+                <button key={set.id} type="button" role="radio" aria-checked={data.modality === set.id} onClick={() => update({ modality: set.id })} className={`${radioClass} flex flex-col gap-1 text-left`}>
+                  <span>
+                    {t(`orders.modality.${set.id}`)} · {money(set.price)}
+                  </span>
+                  <span className="text-xs font-normal">{t(`orders.modality.${set.id}Help`)}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          {starter.founderSets && (
+            <div className="flex flex-col gap-1">
+              <label htmlFor={founderId} className="text-sm font-semibold text-tcg-heading">
+                {t('orders.founder.label')}
+              </label>
+              <select id={founderId} value={data.founderSetId} onChange={(event) => update({ founderSetId: event.target.value })} className={selectClass}>
+                <option value="">{t('orders.founder.none')}</option>
+                {FOUNDER_SETS.map((set) => (
+                  <option key={set.id} value={set.id}>
+                    {t('orders.productOption', { name: set.name, price: money(set.price), points: formatPoints(locale, set.points) })}
+                  </option>
+                ))}
+              </select>
+              <p className="text-sm">{t('orders.founder.help')}</p>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor={monthId} className="text-sm font-semibold text-tcg-heading">
+              {t('orders.registration')}
+            </label>
+            <select id={monthId} value={formatYearMonth(registration)} onChange={(event) => update({ registrationMonth: event.target.value })} className={selectClass}>
+              {monthOptions.map((option) => (
+                <option key={formatYearMonth(option)} value={formatYearMonth(option)}>
+                  {monthLabel(locale, option)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
+      )}
+
+      <fieldset className="flex min-w-0 flex-col gap-3">
+        <legend className={legendClass}>{t(prospect ? 'orders.ordersLegendProspect' : 'orders.ordersLegendMonth')}</legend>
+        <OrderLines lines={data.orders} invalid={parsed.invalid} onChange={(orders) => update({ orders })} />
+      </fieldset>
+
+      <fieldset className="flex min-w-0 flex-col gap-3">
+        <legend className={legendClass}>{t('orders.partners.legend')}</legend>
+        <p className="text-sm">
+          {t('orders.partners.help')} {prospect && t('orders.partners.prospectHelp')}
+        </p>
+        <PartnerList partners={data.partners} market={SPAIN} onChange={(partners) => update({ partners })} />
+      </fieldset>
+
+      {hasInput && <OrdersResult simulation={simulation} market={SPAIN} fastTrack={fastTrack} dates={dates} founderSet={founderSet} withoutFounder={withoutFounder} />}
+      {prospect && starter.founderSets && !founderSet && hasInput && <p className="text-sm font-semibold">{t('orders.comparison.choose')}</p>}
+
+      {prospect && dates && (
+        <ProspectSheets
+          prospectName={data.prospectName ?? ''}
+          onProspectNameChange={(prospectName) => update({ prospectName })}
+          simulation={hasInput ? simulation : null}
+          orders={parsed.orders}
+          starter={starter}
+          founderSet={founderSet}
+          fastTrack={fastTrack}
+          withoutFounder={withoutFounder}
+          registration={monthLabel(locale, registration)}
+          dates={dates}
+          today={today}
+        />
+      )}
+
+      <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+        <li>{t('orders.notes.estimate')}</li>
+        {prospect && <li>{t('orders.notes.firstStatement')}</li>}
+        {withFastTrack && <li>{t('orders.notes.fastTrack')}</li>}
+      </ul>
+
+      {!isEmptyOrdersData(data) && (
+        <button type="button" onClick={reset} className="self-end text-sm font-semibold text-tcg-primary underline">
+          {t('orders.reset')}
+        </button>
+      )}
+    </div>
+  )
+}

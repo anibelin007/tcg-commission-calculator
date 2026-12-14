@@ -51,8 +51,9 @@ she needs for the next target level and how many points she would need for a tar
 ## Architecture Principles
 
 - `src/domain/commission/`: pure rules, no I/O, no React, no i18n. Plans as data.
-- One page, three tabs synced with the URL hash (D-019): `src/features/current/`,
-  `src/features/next-level/`, `src/features/target/`. Shared real data in `src/state/`
+- One page, four tabs synced with the URL hash (D-019, D-027): `src/features/current/`,
+  `src/features/plan/`, `src/features/target/`, `src/features/orders/` (order simulator; data in
+  `src/domain/orders/`, Spain only). Shared real data in `src/state/`
   (`usePartnerData()`); scenarios are separate and never modify it. Shared form components in
   `src/components/`. Design: `docs/architecture/three-tabs-design.md`.
 - `src/i18n/`: app-specific texts (shared setup in `tcg-ui`).

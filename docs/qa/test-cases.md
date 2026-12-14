@@ -73,6 +73,19 @@ and `src/features/target/`.
 | P-07 | Planned month December 2026 / January 2027 (D-025, BR-23) | latest joining month November 2026 / December 2026; planning the current month with a fictitious partner → too late |
 | P-05 | Tab 3: willing 600, legs 1,000 / 600 (generations 900 / 700), target 600 € | not enough (361.68 €, 238.32 € short); +225 own CT; or +1,069.28 from the legs; partners at 800 on average: 2 more (656.04 €) |
 
+## Order simulator (D-027)
+
+Spain, points table S-07, Founder Bonus Sets S-18. Tests in `src/domain/orders/`.
+
+| ID | Case | Expected |
+|---|---|---|
+| O-01 | Founder medium (139.2) + 5 × «4 pasos» (BP2-BGL, 75.70) + 5 × CAPS move (23.90) | customers 995 € / 498 points; CT 637.2 → level 2 → 243.92 € (637.2 × 29 % × 1.32); Fast Track month 1: 100 € |
+| O-02 | Same orders without Founder Bonus Set | CT 498 → level 2 → 190.63 € |
+| O-03 | O-02 + two active partners at level 1 (110 each, generation 1) | 498 × 29 % + 220 × 8 % = 162.02 points → 213.87 € |
+| O-04 | Fast Track month 1 | level 1 → 0 €; level 2 → 100 €; level 3, 0 partners → 100 €; level 3, 1 partner → 200 €; no level → out |
+| O-05 | Starting cost of O-01 (D-028) | investment 34 + 273.40 = 307.40 €; earnings 243.92 + 100 = 343.92 € → exceeds the investment by 36.52 € |
+| O-06 | Founder medium alone (D-028) | 139.2 points → level 1 → 139.2 × 19 % × 1.32 = 34.91 €; no Fast Track; final cost 307.40 − 34.91 = 272.49 € |
+
 ## Cross-plan and cross-locale checks
 
 - Same inputs ⇒ same level and points in every UI language; only the formatting changes.

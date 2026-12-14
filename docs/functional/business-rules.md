@@ -80,6 +80,19 @@ Domain IDs (language-independent, used in code): target levels `1`–`10`; plans
 - **BR-09 Activity.** Below level 1 (CT < 110) there is no commission. — *Verified rule*
   (EU-ES p. 34).
 
+### Fast Track (EU, D-027)
+
+- **BR-24 Fast Track Bonus.** Only for new partners registered with the Starterset Business
+  Booster, during 8 accounting months counted from the first statement month (M+1, BR-23).
+  Month *k* requires level *k* and max(0, *k* − 2) active direct partners (active = level 1 or
+  more; a new partner counts from her own first statement month). Missing the minimum in months
+  1–4 ends the program; months 5–8 have two wildcards. Table (EUR): level 2 + 0 partners = 100,
+  3 + 1 = 200, 4 + 2 = 2,000, 5 + 3 = 3,000, 6 + 4 = 5,000, 7 + 5 = 7,500, 8 + 6 = 10,000,
+  9 + 7 = 20,000, 10 + 8 = 30,000; reaching more than the month's minimum pays the highest row
+  whose level and partners are both reached. — *Verified rule* (EU-ES p. 17–22). Month 1 with
+  level 2 (or level 3 without partners) pays 100 € — PO confirmation 2026-12-14. Other
+  currencies (p. 17) not used yet.
+
 ### Commission (EU and MX)
 
 - **BR-10 CT commission rate**: level 1 = 19 %, level 2 = 29 %, levels 3–10 = 39 %.

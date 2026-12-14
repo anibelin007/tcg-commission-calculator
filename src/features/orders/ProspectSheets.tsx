@@ -1,0 +1,81 @@
+import { useTranslation } from 'react-i18next'
+import { findMarket } from '../../domain/commission'
+import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FounderSet, type OrderLine, type OrderSimulation, type StarterSetId } from '../../domain/orders'
+import { SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isEmptySheetContact, isSheetContact } from '../../state/sheet-contact'
+import { useRememberableState } from '../../state/use-session-state'
+import { FounderOptionsSheet } from './FounderOptionsSheet'
+import { printSheet } from './print-sheet'
+import { PrintPortal } from './PrintPortal'
+import { SheetDetails } from './SheetDetails'
+import { SimulationSheet } from './SimulationSheet'
+
+/** Only the Spanish points table exists so far (Q-15, D-027). */
+const SPAIN = findMarket('ES')!
+
+interface ProspectSheetsProps {
+  prospectName: string
+  onProspectNameChange: (name: string) => void
+  /** Null while there is nothing to simulate. */
+  simulation: OrderSimulation | null
+  orders: readonly OrderLine[]
+  starter: { id: StarterSetId; price: number; founderSets: boolean }
+  founderSet: FounderSet | null
+  fastTrack: FastTrackMonth | null
+  withoutFounder: { simulation: OrderSimulation; fastTrack: FastTrackMonth | null } | null
+  /** Planned registration month, formatted. */
+  registration: string
+  dates: { statement: string; payDate: string }
+  today: Date
+}
+
+/** PDF sheets of a prospect simulation (D-028): details form, print buttons and the A4 sheets. */
+export function ProspectSheets(props: ProspectSheetsProps) {
+  const { t } = useTranslation('calculator')
+  const { simulation, starter, founderSet, prospectName } = props
+  const contact = useRememberableState(SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isSheetContact, isEmptySheetContact)
+  const starterSheet = { name: t(`orders.modality.${starter.id}`), price: starter.price }
+  const fileName = (key: string) => [t(key), prospectName.trim()].filter(Boolean).join(' – ')
+  const header = { registration: props.registration, prospectName, contact: contact.state, today: props.today }
+
+  return (
+    <>
+      <SheetDetails
+        prospectName={prospectName}
+        onProspectNameChange={props.onProspectNameChange}
+        contact={contact.state}
+        onContactChange={contact.setState}
+        remember={contact.remember}
+        onRememberChange={contact.setRemember}
+        onPrintSimulation={simulation ? () => printSheet('simulation', fileName('orders.sheet.fileSimulation')) : null}
+        onPrintFounders={starter.founderSets ? () => printSheet('founders', fileName('orders.sheet.fileFounders')) : null}
+      />
+      {simulation && (
+        <PrintPortal kind="simulation">
+          <SimulationSheet
+            {...header}
+            simulation={simulation}
+            market={SPAIN}
+            orders={props.orders}
+            starter={starterSheet}
+            founderSet={founderSet}
+            fastTrack={props.fastTrack}
+            withoutFounder={props.withoutFounder}
+            cost={startingCost(starter.price, founderSet, simulation.result.amount + (props.fastTrack?.bonus ?? 0))}
+            dates={props.dates}
+          />
+        </PrintPortal>
+      )}
+      {starter.founderSets && (
+        <PrintPortal kind="founders">
+          <FounderOptionsSheet
+            {...header}
+            options={FOUNDER_SETS.map((set) => founderOption(set, starter.price, SPAIN))}
+            market={SPAIN}
+            starter={starterSheet}
+            selectedId={founderSet?.id ?? ''}
+          />
+        </PrintPortal>
+      )}
+    </>
+  )
+}

@@ -136,3 +136,25 @@ and its own data:
   the planner sheet wait for a server and a database.
 - Motivational messages per reached level come from the planner sheet (editable texts).
 
+
+## 8. Fourth tab: «Simular con pedidos» (D-027)
+
+One tab with two modes that share the order list and the simulated partners (switching keeps
+them), so a prospective partner can see her first statement and then «a normal month with the
+same orders»:
+
+| Mode | Inputs | Output |
+|---|---|---|
+| **Futura socia (primer mes)** | Registration option (Basic / Business Booster), Founder Bonus Set (Business Booster only), registration month, orders, active partners | Customers' revenue and points, CT (orders + Founder Bonus Set), level, estimated commission, Fast Track month 1 and total, first statement month and payment date, with / without Founder Bonus Set comparison |
+| **Un mes cualquiera** | Orders, active partners | CT, level, estimated commission |
+
+- Data: `src/domain/orders/` (points table ES, starter and Founder Bonus Sets, Fast Track table,
+  `simulateOrders` on top of the commission engine). Spain only until other points tables exist (Q-15).
+- Each simulated partner adds the own-CT minimum of her level to generation 1 (provisional).
+- The form is kept in `sessionStorage` like the other tabs; nothing leaves the browser.
+- **PDF sheets (D-028):** in «Futura socia» mode a card asks for the prospect's name or company
+  and the partner's name, phone and email (opt-in «remember on this device» for the partner's own
+  contact only) and offers «Descargar PDF de la simulación» and «Descargar comparativa de Founder
+  Bonus Sets». The sheets (`SimulationSheet`, `FounderOptionsSheet`) are rendered in a portal
+  outside `#root`, hidden on screen; `printSheet()` marks `body[data-print]` so the print styles
+  in `index.css` show only that sheet on A4, and sets the document title as the PDF file name.

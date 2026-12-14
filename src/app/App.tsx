@@ -3,6 +3,7 @@ import logo from '@anibelin007/tcg-ui/brand/tcg-logo-green.png'
 import { useTranslation } from 'react-i18next'
 import { CurrentCommissionPage } from '../features/current/CurrentCommissionPage'
 import { PlanningPage } from '../features/plan/PlanningPage'
+import { OrdersPage } from '../features/orders/OrdersPage'
 import { TargetPage } from '../features/target/TargetPage'
 import { SUPPORTED_LOCALES, isSupportedLocale, type Locale } from '../i18n/locales'
 import { PartnerDataProvider } from '../state/PartnerDataProvider'
@@ -23,9 +24,10 @@ const PAGES: Record<TabId, () => React.JSX.Element> = {
   commission: CurrentCommissionPage,
   plan: PlanningPage,
   target: TargetPage,
+  orders: OrdersPage,
 }
 
-/** Single-page app with three tabs sharing one copy of the real data (D-019). */
+/** Single-page app with four tabs sharing one copy of the real data (D-019). */
 export function App({ localePreference, initialMarketId, storage }: AppProps) {
   const { t, i18n } = useTranslation()
   const [tab] = useHashTab()

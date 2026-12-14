@@ -13,6 +13,7 @@
     "label": "Secciones de la calculadora",
     "commission": "Mi comisión actual",
     "plan": "Planificar mi meta",
-    "target": "Ingeniería inversa"
+    "target": "Ingeniería inversa",
+    "orders": "Simular con pedidos"
   }
 }

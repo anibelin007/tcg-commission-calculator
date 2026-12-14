@@ -13,6 +13,7 @@
     "label": "Calculator sections",
     "commission": "My current commission",
     "plan": "Plan my Target Level",
-    "target": "Reverse engineering"
+    "target": "Reverse engineering",
+    "orders": "Simulate with orders"
   }
 }

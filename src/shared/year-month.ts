@@ -39,3 +39,8 @@ export function nextMonths(from: YearMonth, count: number): YearMonth[] {
 export function monthLabel(locale: string, { year, month }: YearMonth): string {
   return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)))
 }
+
+/** «14 de febrero de 2027», «14 February 2027»… in the UI language. */
+export function dayLabel(locale: string, { year, month }: YearMonth, day: number): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)))
+}
