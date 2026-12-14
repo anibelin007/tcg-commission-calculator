@@ -16,18 +16,23 @@ export function SheetHeader({ title, prospectName, registration, contact, today 
   const { t, i18n } = useTranslation(['calculator', 'common'])
   const reach = [contact.phone.trim(), contact.email.trim()].filter(Boolean).join(' · ')
   return (
-    <header className="flex items-start justify-between gap-6 border-b-2 border-tcg-primary pb-3">
-      <div className="flex flex-col gap-1">
+    <header className="flex items-start justify-between gap-6 border-b-2 border-tcg-primary pb-2">
+      <div className="flex flex-col gap-0.5">
         <p className="text-[8pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('common:app.title')}</p>
-        <h1 className="text-[20pt] leading-tight">{prospectName.trim() ? t('orders.sheet.titleFor', { name: prospectName.trim() }) : title}</h1>
-        {prospectName.trim() && <p className="font-semibold text-tcg-heading">{title}</p>}
-        {registration && <p>{t('orders.sheet.registration', { month: registration })}</p>}
+        <h1 className="text-[17pt] leading-tight">{prospectName.trim() ? t('orders.sheet.titleFor', { name: prospectName.trim() }) : title}</h1>
+        <p>
+          {prospectName.trim() && <span className="font-semibold text-tcg-heading">{title}</span>}
+          {prospectName.trim() && registration && ' · '}
+          {registration && t('orders.sheet.registration', { month: registration })}
+        </p>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-1 text-right">
-        <img src={logo} alt={t('common:brand.logoAlt')} className="h-20 w-auto" />
-        {contact.name.trim() && <p className="font-semibold text-tcg-heading">{t('orders.sheet.preparedBy', { name: contact.name.trim() })}</p>}
-        {reach && <p>{reach}</p>}
-        <p>{t('orders.sheet.date', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(today) })}</p>
+      <div className="flex shrink-0 items-center gap-3 text-right">
+        <div className="flex flex-col items-end">
+          {contact.name.trim() && <p className="font-semibold text-tcg-heading">{t('orders.sheet.preparedBy', { name: contact.name.trim() })}</p>}
+          {reach && <p>{reach}</p>}
+          <p>{t('orders.sheet.date', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(today) })}</p>
+        </div>
+        <img src={logo} alt={t('common:brand.logoAlt')} className="h-14 w-auto" />
       </div>
     </header>
   )

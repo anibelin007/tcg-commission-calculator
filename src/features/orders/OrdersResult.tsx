@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import type { Market } from '../../domain/commission'
 import type { FastTrackMonth, FounderSet, OrderSimulation } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
+import { TeamDiagram } from './TeamDiagram'
 
 interface OrdersResultProps {
   simulation: OrderSimulation
@@ -35,6 +36,14 @@ export function OrdersResult({ simulation, market, fastTrack, dates, founderSet,
           <li>{t('orders.result.partners', { count: simulation.partnerPoints.length, points: points(simulation.partnerPoints.reduce((a, b) => a + b, 0)) })}</li>
         )}
       </ul>
+      {simulation.partnerPoints.length > 0 && (
+        <TeamDiagram
+          compact
+          centre={t('orders.result.you')}
+          centrePoints={t('orders.sheet.points', { points: points(simulation.ct) })}
+          partners={simulation.partnerPoints.map((value, index) => ({ label: t('orders.partners.name', { number: index + 1 }), points: t('orders.sheet.points', { points: points(value) }) }))}
+        />
+      )}
       <div className="flex flex-col gap-3 rounded bg-tcg-surface px-4 py-4">
         <p className="font-semibold text-tcg-heading">
           {t('orders.result.ct', { points: points(simulation.ct) })} · {levelText(result.level)}

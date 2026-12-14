@@ -1,16 +1,18 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { FAST_TRACK_MONTHS, FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
-import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, yearMonthOf } from '../../shared/year-month'
+import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, shortMonthLabel, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
 import { useSessionState } from '../../state/use-session-state'
 import { ProspectSheets } from './ProspectSheets'
 import { OrderLines } from './OrderLines'
 import { OrdersResult } from './OrdersResult'
 import { PartnerList } from './PartnerList'
+import { founderImage } from './product-images'
 import { selectClass } from './ProductSelect'
+import { ProductThumb } from './ProductThumb'
 
 const legendClass = 'mb-2 text-xl font-semibold text-tcg-heading'
 const radioClass = 'rounded border border-tcg-primary px-3 py-2 text-sm font-semibold text-tcg-primary aria-checked:bg-tcg-primary aria-checked:text-white'
@@ -85,14 +87,17 @@ export function OrdersPage() {
               <label htmlFor={founderId} className="text-sm font-semibold text-tcg-heading">
                 {t('orders.founder.label')}
               </label>
-              <select id={founderId} value={data.founderSetId} onChange={(event) => update({ founderSetId: event.target.value })} className={selectClass}>
-                <option value="">{t('orders.founder.none')}</option>
-                {FOUNDER_SETS.map((set) => (
-                  <option key={set.id} value={set.id}>
-                    {t('orders.productOption', { name: set.name, price: money(set.price), points: formatPoints(locale, set.points) })}
-                  </option>
-                ))}
-              </select>
+              <div className="flex items-center gap-3">
+                {founderSet && <ProductThumb src={founderImage(founderSet.id)} name={founderSet.name} className="h-14 w-20" />}
+                <select id={founderId} value={data.founderSetId} onChange={(event) => update({ founderSetId: event.target.value })} className={selectClass}>
+                  <option value="">{t('orders.founder.none')}</option>
+                  {FOUNDER_SETS.map((set) => (
+                    <option key={set.id} value={set.id}>
+                      {t('orders.productOption', { name: set.name, price: money(set.price), points: formatPoints(locale, set.points) })}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <p className="text-sm">{t('orders.founder.help')}</p>
             </div>
           )}
@@ -137,9 +142,9 @@ export function OrdersPage() {
           starter={starter}
           founderSet={founderSet}
           fastTrack={fastTrack}
-          withoutFounder={withoutFounder}
           registration={monthLabel(locale, registration)}
           dates={dates}
+          fastTrackMonths={nextMonths(addMonths(registration, 1), FAST_TRACK_MONTHS).map((month) => shortMonthLabel(locale, month))}
           today={today}
         />
       )}

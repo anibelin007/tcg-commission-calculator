@@ -44,3 +44,8 @@ export function monthLabel(locale: string, { year, month }: YearMonth): string {
 export function dayLabel(locale: string, { year, month }: YearMonth, day: number): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)))
 }
+
+/** «ene 27», «Jan 27»… in the UI language: compact month for tables. */
+export function shortMonthLabel(locale: string, { year, month }: YearMonth): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)))
+}
