@@ -30,7 +30,7 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
   const columns = ['set', 'price', 'points', 'level', 'investment', 'commission', 'finalCost'] as const
 
   return (
-    <article className="flex flex-col gap-4 text-[9.5pt] leading-snug">
+    <article className="flex flex-col gap-5 text-[9.5pt] leading-snug">
       <SheetHeader title={t('orders.sheet.foundersTitle')} prospectName={prospectName} registration={registration} contact={contact} today={today} />
       <p>{t('orders.sheet.foundersIntro', { starter: starter.name, price: money(starter.price) })}</p>
       <table className="w-full border-collapse text-left tabular-nums">
@@ -66,7 +66,7 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
         <li>{t('orders.sheet.foundersFormula', { starter: starter.name })}</li>
         <li>{t('orders.sheet.foundersMore')}</li>
       </ul>
-      <SheetFooter notes={[t('orders.sheet.firstStatementNote'), t('orders.sheet.factor', { value: money(market.pointsFactor) })]} />
+      <SheetFooter factor={money(market.pointsFactor)} />
     </article>
   )
 }

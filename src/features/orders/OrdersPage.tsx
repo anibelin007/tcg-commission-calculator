@@ -1,9 +1,9 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { FAST_TRACK_MONTHS, FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
-import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, yearMonthOf } from '../../shared/year-month'
+import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, shortMonthLabel, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
 import { useSessionState } from '../../state/use-session-state'
 import { ProspectSheets } from './ProspectSheets'
@@ -142,9 +142,9 @@ export function OrdersPage() {
           starter={starter}
           founderSet={founderSet}
           fastTrack={fastTrack}
-          withoutFounder={withoutFounder}
           registration={monthLabel(locale, registration)}
           dates={dates}
+          fastTrackMonths={nextMonths(addMonths(registration, 1), FAST_TRACK_MONTHS).map((month) => shortMonthLabel(locale, month))}
           today={today}
         />
       )}

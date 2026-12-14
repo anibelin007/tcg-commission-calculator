@@ -10,7 +10,6 @@ describe('product images (D-029)', () => {
 
   it('shows the single product for a set of 3', () => {
     expect(productImage('CDG3')).toBe(productImage('CDG'))
-    expect(productImage('CFV3')).toBe(productImage('CFV'))
   })
 
   it('illustrates the fresh & beautiful light and rich Founder Bonus Sets with the skin care set', () => {

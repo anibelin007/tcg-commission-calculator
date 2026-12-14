@@ -10,13 +10,15 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (22)
+## Available (21)
 
-`BAC`, `BCL`, `BDB`, `BFB`, `BGL`, `BHB`, `BHC`, `BML`, `BP1`, `BP3`, `BRM`, `CDG`, `CFV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
+`BAC`, `BCL`, `BDB`, `BFB`, `BGL`, `BHB`, `BHC`, `BML`, `BP1`, `BP3`, `BRM`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
 
-## Missing (93)
+## Missing (94)
 
 **Priority** (most used in simulations): `BCE` FRESH cream light, `BCM` FRESH cream rich, `BGS` FRESH toner pure, `BHS` FRESH hydro serum, `BP1-BGL` FRESH skin care set light - alternative toner, `BP2` FRESH skin care set medium, `BP2-BGL` FRESH skin care set medium - alternative toner, `BP3-BGS` FRESH skin care set rich - alternative toner, `BSA` FRESH anti wrinkle serum, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
+
+Photo received but product missing from the points table: «CAPS fem meno» (not the same as `CFV` CAPS fem); waiting for its price and points.
 
 Founder Bonus Sets without a photo: fresh & beautiful medium, BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
@@ -109,6 +111,7 @@ Founder Bonus Sets without a photo: fresh & beautiful medium, BEAUTY ESSENTIALS,
 | `CBI` | BEYOND biotic |
 | `CBI-WPC` | RINGANA happy gut duo |
 | `CCB` | CAPS cerebro |
+| `CFV` | CAPS fem |
 | `CIV` | CAPS immu |
 | `CMO` | CAPS moodoo |
 | `CMV` | CAPS mascu |

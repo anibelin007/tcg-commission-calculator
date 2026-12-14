@@ -19,6 +19,7 @@ const header = {
   contact: { name: 'Socia Ejemplo', phone: '600 000 000', email: 'socia@example.com' },
   today: new Date('2026-12-14T12:00:00Z'),
 }
+const months = ['ene 27', 'feb 27', 'mar 27', 'abr 27', 'may 27', 'jun 27', 'jul 27', 'ago 27']
 const starter = { name: 'Starter set Business Booster', price: 34 }
 
 async function render(element: React.JSX.Element) {
@@ -39,20 +40,21 @@ describe('PDF sheets (D-028, D-029)', () => {
         starter={starter}
         founderSet={medium}
         fastTrack={fastTrack}
-        withoutFounder={null}
         cost={startingCost(34, medium, simulation.result.amount + fastTrack.bonus)}
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
+        fastTrackMonths={months}
       />,
     )
     expect(html).toContain('Simulación para Empresa Ejemplo')
     expect(html).toContain('Preparada por Socia Ejemplo')
     expect(html).toContain('600 000 000 · socia@example.com')
-    expect(html).toContain('Primera liquidación: enero de 2027')
+    expect(html).toContain('Primer mes contable: enero de 2027')
     expect(html).toContain('5 × FRESH skin care set medium - alternative toner')
     expect(html).toContain('637,2')
     expect(html).toContain('343,92 €')
     expect(html).toContain('Por encima de la inversión inicial')
-    expect(html).toContain('cubriría toda la inversión inicial de 307,40 € y la superaría en 36,52 €')
+    expect(html).toContain('36,52 €')
+    expect(html).toContain('Mes 1 (ene 27): meta 2 con 0 socias activas → 100,00 €')
     expect(html).toContain('no es una promesa de ingresos')
     // Neutral tone (PO, 2026-12-14): the sheet never addresses the reader as «tú».
     expect(html).not.toMatch(/\b(tu|tus|te|Tu|Tus)\b/)
@@ -70,15 +72,17 @@ describe('PDF sheets (D-028, D-029)', () => {
         starter={starter}
         founderSet={null}
         fastTrack={fastTrackMonth(1, simulation.result.level, 2)}
-        withoutFounder={null}
         cost={startingCost(34, null, simulation.result.amount)}
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
+        fastTrackMonths={months}
       />,
     )
     expect(html).toContain('Nueva socia')
     expect(html).toContain('Socia 2')
     expect(html).toContain('385 puntos')
-    expect(html).toContain('escalón alcanzado')
+    expect(html).toContain('Mes contable')
+    expect(html).toContain('ago 27')
+    expect(html).toContain('Meta mínima')
   })
 
   it('O-06: the comparison sheet lists every Founder Bonus Set with its final cost', async () => {

@@ -161,5 +161,5 @@ same orders»:
 - **Photos and graphic sheets (D-029):** `product-images.ts` maps a product id to its photo in
   `src/assets/products/` (multi-packs and two Founder Bonus Sets through aliases); `ProductThumb`
   shows the photo or a name tile; `TeamDiagram` draws the new partner in the centre and her active
-  direct partners around her (tab result and sheet). The simulation sheet prints on its own named
-  page, A4 landscape; the comparison sheet stays A4 portrait. Sheet texts use a neutral tone.
+  direct partners around her (tab result and sheet). Both sheets print on A4 portrait, one page each, with
+  a neutral tone and a two-line footer.

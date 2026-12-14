@@ -24,11 +24,4 @@
   body[data-print='founders'] .print-sheet[data-sheet='founders'] {
     display: block;
   }
-  /* The simulation is laid out in landscape, like the team's handout (D-029). */
-  @page simulation {
-    size: A4 landscape;
-  }
-  .print-sheet[data-sheet='simulation'] {
-    page: simulation;
-  }
 }

@@ -21,10 +21,11 @@ interface ProspectSheetsProps {
   starter: { id: StarterSetId; price: number; founderSets: boolean }
   founderSet: FounderSet | null
   fastTrack: FastTrackMonth | null
-  withoutFounder: { simulation: OrderSimulation; fastTrack: FastTrackMonth | null } | null
   /** Planned registration month, formatted. */
   registration: string
   dates: { statement: string; payDate: string }
+  /** The 8 Fast Track accounting months from the first statement, formatted short. */
+  fastTrackMonths: readonly string[]
   today: Date
 }
 
@@ -59,9 +60,9 @@ export function ProspectSheets(props: ProspectSheetsProps) {
             starter={starterSheet}
             founderSet={founderSet}
             fastTrack={props.fastTrack}
-            withoutFounder={props.withoutFounder}
             cost={startingCost(starter.price, founderSet, simulation.result.amount + (props.fastTrack?.bonus ?? 0))}
             dates={props.dates}
+            fastTrackMonths={props.fastTrackMonths}
           />
         </PrintPortal>
       )}
