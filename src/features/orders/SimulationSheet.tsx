@@ -15,6 +15,7 @@ import { formatAmount, formatPoints, formatRate } from '../../shared/format'
 import type { SheetContact } from '../../state/sheet-contact'
 import { founderImage, productImage } from './product-images'
 import { ProductThumb } from './ProductThumb'
+import { scenarioParts } from './scenario'
 import { SheetFooter } from './SheetFooter'
 import { SheetHeader } from './SheetHeader'
 import { TeamDiagram } from './TeamDiagram'
@@ -41,7 +42,7 @@ const headBase = 'border border-tcg-border px-2 py-1 text-center text-[8pt] font
 const head = `${headBase} bg-tcg-surface-strong`
 const cell = 'border border-tcg-border px-2 py-1'
 const rowHead = `${cell} text-left font-semibold text-tcg-heading`
-const tight = 'border border-tcg-border px-2 leading-tight'
+const tight = 'border border-tcg-border px-2 text-[8pt] leading-tight'
 const MONTHS = Array.from({ length: FAST_TRACK_MONTHS }, (_, index) => index + 1)
 
 /**
@@ -67,14 +68,25 @@ export function SimulationSheet(props: SimulationSheetProps) {
   const teamRows = result.generations.filter((generation) => generation.volume > 0)
   const hasTeam = simulation.partnerPoints.length > 0
   const centre = props.prospectName.trim() || t('orders.sheet.newPartner')
+  const scenario = scenarioParts((key, options) => t(key, options), {
+    starter: starter.name,
+    founderSetName: founderSet?.name ?? null,
+    sales: simulation.customerRevenue > 0 ? money(simulation.customerRevenue) : null,
+    activePartners: simulation.partnerPoints.length,
+  })
 
   return (
-    <article className="flex flex-col gap-3.5 text-[9pt] leading-snug">
+    <article className="flex flex-col gap-3 text-[9pt] leading-snug">
       <SheetHeader title={t('orders.sheet.title')} prospectName={props.prospectName} registration={props.registration} contact={props.contact} today={props.today} />
+
+      <section className="rounded border-l-4 border-tcg-primary bg-tcg-surface px-4 py-1.5">
+        <h2 className="text-[8pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('orders.sheet.scenarioTitle')}</h2>
+        <p className="text-[10.5pt] font-semibold text-tcg-heading">{scenario.join(' · ')}</p>
+        <p className="text-[8pt]">{t('orders.sheet.firstMonthHelp', { payDate: props.dates.payDate })}</p>
+      </section>
 
       <section>
         <h2 className={sectionTitle}>{t('orders.sheet.firstMonth', { statement: props.dates.statement })}</h2>
-        <p className="-mt-1 mb-2">{t('orders.sheet.firstMonthHelp', { payDate: props.dates.payDate })}</p>
         <table className="w-full table-fixed border-collapse tabular-nums">
           <thead>
             <tr>
@@ -89,23 +101,20 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 <div className="flex flex-col items-center gap-1 text-center">
                   {founderSet ? (
                     <>
-                      <ProductThumb src={founderImage(founderSet.id)} name={founderSet.name} className="h-20 w-32" />
+                      <ProductThumb src={founderImage(founderSet.id)} name={founderSet.name} className="h-16 w-28" />
                       <span className="italic">{founderSet.name}</span>
                       <span className="font-semibold">{money(founderSet.price)}</span>
                     </>
                   ) : (
                     <span className="italic">{t('orders.founder.none')}</span>
                   )}
-                  <span className="text-[8pt]">
-                    {starter.name} · {money(starter.price)}
-                  </span>
                 </div>
               </td>
               <td className={`${cell} py-2`}>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
                   {lines.map(({ product, quantity }, index) => (
                     <li key={`${product.id}-${index}`} className="flex items-center gap-2">
-                      <ProductThumb src={productImage(product.id)} name={product.name} className="size-14" />
+                      <ProductThumb src={productImage(product.id)} name={product.name} className="size-12" />
                       <span className="flex flex-col">
                         <span className="font-semibold text-tcg-heading">{t('orders.sheet.lineCaption', { quantity, name: product.name })}</span>
                         <span>{pointsText(Math.round(product.points * quantity * 100) / 100)}</span>
@@ -116,7 +125,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 {lines.length === 0 && <span className="italic">—</span>}
               </td>
               <td rowSpan={2} className={`${cell} bg-tcg-surface text-center align-middle`}>
-                <span className="block text-[18pt] font-semibold text-tcg-primary">{points(simulation.ct)}</span>
+                <span className="block text-[16pt] font-semibold text-tcg-primary">{points(simulation.ct)}</span>
                 <span className="block">{t('orders.sheet.pointsUnit')}</span>
                 <span className="mt-2 inline-block rounded bg-tcg-heading px-2 py-0.5 font-semibold text-white">{levelText(result.level)}</span>
               </td>
@@ -217,7 +226,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
             </tbody>
           </table>
 
-          <div className="mt-3 grid grid-cols-[1fr_1fr] items-start gap-6">
+          <div className="mt-2 grid grid-cols-[1fr_1fr] items-start gap-6">
             <table className="w-full border-collapse text-center tabular-nums">
               <thead>
                 <tr>

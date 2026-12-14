@@ -367,13 +367,21 @@
       "finalCostRow": "Endkosten der Startprodukte",
       "surplusRow": "Über der Anfangsinvestition",
       "ftOut": "Ohne Zielstufe 1 in der ersten Abrechnung endet der Fast Track.",
-      "firstMonthHelp": "Einstiegsmonat + Folgemonat. Auszahlung spätestens am {{payDate}}.",
+      "firstMonthHelp": "Erster Abrechnungsmonat = Einstiegsmonat + Folgemonat. Auszahlung spätestens am {{payDate}}.",
       "ftMonth": "Abrechnungsmonat",
       "ftMinLevel": "Mindest-Zielstufe",
       "ftSummary_one": "Monat 1 ({{month}}): Zielstufe {{level}} mit {{count}} aktiven Partnerin → {{amount}}",
       "ftSummary_other": "Monat 1 ({{month}}): Zielstufe {{level}} mit {{count}} aktiven Partnerinnen → {{amount}}",
       "source": "Spanische Punktetabelle vom {{date}} · 1 Punkt = {{value}}",
-      "disclaimer": "Fiktives, geschätztes Beispiel, kein Einkommensversprechen: Maßgeblich ist die offizielle Abrechnung von RINGANA. Inoffizielles Tool des TCG-Teams."
+      "disclaimer": "Fiktives, geschätztes Beispiel, kein Einkommensversprechen: Maßgeblich ist die offizielle Abrechnung von RINGANA. Inoffizielles Tool des TCG-Teams.",
+      "scenarioTitle": "Simuliertes Szenario",
+      "scenarioStart": "Einstieg mit {{starter}}",
+      "scenarioStartFounder": "Einstieg mit {{starter}} + {{founder}}",
+      "scenarioSales": "Verkäufe an Kundinnen für {{amount}}",
+      "scenarioNoSales": "keine Verkäufe an Kundinnen",
+      "scenarioNoPartners": "keine aktiven Partnerinnen",
+      "scenarioPartners_one": "{{count}} aktive direkte Partnerin",
+      "scenarioPartners_other": "{{count}} aktive direkte Partnerinnen"
     },
     "quickAdd": "Schnell hinzufügen",
     "quickAddItem": "{{name}} hinzufügen"

@@ -367,13 +367,21 @@
       "finalCostRow": "Final cost of the starting products",
       "surplusRow": "Above the initial investment",
       "ftOut": "Without target level 1 in the first statement, the partner leaves the Fast Track.",
-      "firstMonthHelp": "Registration month + following month. Paid by {{payDate}} at the latest.",
+      "firstMonthHelp": "First accounting month = registration month + following month. Paid by {{payDate}} at the latest.",
       "ftMonth": "Accounting month",
       "ftMinLevel": "Minimum level",
       "ftSummary_one": "Month 1 ({{month}}): level {{level}} with {{count}} active partner → {{amount}}",
       "ftSummary_other": "Month 1 ({{month}}): level {{level}} with {{count}} active partners → {{amount}}",
       "source": "Spanish points table of {{date}} · 1 point = {{value}}",
-      "disclaimer": "Fictitious, estimated example, not a promise of earnings: the official statement is RINGANA's. Unofficial tool of the TCG team."
+      "disclaimer": "Fictitious, estimated example, not a promise of earnings: the official statement is RINGANA's. Unofficial tool of the TCG team.",
+      "scenarioTitle": "Simulated scenario",
+      "scenarioStart": "Registration with {{starter}}",
+      "scenarioStartFounder": "Registration with {{starter}} + {{founder}}",
+      "scenarioSales": "customer sales of {{amount}}",
+      "scenarioNoSales": "no customer sales",
+      "scenarioNoPartners": "no active partners",
+      "scenarioPartners_one": "{{count}} active direct partner",
+      "scenarioPartners_other": "{{count}} active direct partners"
     },
     "quickAdd": "Quick add",
     "quickAddItem": "Add {{name}}"

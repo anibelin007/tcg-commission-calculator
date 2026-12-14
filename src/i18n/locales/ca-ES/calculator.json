@@ -367,13 +367,21 @@
       "finalCostRow": "Cost final dels productes d'inici",
       "surplusRow": "Per sobre de la inversió inicial",
       "ftOut": "Sense arribar a la meta 1 en la primera liquidació se surt del Fast Track.",
-      "firstMonthHelp": "Mes d'alta + mes següent. Pagament com a molt tard el {{payDate}}.",
+      "firstMonthHelp": "Primer mes comptable = mes d'alta + mes següent. Pagament com a molt tard el {{payDate}}.",
       "ftMonth": "Mes comptable",
       "ftMinLevel": "Meta mínima",
       "ftSummary_one": "Mes 1 ({{month}}): meta {{level}} amb {{count}} sòcia activa → {{amount}}",
       "ftSummary_other": "Mes 1 ({{month}}): meta {{level}} amb {{count}} sòcies actives → {{amount}}",
       "source": "Taula de punts d'Espanya del {{date}} · 1 punt = {{value}}",
-      "disclaimer": "Exemple fictici i estimat, no és una promesa d'ingressos: la liquidació oficial és la de RINGANA. Eina no oficial de l'equip TCG."
+      "disclaimer": "Exemple fictici i estimat, no és una promesa d'ingressos: la liquidació oficial és la de RINGANA. Eina no oficial de l'equip TCG.",
+      "scenarioTitle": "Escenari simulat",
+      "scenarioStart": "Alta amb {{starter}}",
+      "scenarioStartFounder": "Alta amb {{starter}} + {{founder}}",
+      "scenarioSales": "vendes a clientes per {{amount}}",
+      "scenarioNoSales": "sense vendes a clientes",
+      "scenarioNoPartners": "sense sòcies actives",
+      "scenarioPartners_one": "{{count}} sòcia directa activa",
+      "scenarioPartners_other": "{{count}} sòcies directes actives"
     },
     "quickAdd": "Afegeix ràpidament",
     "quickAddItem": "Afegeix {{name}}"

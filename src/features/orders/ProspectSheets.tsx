@@ -6,6 +6,7 @@ import { useRememberableState } from '../../state/use-session-state'
 import { FounderOptionsSheet } from './FounderOptionsSheet'
 import { printSheet } from './print-sheet'
 import { PrintPortal } from './PrintPortal'
+import { partnersPart } from './scenario'
 import { SheetDetails } from './SheetDetails'
 import { SimulationSheet } from './SimulationSheet'
 
@@ -35,7 +36,10 @@ export function ProspectSheets(props: ProspectSheetsProps) {
   const { simulation, starter, founderSet, prospectName } = props
   const contact = useRememberableState(SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isSheetContact, isEmptySheetContact)
   const starterSheet = { name: t(`orders.modality.${starter.id}`), price: starter.price }
-  const fileName = (key: string) => [t(key), prospectName.trim()].filter(Boolean).join(' – ')
+  const fileName = (key: string, ...extra: string[]) => [t(key), prospectName.trim(), ...extra].filter(Boolean).join(' – ')
+  // The founder set and the partners tell apart several simulations for the same person.
+  const simulationFile = () =>
+    fileName('orders.sheet.fileSimulation', founderSet?.name.replace(/^Founder Bonus /, '') ?? '', partnersPart((key, options) => t(key, options), simulation?.partnerPoints.length ?? 0))
   const header = { registration: props.registration, prospectName, contact: contact.state, today: props.today }
 
   return (
@@ -47,7 +51,7 @@ export function ProspectSheets(props: ProspectSheetsProps) {
         onContactChange={contact.setState}
         remember={contact.remember}
         onRememberChange={contact.setRemember}
-        onPrintSimulation={simulation ? () => printSheet('simulation', fileName('orders.sheet.fileSimulation')) : null}
+        onPrintSimulation={simulation ? () => printSheet('simulation', simulationFile()) : null}
         onPrintFounders={starter.founderSets ? () => printSheet('founders', fileName('orders.sheet.fileFounders')) : null}
       />
       {simulation && (

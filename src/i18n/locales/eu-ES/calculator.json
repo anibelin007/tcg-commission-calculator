@@ -367,13 +367,21 @@
       "finalCostRow": "Hasierako produktuen azken kostua",
       "surplusRow": "Hasierako inbertsiotik gora",
       "ftOut": "Lehen likidazioan 1. helburura iritsi gabe, Fast Track-etik ateratzen da.",
-      "firstMonthHelp": "Alta-hilabetea + hurrengo hilabetea. Ordainketa, beranduenez, {{payDate}}.",
+      "firstMonthHelp": "Lehen kontu-hilabetea = alta-hilabetea + hurrengo hilabetea. Ordainketa, beranduenez, {{payDate}}.",
       "ftMonth": "Kontu-hilabetea",
       "ftMinLevel": "Gutxieneko helburua",
       "ftSummary_one": "1. hilabetea ({{month}}): {{level}}. helburua, bazkide aktibo {{count}}ekin → {{amount}}",
       "ftSummary_other": "1. hilabetea ({{month}}): {{level}}. helburua, {{count}} bazkide aktiborekin → {{amount}}",
       "source": "Espainiako puntu-taula ({{date}}) · 1 puntu = {{value}}",
-      "disclaimer": "Adibide fiktizio eta estimatua, ez da diru-sarreren promesa: likidazio ofiziala RINGANArena da. TCG taldearen tresna ez-ofiziala."
+      "disclaimer": "Adibide fiktizio eta estimatua, ez da diru-sarreren promesa: likidazio ofiziala RINGANArena da. TCG taldearen tresna ez-ofiziala.",
+      "scenarioTitle": "Simulatutako egoera",
+      "scenarioStart": "Alta {{starter}}-ekin",
+      "scenarioStartFounder": "Alta {{starter}} + {{founder}}-ekin",
+      "scenarioSales": "bezeroei salmentak: {{amount}}",
+      "scenarioNoSales": "bezeroei salmentarik gabe",
+      "scenarioNoPartners": "bazkide aktiborik gabe",
+      "scenarioPartners_one": "zuzeneko bazkide aktibo {{count}}",
+      "scenarioPartners_other": "{{count}} zuzeneko bazkide aktibo"
     },
     "quickAdd": "Gehitu azkar",
     "quickAddItem": "Gehitu {{name}}"

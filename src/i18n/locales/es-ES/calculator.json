@@ -367,13 +367,21 @@
       "finalCostRow": "Coste final de los productos de inicio",
       "surplusRow": "Por encima de la inversión inicial",
       "ftOut": "Sin llegar a meta 1 en la primera liquidación se sale del Fast Track.",
-      "firstMonthHelp": "Mes de alta + mes siguiente. Pago como muy tarde el {{payDate}}.",
+      "firstMonthHelp": "Primer mes contable = mes de alta + mes siguiente. Pago como muy tarde el {{payDate}}.",
       "ftMonth": "Mes contable",
       "ftMinLevel": "Meta mínima",
       "ftSummary_one": "Mes 1 ({{month}}): meta {{level}} con {{count}} socia activa → {{amount}}",
       "ftSummary_other": "Mes 1 ({{month}}): meta {{level}} con {{count}} socias activas → {{amount}}",
       "source": "Tabla de puntos de España del {{date}} · 1 punto = {{value}}",
-      "disclaimer": "Ejemplo ficticio y estimado, no es una promesa de ingresos: la liquidación oficial es la de RINGANA. Herramienta no oficial del equipo TCG."
+      "disclaimer": "Ejemplo ficticio y estimado, no es una promesa de ingresos: la liquidación oficial es la de RINGANA. Herramienta no oficial del equipo TCG.",
+      "scenarioTitle": "Escenario simulado",
+      "scenarioStart": "Alta con {{starter}}",
+      "scenarioStartFounder": "Alta con {{starter}} + {{founder}}",
+      "scenarioSales": "ventas a clientas por {{amount}}",
+      "scenarioNoSales": "sin ventas a clientas",
+      "scenarioNoPartners": "sin socias activas",
+      "scenarioPartners_one": "{{count}} socia directa activa",
+      "scenarioPartners_other": "{{count}} socias directas activas"
     },
     "quickAdd": "Añadir rápido",
     "quickAddItem": "Añadir {{name}}"

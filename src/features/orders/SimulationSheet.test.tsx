@@ -48,6 +48,7 @@ describe('PDF sheets (D-028, D-029)', () => {
     expect(html).toContain('Simulación para Empresa Ejemplo')
     expect(html).toContain('Preparada por Socia Ejemplo')
     expect(html).toContain('600 000 000 · socia@example.com')
+    expect(html).toContain('Alta con Starter set Business Booster + Founder Bonus fresh & beautiful medium · ventas a clientas por 995,00 € · sin socias activas')
     expect(html).toContain('Primer mes contable: enero de 2027')
     expect(html).toContain('5 × FRESH skin care set medium - alternative toner')
     expect(html).toContain('637,2')
@@ -77,6 +78,7 @@ describe('PDF sheets (D-028, D-029)', () => {
         fastTrackMonths={months}
       />,
     )
+    expect(html).toContain('Alta con Starter set Business Booster · ventas a clientas por 995,00 € · 2 socias directas activas')
     expect(html).toContain('Nueva socia')
     expect(html).toContain('Socia 2')
     expect(html).toContain('385 puntos')
