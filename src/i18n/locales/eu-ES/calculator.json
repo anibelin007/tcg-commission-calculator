@@ -223,5 +223,94 @@
     "futureMonth": "{{month}} planifikatzen ari zara: eguneko erritmoa eta «Gaur arte daramat» hilabetea hastean agertuko dira.",
     "prospectingLate_one": "Zure planak oraindik sartu ez den {{count}} bazkide dauka, baina ez da garaiz iristen: {{month}} hilabetean kontatzeko {{joinMonth}} hilabetean sartu beharko zuen. Aukeratu geroagoko hilabete bat edo kendu plangintzatik.",
     "prospectingLate_other": "Zure planak oraindik sartu ez diren {{count}} bazkide ditu, baina ez dira garaiz iristen: {{month}} hilabetean kontatzeko {{joinMonth}} hilabetean sartu beharko zuten. Aukeratu geroagoko hilabete bat edo kendu plangintzatik."
+  },
+  "orders": {
+    "intro": "Simulatu komisio bat adibide-eskaerekin (Espainiako puntu-taula, {{date}}). Adibide fiktizio bat da, nola funtzionatzen duen erakusteko, ez diru-sarreren promesa bat.",
+    "mode": {
+      "label": "Zer simulatu nahi duzu",
+      "prospect": "Etorkizuneko bazkidea (lehen hilabetea)",
+      "month": "Edozein hilabete"
+    },
+    "modality": {
+      "legend": "Alta-modalitatea",
+      "basic": "Starter set Basic",
+      "businessBooster": "Starter set Business Booster",
+      "basicHelp": "Fast Track eta Founder Bonus Set gabe.",
+      "businessBoosterHelp": "Fast Track-ekin eta Founder Bonus Set-ekin, % 30eko deskontuarekin."
+    },
+    "founder": {
+      "label": "Founder Bonus Set altan",
+      "none": "Founder Bonus Set gabe",
+      "help": "Bere puntuak zure alta-hilabeteko VCan kontatzen dira; edozeinekin 1. helburura iristen zara."
+    },
+    "productOption": "{{name}} · {{price}} · {{points}} puntu",
+    "registration": "Alta-hilabetea",
+    "ordersLegendProspect": "Zure bezeroen eskaerak (alta-hilabetea eta lehen hilabete osoa)",
+    "ordersLegendMonth": "Zure bezeroen eskaerak hilabetean",
+    "empty": "Oraindik ez dago eskaerarik: gehitu «4 urratsak», CAPS move edo edozein produktu.",
+    "productLabel": "{{number}}. eskaerako produktua",
+    "quantity": "Kopurua",
+    "invalidQuantity": "Idatzi zenbaki oso bat.",
+    "lineTotal": "{{price}} · {{points}} puntu",
+    "removeLine": "Kendu {{number}}. eskaera",
+    "addFourSteps": "+ 4 urratsak (set medium)",
+    "addCapsMove": "+ CAPS move",
+    "addProduct": "Gehitu beste produktu bat…",
+    "category": {
+      "sets": "Setak",
+      "fresh": "FRESH",
+      "packs": "Packak",
+      "caps": "CAPS eta BEYOND",
+      "drinks": "Edariak",
+      "sport": "SPORT",
+      "complete": "RINGANA COMPLETE",
+      "baby": "Haurra"
+    },
+    "partners": {
+      "legend": "Zuzeneko bazkide aktiboak",
+      "help": "Bazkide bakoitzak bere helburuaren gutxieneko puntuak ematen dizkio zure lehen belaunaldiari.",
+      "prospectHelp": "Zure lehen likidazioan aktibo gisa kontatzeko, zure alta-hilabete berean eman behar dute alta.",
+      "add": "Gehitu bazkide aktibo bat",
+      "name": "{{number}}. bazkidea",
+      "level": "{{number}}. bazkidearen helburua",
+      "levelOption": "{{level}}. helburua · {{points}} puntu",
+      "remove": "Kendu {{number}}. bazkidea"
+    },
+    "result": {
+      "title": "Emaitza estimatua",
+      "revenue": "Zure bezeroek {{amount}} ordainduko lukete eta {{points}} puntu batuko lituzkete.",
+      "founder": "Zure {{name}}k {{points}} puntu gehitzen dizkio zure VCari.",
+      "partners_one": "Bazkide aktibo {{count}}ek {{points}} puntu ematen dizkio zure taldeari.",
+      "partners_other": "{{count}} bazkide aktibok {{points}} puntu ematen dizkiote zure taldeari.",
+      "ct": "VC: {{points}} puntu",
+      "level": "{{level}}. helburua",
+      "noLevel": "helbururik ez (110 puntu behar dira)",
+      "commission": "Komisio estimatua",
+      "fastTrack": "Fast Track (1. hilabetea)",
+      "fastTrackOut": "Zure lehen likidazioan 1. helburura iristen ez bazara, Fast Track-etik aterako zinateke.",
+      "fastTrackNextSolo": "Hurrengo maila: {{level}}. helburua → {{amount}}.",
+      "fastTrackNext_one": "Hurrengo maila: {{level}}. helburua bazkide aktibo {{count}}ekin → {{amount}}.",
+      "fastTrackNext_other": "Hurrengo maila: {{level}}. helburua {{count}} bazkide aktiborekin → {{amount}}.",
+      "total": "Guztira (estimatua)",
+      "dates": "Lehen komisioa: {{statement}}ko likidazioa, beranduenez {{payDate}} ordainduta."
+    },
+    "comparison": {
+      "title": "Founder Bonus Set-ekin eta gabe",
+      "without": "Founder gabe",
+      "with": "Founder-ekin",
+      "ct": "VC",
+      "level": "Helburua",
+      "commission": "Komisioa",
+      "fastTrack": "Fast Track",
+      "total": "Guztira",
+      "difference": "Founder Bonus Set-ekin: {{amount}} gehiago zure lehen likidazioan (estimatua).",
+      "choose": "Aukeratu Founder Bonus Set bat horrekin hastearen aldea ikusteko."
+    },
+    "notes": {
+      "estimate": "Adibide fiktizioa, komisio-gidaren arauekin: ez da diru-sarreren promesa bat. Likidazio ofiziala RINGANArena da.",
+      "firstStatement": "Hilabete batean alta ematen baduzu, zure lehen likidazioa hurrengo hilabetekoa da eta bi hilabeteetako puntuak barne hartzen ditu.",
+      "fastTrack": "Fast Track: zure lehen likidaziotik 8 hilabetez, hilabete bakoitzak helburu bat eta gutxieneko bazkide aktibo kopuru bat eskatzen ditu (gutxienez 1. helburua). Hemen lehen hilabetea bakarrik kalkulatzen da."
+    },
+    "reset": "Hasi berriro"
   }
 }

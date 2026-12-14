@@ -223,5 +223,94 @@
     "futureMonth": "You are planning {{month}}: the daily pace and «Made so far» appear when the month starts.",
     "prospectingLate_one": "Your plan counts on {{count}} partner who has not joined yet, but it is too late: to count in {{month}} she should have joined in {{joinMonth}}. Choose a later month or remove her from the plan.",
     "prospectingLate_other": "Your plan counts on {{count}} partners who have not joined yet, but it is too late: to count in {{month}} they should have joined in {{joinMonth}}. Choose a later month or remove them from the plan."
+  },
+  "orders": {
+    "intro": "Simulate a commission with example orders (Spanish points table of {{date}}). It is a fictitious example to show how it works, not a promise of income.",
+    "mode": {
+      "label": "What do you want to simulate",
+      "prospect": "Prospective partner (first month)",
+      "month": "Any month"
+    },
+    "modality": {
+      "legend": "Registration option",
+      "basic": "Starter set Basic",
+      "businessBooster": "Starter set Business Booster",
+      "basicHelp": "No Fast Track and no Founder Bonus Sets.",
+      "businessBoosterHelp": "With Fast Track and Founder Bonus Sets at 30 % off."
+    },
+    "founder": {
+      "label": "Founder Bonus Set at registration",
+      "none": "No Founder Bonus Set",
+      "help": "Its points count in your CT of the registration month; any of them reaches target level 1 on its own."
+    },
+    "productOption": "{{name}} · {{price}} · {{points}} points",
+    "registration": "Registration month",
+    "ordersLegendProspect": "Your customers' orders (registration month and first full month)",
+    "ordersLegendMonth": "Your customers' orders in the month",
+    "empty": "No orders yet: add «The 4 steps», CAPS move or any product.",
+    "productLabel": "Product of order {{number}}",
+    "quantity": "Quantity",
+    "invalidQuantity": "Enter a whole number.",
+    "lineTotal": "{{price}} · {{points}} points",
+    "removeLine": "Remove order {{number}}",
+    "addFourSteps": "+ The 4 steps (set medium)",
+    "addCapsMove": "+ CAPS move",
+    "addProduct": "Add another product…",
+    "category": {
+      "sets": "Sets",
+      "fresh": "FRESH",
+      "packs": "Packs",
+      "caps": "CAPS and BEYOND",
+      "drinks": "Drinks",
+      "sport": "SPORT",
+      "complete": "RINGANA COMPLETE",
+      "baby": "Baby"
+    },
+    "partners": {
+      "legend": "Active direct partners",
+      "help": "Each partner adds the minimum points of her target level to your first generation.",
+      "prospectHelp": "To count as active in your first statement they have to register in the same month as you.",
+      "add": "Add active partner",
+      "name": "Partner {{number}}",
+      "level": "Target level of partner {{number}}",
+      "levelOption": "Level {{level}} · {{points}} points",
+      "remove": "Remove partner {{number}}"
+    },
+    "result": {
+      "title": "Estimated result",
+      "revenue": "Your customers would pay {{amount}} and add up to {{points}} points.",
+      "founder": "Your {{name}} adds {{points}} points to your CT.",
+      "partners_one": "{{count}} active partner adds {{points}} points to your team.",
+      "partners_other": "{{count}} active partners add {{points}} points to your team.",
+      "ct": "CT: {{points}} points",
+      "level": "target level {{level}}",
+      "noLevel": "no target level (110 points needed)",
+      "commission": "Estimated commission",
+      "fastTrack": "Fast Track (month 1)",
+      "fastTrackOut": "Without target level 1 in your first statement you would leave the Fast Track.",
+      "fastTrackNextSolo": "Next step: level {{level}} → {{amount}}.",
+      "fastTrackNext_one": "Next step: level {{level}} with {{count}} active partner → {{amount}}.",
+      "fastTrackNext_other": "Next step: level {{level}} with {{count}} active partners → {{amount}}.",
+      "total": "Estimated total",
+      "dates": "First commission: {{statement}} statement, paid by {{payDate}} at the latest."
+    },
+    "comparison": {
+      "title": "With and without a Founder Bonus Set",
+      "without": "Without Founder",
+      "with": "With Founder",
+      "ct": "CT",
+      "level": "Level",
+      "commission": "Commission",
+      "fastTrack": "Fast Track",
+      "total": "Total",
+      "difference": "With the Founder Bonus Set: {{amount}} more in your first statement (estimate).",
+      "choose": "Choose a Founder Bonus Set to see the difference of starting with one."
+    },
+    "notes": {
+      "estimate": "Fictitious example based on the commission guideline rules: not a promise of income. RINGANA's statement is the official one.",
+      "firstStatement": "If you register in one month, your first statement is the following month's and includes your points of both months.",
+      "fastTrack": "Fast Track: for 8 months from your first statement, each month requires a target level and a minimum number of active partners (at least level 1). Only the first month is calculated here."
+    },
+    "reset": "Start again"
   }
 }

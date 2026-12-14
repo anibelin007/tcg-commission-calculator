@@ -223,5 +223,94 @@
     "futureMonth": "Planificas {{month}}: el ritmo diario y «Llevo hasta hoy» aparecerán cuando empiece el mes.",
     "prospectingLate_one": "Tu plan cuenta con {{count}} socia que aún no ha entrado, pero ya no llega a tiempo: para contar en {{month}} tendría que haber entrado en {{joinMonth}}. Elige un mes posterior o quítala del plan.",
     "prospectingLate_other": "Tu plan cuenta con {{count}} socias que aún no han entrado, pero ya no llegan a tiempo: para contar en {{month}} tendrían que haber entrado en {{joinMonth}}. Elige un mes posterior o quítalas del plan."
+  },
+  "orders": {
+    "intro": "Simula una comisión con pedidos de ejemplo (tabla de puntos de España del {{date}}). Es un ejemplo ficticio para enseñar cómo funciona, no una promesa de ingresos.",
+    "mode": {
+      "label": "Qué quieres simular",
+      "prospect": "Futura socia (primer mes)",
+      "month": "Un mes cualquiera"
+    },
+    "modality": {
+      "legend": "Modalidad de alta",
+      "basic": "Starter set Basic",
+      "businessBooster": "Starter set Business Booster",
+      "basicHelp": "Sin Fast Track ni Founder Bonus Sets.",
+      "businessBoosterHelp": "Con Fast Track y Founder Bonus Sets con un 30 % de descuento."
+    },
+    "founder": {
+      "label": "Founder Bonus Set en el alta",
+      "none": "Sin Founder Bonus Set",
+      "help": "Sus puntos cuentan en tu VC del mes de alta; con cualquiera de ellos ya llegas a meta 1."
+    },
+    "productOption": "{{name}} · {{price}} · {{points}} puntos",
+    "registration": "Mes de alta",
+    "ordersLegendProspect": "Pedidos de tus clientas (mes de alta y primer mes completo)",
+    "ordersLegendMonth": "Pedidos de tus clientas en el mes",
+    "empty": "Todavía no hay pedidos: añade «Los 4 pasos», CAPS move o cualquier producto.",
+    "productLabel": "Producto del pedido {{number}}",
+    "quantity": "Cantidad",
+    "invalidQuantity": "Escribe un número entero.",
+    "lineTotal": "{{price}} · {{points}} puntos",
+    "removeLine": "Quitar pedido {{number}}",
+    "addFourSteps": "+ Los 4 pasos (set medium)",
+    "addCapsMove": "+ CAPS move",
+    "addProduct": "Añadir otro producto…",
+    "category": {
+      "sets": "Sets",
+      "fresh": "FRESH",
+      "packs": "Packs",
+      "caps": "CAPS y BEYOND",
+      "drinks": "Bebidas",
+      "sport": "SPORT",
+      "complete": "RINGANA COMPLETE",
+      "baby": "Bebé"
+    },
+    "partners": {
+      "legend": "Socias directas activas",
+      "help": "Cada socia aporta a tu primera generación los puntos mínimos de su meta.",
+      "prospectHelp": "Para contar como activas en tu primera liquidación, tienen que darse de alta en tu mismo mes de alta.",
+      "add": "Añadir socia activa",
+      "name": "Socia {{number}}",
+      "level": "Meta de la socia {{number}}",
+      "levelOption": "Meta {{level}} · {{points}} puntos",
+      "remove": "Quitar socia {{number}}"
+    },
+    "result": {
+      "title": "Resultado estimado",
+      "revenue": "Tus clientas pagarían {{amount}} y sumarían {{points}} puntos.",
+      "founder": "Tu {{name}} suma {{points}} puntos a tu VC.",
+      "partners_one": "{{count}} socia activa aporta {{points}} puntos a tu equipo.",
+      "partners_other": "{{count}} socias activas aportan {{points}} puntos a tu equipo.",
+      "ct": "VC: {{points}} puntos",
+      "level": "meta {{level}}",
+      "noLevel": "sin meta (hacen falta 110 puntos)",
+      "commission": "Comisión estimada",
+      "fastTrack": "Fast Track (mes 1)",
+      "fastTrackOut": "Sin llegar a meta 1 en tu primera liquidación saldrías del Fast Track.",
+      "fastTrackNextSolo": "Siguiente escalón: meta {{level}} → {{amount}}.",
+      "fastTrackNext_one": "Siguiente escalón: meta {{level}} con {{count}} socia activa → {{amount}}.",
+      "fastTrackNext_other": "Siguiente escalón: meta {{level}} con {{count}} socias activas → {{amount}}.",
+      "total": "Total estimado",
+      "dates": "Primera comisión: liquidación de {{statement}}, pagada como muy tarde el {{payDate}}."
+    },
+    "comparison": {
+      "title": "Con y sin Founder Bonus Set",
+      "without": "Sin Founder",
+      "with": "Con Founder",
+      "ct": "VC",
+      "level": "Meta",
+      "commission": "Comisión",
+      "fastTrack": "Fast Track",
+      "total": "Total",
+      "difference": "Con el Founder Bonus Set: {{amount}} más en tu primera liquidación (estimado).",
+      "choose": "Elige un Founder Bonus Set para ver la diferencia de empezar con él."
+    },
+    "notes": {
+      "estimate": "Ejemplo ficticio con las reglas de la guía de comisiones: no es una promesa de ingresos. La liquidación oficial es la de RINGANA.",
+      "firstStatement": "Si te das de alta en un mes, tu primera liquidación es la del mes siguiente e incluye tus puntos de los dos meses.",
+      "fastTrack": "Fast Track: durante 8 meses desde tu primera liquidación, cada mes pide una meta y un número mínimo de socias activas (al menos meta 1). Aquí solo se calcula el primer mes."
+    },
+    "reset": "Empezar de nuevo"
   }
 }

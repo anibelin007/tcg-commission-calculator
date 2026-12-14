@@ -36,7 +36,8 @@ Citations use the short IDs below, e.g. *EU-ES p. 13* = printed page 13 of S-01.
 | S-17 | RINGANA commission guidelines — Argentina | RCG 1.0, 09/2026 | es | Available (PO upload, 2026-11-17). Same target plan; factor 2,210 ARS (valid from June 2026); payment depends on the AFIP tax category. |
 | S-05 | RINGANA GC Rules (Governance & Communication Rules) | V2.4, 06/2026 | es | Available (PO upload). Affects commission (fair score, «RINGANA only») and what the tool may say (earnings claims, brand). |
 | S-06 | RINGANA GC Rules — Turkey | V1.2, 06/2026 | tr, en | Available (PO upload). Not yet analysed; no Turkish commission guideline available (Q-09). |
-| S-07 | RINGANA points table (ES) | Undated (PO upload, 2026-11) | es | Available. Price and points per product; points have two decimals. Not needed in phase 1. |
+| S-07 | RINGANA points table (ES) | Created 15.11.2026 (PO upload, 2026-11) | es | Available. Price and points per product; points have two decimals. Transcribed into `src/domain/orders/catalog-es.ts` for tab 4 (D-027), without merchandising (0 points) and five lines printed without a product name. |
+| S-18 | Team slides «Cómo arrancar mi negocio» (Starter set Basic 0 €, Business Booster 34 €) and «Founder Bonus 30 % en el momento del alta» (six Founder Bonus Sets with price and points) | Shared by the PO, 2026-12-14 | es | Screenshots in the conversation, **not stored** (product images, BR-22). Prices and points transcribed into `src/domain/orders/starter-sets.ts`. |
 | S-08 | «Guidelines for Websites related to RINGANA» | — | — | **Missing.** Referenced by S-05 as mandatory for partner websites (Q-08). |
 | S-09 | Real Billing Document with a strongest team above the limit | — | — | **Missing.** Requested by the PO from a fellow partner (Q-01). |
 | S-10 | RINGANA Online Office data services (current points) | — | — | **Missing.** PO to list the available services (Q-03). |

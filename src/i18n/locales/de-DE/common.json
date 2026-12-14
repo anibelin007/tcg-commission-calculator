@@ -13,6 +13,7 @@
     "label": "Bereiche des Rechners",
     "commission": "Meine aktuelle Provision",
     "plan": "Meine Zielstufe planen",
-    "target": "Rückwärtsrechnung"
+    "target": "Rückwärtsrechnung",
+    "orders": "Mit Bestellungen simulieren"
   }
 }

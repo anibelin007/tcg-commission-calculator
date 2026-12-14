@@ -223,5 +223,94 @@
     "futureMonth": "Planifiques {{month}}: el ritme diari i «Porto fins avui» apareixeran quan comenci el mes.",
     "prospectingLate_one": "El teu pla compta amb {{count}} sòcia que encara no ha entrat, però ja no arriba a temps: per comptar a {{month}} hauria d'haver entrat a {{joinMonth}}. Tria un mes posterior o treu-la del pla.",
     "prospectingLate_other": "El teu pla compta amb {{count}} sòcies que encara no han entrat, però ja no arriben a temps: per comptar a {{month}} haurien d'haver entrat a {{joinMonth}}. Tria un mes posterior o treu-les del pla."
+  },
+  "orders": {
+    "intro": "Simula una comissió amb comandes d'exemple (taula de punts d'Espanya del {{date}}). És un exemple fictici per ensenyar com funciona, no una promesa d'ingressos.",
+    "mode": {
+      "label": "Què vols simular",
+      "prospect": "Futura sòcia (primer mes)",
+      "month": "Un mes qualsevol"
+    },
+    "modality": {
+      "legend": "Modalitat d'alta",
+      "basic": "Starter set Basic",
+      "businessBooster": "Starter set Business Booster",
+      "basicHelp": "Sense Fast Track ni Founder Bonus Sets.",
+      "businessBoosterHelp": "Amb Fast Track i Founder Bonus Sets amb un 30 % de descompte."
+    },
+    "founder": {
+      "label": "Founder Bonus Set a l'alta",
+      "none": "Sense Founder Bonus Set",
+      "help": "Els seus punts compten en el teu VC del mes d'alta; amb qualsevol d'ells ja arribes a la meta 1."
+    },
+    "productOption": "{{name}} · {{price}} · {{points}} punts",
+    "registration": "Mes d'alta",
+    "ordersLegendProspect": "Comandes de les teves clientes (mes d'alta i primer mes complet)",
+    "ordersLegendMonth": "Comandes de les teves clientes durant el mes",
+    "empty": "Encara no hi ha comandes: afegeix «Els 4 passos», CAPS move o qualsevol producte.",
+    "productLabel": "Producte de la comanda {{number}}",
+    "quantity": "Quantitat",
+    "invalidQuantity": "Escriu un nombre enter.",
+    "lineTotal": "{{price}} · {{points}} punts",
+    "removeLine": "Treu la comanda {{number}}",
+    "addFourSteps": "+ Els 4 passos (set medium)",
+    "addCapsMove": "+ CAPS move",
+    "addProduct": "Afegeix un altre producte…",
+    "category": {
+      "sets": "Sets",
+      "fresh": "FRESH",
+      "packs": "Packs",
+      "caps": "CAPS i BEYOND",
+      "drinks": "Begudes",
+      "sport": "SPORT",
+      "complete": "RINGANA COMPLETE",
+      "baby": "Nadó"
+    },
+    "partners": {
+      "legend": "Sòcies directes actives",
+      "help": "Cada sòcia aporta a la teva primera generació els punts mínims de la seva meta.",
+      "prospectHelp": "Per comptar com a actives en la teva primera liquidació, s'han de donar d'alta el mateix mes que tu.",
+      "add": "Afegeix una sòcia activa",
+      "name": "Sòcia {{number}}",
+      "level": "Meta de la sòcia {{number}}",
+      "levelOption": "Meta {{level}} · {{points}} punts",
+      "remove": "Treu la sòcia {{number}}"
+    },
+    "result": {
+      "title": "Resultat estimat",
+      "revenue": "Les teves clientes pagarien {{amount}} i sumarien {{points}} punts.",
+      "founder": "El teu {{name}} suma {{points}} punts al teu VC.",
+      "partners_one": "{{count}} sòcia activa aporta {{points}} punts al teu equip.",
+      "partners_other": "{{count}} sòcies actives aporten {{points}} punts al teu equip.",
+      "ct": "VC: {{points}} punts",
+      "level": "meta {{level}}",
+      "noLevel": "sense meta (calen 110 punts)",
+      "commission": "Comissió estimada",
+      "fastTrack": "Fast Track (mes 1)",
+      "fastTrackOut": "Si no arribes a la meta 1 en la teva primera liquidació, sortiries del Fast Track.",
+      "fastTrackNextSolo": "Següent esglaó: meta {{level}} → {{amount}}.",
+      "fastTrackNext_one": "Següent esglaó: meta {{level}} amb {{count}} sòcia activa → {{amount}}.",
+      "fastTrackNext_other": "Següent esglaó: meta {{level}} amb {{count}} sòcies actives → {{amount}}.",
+      "total": "Total estimat",
+      "dates": "Primera comissió: liquidació de {{statement}}, pagada com a molt tard el {{payDate}}."
+    },
+    "comparison": {
+      "title": "Amb i sense Founder Bonus Set",
+      "without": "Sense Founder",
+      "with": "Amb Founder",
+      "ct": "VC",
+      "level": "Meta",
+      "commission": "Comissió",
+      "fastTrack": "Fast Track",
+      "total": "Total",
+      "difference": "Amb el Founder Bonus Set: {{amount}} més en la teva primera liquidació (estimat).",
+      "choose": "Tria un Founder Bonus Set per veure la diferència de començar-hi."
+    },
+    "notes": {
+      "estimate": "Exemple fictici amb les regles de la guia de comissions: no és una promesa d'ingressos. La liquidació oficial és la de RINGANA.",
+      "firstStatement": "Si et dones d'alta en un mes, la teva primera liquidació és la del mes següent i inclou els teus punts dels dos mesos.",
+      "fastTrack": "Fast Track: durant 8 mesos des de la teva primera liquidació, cada mes demana una meta i un nombre mínim de sòcies actives (com a mínim meta 1). Aquí només es calcula el primer mes."
+    },
+    "reset": "Torna a començar"
   }
 }

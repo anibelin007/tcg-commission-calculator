@@ -7,6 +7,7 @@ describe('tabs (D-019)', () => {
     ['#commission', 'commission'],
     ['#plan', 'plan'],
     ['#/target', 'target'],
+    ['#orders', 'orders'],
     ['#unknown', DEFAULT_TAB],
   ])('%j → %s', (hash, tab) => {
     expect(tabFromHash(hash)).toBe(tab)
