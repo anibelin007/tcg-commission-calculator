@@ -102,7 +102,7 @@ Founder Bonus Sets without a photo: fresh & beautiful medium, BEAUTY ESSENTIALS,
 | `WPB` | FRESH pack balancing |
 | `WPC` | FRESH pack cleansing |
 
-### CAPS & BEYOND (13)
+### CAPS & BEYOND (14)
 
 | Id | Product |
 |---|---|
