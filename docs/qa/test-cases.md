@@ -83,6 +83,8 @@ Spain, points table S-07, Founder Bonus Sets S-18. Tests in `src/domain/orders/`
 | O-02 | Same orders without Founder Bonus Set | CT 498 → level 2 → 190.63 € |
 | O-03 | O-02 + two active partners at level 1 (110 each, generation 1) | 498 × 29 % + 220 × 8 % = 162.02 points → 213.87 € |
 | O-04 | Fast Track month 1 | level 1 → 0 €; level 2 → 100 €; level 3, 0 partners → 100 €; level 3, 1 partner → 200 €; no level → out |
+| O-05 | Starting cost of O-01 (D-028) | investment 34 + 273.40 = 307.40 €; earnings 243.92 + 100 = 343.92 € → exceeds the investment by 36.52 € |
+| O-06 | Founder medium alone (D-028) | 139.2 points → level 1 → 139.2 × 19 % × 1.32 = 34.91 €; no Fast Track; final cost 307.40 − 34.91 = 272.49 € |
 
 ## Cross-plan and cross-locale checks
 

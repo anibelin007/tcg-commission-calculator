@@ -1,3 +1,27 @@
 @import 'tailwindcss';
 @import '@anibelin007/tcg-ui/theme.css';
 @source '../node_modules/@anibelin007/tcg-ui/dist';
+
+/* Printable A4 sheets of tab 4 (D-028): hidden on screen; when printing one, only that sheet. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body[data-print] {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body[data-print] #root {
+    display: none;
+  }
+  body[data-print='simulation'] .print-sheet[data-sheet='simulation'],
+  body[data-print='founders'] .print-sheet[data-sheet='founders'] {
+    display: block;
+  }
+}

@@ -6,6 +6,7 @@ import { formatAmount, formatPoints } from '../../shared/format'
 import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
 import { useSessionState } from '../../state/use-session-state'
+import { ProspectSheets } from './ProspectSheets'
 import { OrderLines } from './OrderLines'
 import { OrdersResult } from './OrdersResult'
 import { PartnerList } from './PartnerList'
@@ -126,6 +127,22 @@ export function OrdersPage() {
 
       {hasInput && <OrdersResult simulation={simulation} market={SPAIN} fastTrack={fastTrack} dates={dates} founderSet={founderSet} withoutFounder={withoutFounder} />}
       {prospect && starter.founderSets && !founderSet && hasInput && <p className="text-sm font-semibold">{t('orders.comparison.choose')}</p>}
+
+      {prospect && dates && (
+        <ProspectSheets
+          prospectName={data.prospectName ?? ''}
+          onProspectNameChange={(prospectName) => update({ prospectName })}
+          simulation={hasInput ? simulation : null}
+          orders={parsed.orders}
+          starter={starter}
+          founderSet={founderSet}
+          fastTrack={fastTrack}
+          withoutFounder={withoutFounder}
+          registration={monthLabel(locale, registration)}
+          dates={dates}
+          today={today}
+        />
+      )}
 
       <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
         <li>{t('orders.notes.estimate')}</li>

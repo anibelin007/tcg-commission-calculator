@@ -27,6 +27,8 @@ export interface OrdersData {
   readonly registrationMonth: string
   readonly orders: readonly OrderLineDraft[]
   readonly partners: readonly PartnerDraft[]
+  /** Prospective partner's name or company, only for the PDF sheet (D-028). Tab only, never on the device. */
+  readonly prospectName?: string
 }
 
 export function initialOrdersData(): OrdersData {
@@ -34,7 +36,7 @@ export function initialOrdersData(): OrdersData {
 }
 
 export function isEmptyOrdersData(data: OrdersData): boolean {
-  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === ''
+  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string'
@@ -47,6 +49,7 @@ export function isOrdersData(value: unknown): value is OrdersData {
     (data.modality === 'basic' || data.modality === 'businessBooster') &&
     isString(data.founderSetId) &&
     isString(data.registrationMonth) &&
+    (data.prospectName === undefined || isString(data.prospectName)) &&
     Array.isArray(data.orders) &&
     data.orders.every((line: unknown) => {
       const l = line as Record<string, unknown> | null

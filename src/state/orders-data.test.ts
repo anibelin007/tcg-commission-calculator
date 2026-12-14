@@ -8,6 +8,13 @@ describe('orders data (D-027)', () => {
     expect(isEmptyOrdersData(data)).toBe(true)
   })
 
+  it('keeps the optional prospect name of the PDF sheet (D-028)', () => {
+    const data = { ...initialOrdersData(), prospectName: 'Ejemplo S.L.' }
+    expect(isOrdersData(data)).toBe(true)
+    expect(isEmptyOrdersData(data)).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), prospectName: 3 })).toBe(false)
+  })
+
   it.each([
     ['', 0],
     ['5', 5],

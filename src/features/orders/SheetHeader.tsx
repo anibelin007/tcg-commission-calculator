@@ -1,0 +1,34 @@
+import logo from '@anibelin007/tcg-ui/brand/tcg-logo-green.png'
+import { useTranslation } from 'react-i18next'
+import type { SheetContact } from '../../state/sheet-contact'
+
+interface SheetHeaderProps {
+  title: string
+  prospectName: string
+  /** Planned registration month, already formatted. */
+  registration: string | null
+  contact: SheetContact
+  today: Date
+}
+
+/** Header of a printable sheet: logo, title, prospect, preparing partner and her contact (D-028). */
+export function SheetHeader({ title, prospectName, registration, contact, today }: SheetHeaderProps) {
+  const { t, i18n } = useTranslation(['calculator', 'common'])
+  const reach = [contact.phone.trim(), contact.email.trim()].filter(Boolean).join(' · ')
+  return (
+    <header className="flex items-start justify-between gap-6 border-b-2 border-tcg-primary pb-3">
+      <div className="flex flex-col gap-1">
+        <p className="text-[8pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('common:app.title')}</p>
+        <h1 className="text-[20pt] leading-tight">{prospectName.trim() ? t('orders.sheet.titleFor', { name: prospectName.trim() }) : title}</h1>
+        {prospectName.trim() && <p className="font-semibold text-tcg-heading">{title}</p>}
+        {registration && <p>{t('orders.sheet.registration', { month: registration })}</p>}
+      </div>
+      <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+        <img src={logo} alt={t('common:brand.logoAlt')} className="h-20 w-auto" />
+        {contact.name.trim() && <p className="font-semibold text-tcg-heading">{t('orders.sheet.preparedBy', { name: contact.name.trim() })}</p>}
+        {reach && <p>{reach}</p>}
+        <p>{t('orders.sheet.date', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(today) })}</p>
+      </div>
+    </header>
+  )
+}

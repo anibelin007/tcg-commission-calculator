@@ -152,3 +152,9 @@ same orders»:
   `simulateOrders` on top of the commission engine). Spain only until other points tables exist (Q-15).
 - Each simulated partner adds the own-CT minimum of her level to generation 1 (provisional).
 - The form is kept in `sessionStorage` like the other tabs; nothing leaves the browser.
+- **PDF sheets (D-028):** in «Futura socia» mode a card asks for the prospect's name or company
+  and the partner's name, phone and email (opt-in «remember on this device» for the partner's own
+  contact only) and offers «Descargar PDF de la simulación» and «Descargar comparativa de Founder
+  Bonus Sets». The sheets (`SimulationSheet`, `FounderOptionsSheet`) are rendered in a portal
+  outside `#root`, hidden on screen; `printSheet()` marks `body[data-print]` so the print styles
+  in `index.css` show only that sheet on A4, and sets the document title as the PDF file name.
