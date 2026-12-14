@@ -26,7 +26,7 @@ async function render(element: React.JSX.Element) {
   return renderToStaticMarkup(<I18nextProvider i18n={i18n}>{element}</I18nextProvider>).replace(/[\u00a0\u202f]/g, ' ').replaceAll('&amp;', '&')
 }
 
-describe('PDF sheets (D-028)', () => {
+describe('PDF sheets (D-028, D-029)', () => {
   it('O-05: the simulation sheet shows names, contact, CT, commission, Fast Track and the starting cost', async () => {
     const simulation = simulateOrders({ orders, founderSet: medium, partners: [] }, spain)
     const fastTrack = fastTrackMonth(1, simulation.result.level, 0)
@@ -47,10 +47,38 @@ describe('PDF sheets (D-028)', () => {
     expect(html).toContain('Simulación para Empresa Ejemplo')
     expect(html).toContain('Preparada por Socia Ejemplo')
     expect(html).toContain('600 000 000 · socia@example.com')
-    expect(html).toContain('637,2 puntos')
+    expect(html).toContain('Primera liquidación: enero de 2027')
+    expect(html).toContain('5 × FRESH skin care set medium - alternative toner')
+    expect(html).toContain('637,2')
     expect(html).toContain('343,92 €')
-    expect(html).toContain('cubriría toda tu inversión inicial de 307,40 € y la superaría en 36,52 €')
+    expect(html).toContain('Por encima de la inversión inicial')
+    expect(html).toContain('cubriría toda la inversión inicial de 307,40 € y la superaría en 36,52 €')
     expect(html).toContain('no es una promesa de ingresos')
+    // Neutral tone (PO, 2026-12-14): the sheet never addresses the reader as «tú».
+    expect(html).not.toMatch(/\b(tu|tus|te|Tu|Tus)\b/)
+  })
+
+  it('draws the team around the new partner', async () => {
+    const simulation = simulateOrders({ orders, founderSet: null, partners: [1, 2] }, spain)
+    const html = await render(
+      <SimulationSheet
+        {...header}
+        prospectName=""
+        simulation={simulation}
+        market={spain}
+        orders={orders}
+        starter={starter}
+        founderSet={null}
+        fastTrack={fastTrackMonth(1, simulation.result.level, 2)}
+        withoutFounder={null}
+        cost={startingCost(34, null, simulation.result.amount)}
+        dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
+      />,
+    )
+    expect(html).toContain('Nueva socia')
+    expect(html).toContain('Socia 2')
+    expect(html).toContain('385 puntos')
+    expect(html).toContain('escalón alcanzado')
   })
 
   it('O-06: the comparison sheet lists every Founder Bonus Set with its final cost', async () => {
