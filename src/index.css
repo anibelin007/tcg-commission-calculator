@@ -6,6 +6,15 @@
 .print-sheet {
   display: none;
 }
+/* Laid out off screen at the printable width, only to measure its height (print-sheet.ts). */
+.print-sheet.print-sheet-measuring {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  width: 186mm;
+  background: white;
+}
 
 @media print {
   @page {

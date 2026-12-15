@@ -45,7 +45,7 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
         </thead>
         <tbody>
           {options.map((option) => (
-            <tr key={option.set.id} className={option.set.id === selectedId ? 'bg-tcg-accent/40 font-semibold' : undefined}>
+            <tr key={option.set.id} className={`break-inside-avoid ${option.set.id === selectedId ? 'bg-tcg-accent/40 font-semibold' : ''}`}>
               <th scope="row" className={`${cell} font-semibold text-tcg-heading`}>
                 <span className="flex items-center gap-3">
                   <ProductThumb src={founderImage(option.set.id)} name={option.set.name} className="h-16 w-28" />

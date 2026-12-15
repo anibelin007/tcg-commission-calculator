@@ -163,3 +163,7 @@ same orders»:
   shows the photo or a name tile; `TeamDiagram` draws the new partner in the centre and her active
   direct partners around her (tab result and sheet). Both sheets print on A4 portrait, one page each, with
   a neutral tone and a two-line footer.
+- **Page breaks (D-029):** sections and table rows never break across pages. Before printing,
+  `printSheet()` measures the sheet at the printable width and, if it is up to about 30 % taller than
+  one page, shrinks it with CSS `zoom` (not below 75 %) so it fits on one page; a longer sheet
+  goes on to a second page between sections.
