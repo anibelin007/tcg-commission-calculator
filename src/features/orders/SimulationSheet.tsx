@@ -79,13 +79,13 @@ export function SimulationSheet(props: SimulationSheetProps) {
     <article className="flex flex-col gap-3 text-[9pt] leading-snug">
       <SheetHeader title={t('orders.sheet.title')} prospectName={props.prospectName} registration={props.registration} contact={props.contact} today={props.today} />
 
-      <section className="rounded border-l-4 border-tcg-primary bg-tcg-surface px-4 py-1.5">
+      <section className="break-inside-avoid rounded border-l-4 border-tcg-primary bg-tcg-surface px-4 py-1.5">
         <h2 className="text-[8pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('orders.sheet.scenarioTitle')}</h2>
         <p className="text-[10.5pt] font-semibold text-tcg-heading">{scenario.join(' · ')}</p>
         <p className="text-[8pt]">{t('orders.sheet.firstMonthHelp', { payDate: props.dates.payDate })}</p>
       </section>
 
-      <section>
+      <section className="break-inside-avoid">
         <h2 className={sectionTitle}>{t('orders.sheet.firstMonth', { statement: props.dates.statement })}</h2>
         <table className="w-full table-fixed border-collapse tabular-nums">
           <thead>
@@ -145,7 +145,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
       </section>
 
       <div className={hasTeam ? 'grid grid-cols-[1.2fr_1fr] items-start gap-6' : ''}>
-        <section>
+        <section className="break-inside-avoid">
           <h2 className={sectionTitle}>{t('orders.sheet.commissionsTitle')}</h2>
           <table className="w-full border-collapse tabular-nums">
             <tbody>
@@ -184,7 +184,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
         </section>
 
         {hasTeam && (
-          <section>
+          <section className="break-inside-avoid">
             <h2 className={sectionTitle}>{t('orders.sheet.teamTitle')}</h2>
             <TeamDiagram
               centre={centre}
@@ -196,7 +196,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
       </div>
 
       {fastTrack && (
-        <section>
+        <section className="break-inside-avoid">
           <h2 className={sectionTitle}>{t('orders.sheet.fastTrackTitle')}</h2>
           <table className="w-full table-fixed border-collapse text-center tabular-nums">
             <thead>
