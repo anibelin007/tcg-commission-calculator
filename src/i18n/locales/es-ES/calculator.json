@@ -389,6 +389,7 @@
       "planLevel": "Meta",
       "planCommission": "Comisión estimada",
       "planBonus": "Bono Fast Track",
+      "planRowTotal": "Total",
       "planLevelValue": "meta {{level}}",
       "planStepFirst": "Pedidos de ejemplo: {{points}} puntos",
       "planStepMissing": "faltan {{points}} puntos para meta {{level}}",

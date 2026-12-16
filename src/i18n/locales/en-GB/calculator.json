@@ -389,6 +389,7 @@
       "planLevel": "Level",
       "planCommission": "Estimated commission",
       "planBonus": "Fast Track bonus",
+      "planRowTotal": "Total",
       "planLevelValue": "level {{level}}",
       "planStepFirst": "Example orders: {{points}} points",
       "planStepMissing": "{{points}} points short of level {{level}}",

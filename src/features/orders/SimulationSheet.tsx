@@ -218,12 +218,13 @@ export function SimulationSheet(props: SimulationSheetProps) {
               <table className="w-full border-collapse tabular-nums">
                 <thead>
                   <tr>
-                    <th scope="col" className={`${head} w-[16%]`}>{t('orders.sheet.ftMonth')}</th>
+                    <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.ftMonth')}</th>
                     <th scope="col" className={head}>{t('orders.sheet.planTodo')}</th>
                     <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planActive')}</th>
                     <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planLevel')}</th>
                     <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.planCommission')}</th>
                     <th scope="col" className={`${head} w-[11%]`}>{t('orders.sheet.planBonus')}</th>
+                    <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.planRowTotal')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -241,6 +242,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                         <td className={`${cell} text-center`}>{row.commission.level === null ? t('orders.result.noLevel') : t('orders.sheet.planLevelValue', { level: row.commission.level })}</td>
                         <td className={`${cell} text-right`}>{money(row.commission.amount)}</td>
                         <td className={`${cell} text-right`}>{money(row.fastTrack.bonus)}</td>
+                        <td className={`${cell} text-right font-semibold text-tcg-heading`}>{money(row.commission.amount + row.fastTrack.bonus)}</td>
                       </tr>
                     )
                   })}

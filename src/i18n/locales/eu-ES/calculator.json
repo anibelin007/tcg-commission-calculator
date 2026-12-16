@@ -389,6 +389,7 @@
       "planLevel": "Helburua",
       "planCommission": "Kalkulatutako komisioa",
       "planBonus": "Fast Track bonua",
+      "planRowTotal": "Guztira",
       "planLevelValue": "{{level}}. helburua",
       "planStepFirst": "Adibideko eskaerak: {{points}} puntu",
       "planStepMissing": "{{points}} puntu falta dira {{level}}. helbururako",
