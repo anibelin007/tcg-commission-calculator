@@ -73,7 +73,7 @@ export function OrdersResult({ simulation, market, fastTrack, dates, founderSet,
             </div>
           </>
         )}
-        {result.payout === 'voucher' && market.payoutThreshold !== null && <p className="text-sm">{t('result.voucher', { threshold: money(market.payoutThreshold) })}</p>}
+        {result.payout === 'voucher' && market.payoutThreshold !== null && <p className="text-sm">{t('result.notes.voucher', { threshold: money(market.payoutThreshold) })}</p>}
       </div>
       {dates && <p className="font-semibold text-tcg-heading">{t('orders.result.dates', dates)}</p>}
 
