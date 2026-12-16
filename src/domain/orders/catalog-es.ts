@@ -3,7 +3,8 @@
  * product. `id` is the match code without spaces. Product names are brand names and are never
  * translated. Left out: merchandising (0 points) and five lines printed without a product name
  * (BSR-5, R X-2026-1/3/4, ES-FLN-BCN, R D12-D-EAT), and products no longer sold (PO, 2026-12-16):
- * the baby range and the x-mas sets. PF-06, D-027.
+ * the baby range and the x-mas sets. Added from the PO (2026-12-16, RINGANA shop ES), not yet in the
+ * points table: CAPS fem meno and its Set of 3 (`CFM`/`CFM3` are provisional ids). PF-06, D-027.
  */
 export const PRODUCT_CATEGORIES = ['sets', 'fresh', 'packs', 'caps', 'drinks', 'sport', 'complete'] as const
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
@@ -120,6 +121,8 @@ export const PRODUCTS_ES: readonly Product[] = [
   { id: 'CDG3', category: 'caps', name: 'CAPS d-gest, Set of 3', price: 139.9, points: 69.3 },
   { id: 'CFV', category: 'caps', name: 'CAPS fem', price: 56.7, points: 30.6 },
   { id: 'CFV3', category: 'caps', name: 'CAPS fem, Set of 3', price: 153.1, points: 74.4 },
+  { id: 'CFM', category: 'caps', name: 'CAPS fem meno', price: 61.7, points: 32.9 },
+  { id: 'CFM3', category: 'caps', name: 'CAPS fem meno, Set of 3', price: 166.6, points: 79.9 },
   { id: 'CIV', category: 'caps', name: 'CAPS immu', price: 56.7, points: 30.6 },
   { id: 'CIV3', category: 'caps', name: 'CAPS immu, Set of 3', price: 153.1, points: 74.4 },
   { id: 'CMO', category: 'caps', name: 'CAPS moodoo', price: 59.2, points: 33.1 },

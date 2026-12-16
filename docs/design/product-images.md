@@ -10,24 +10,21 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (51)
+## Available (53)
 
-`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (56)
+## Missing (55)
 
-**Priority** (most used in simulations): `BP2` FRESH skin care set medium, `RI12` RINGANAisi.
-
-Photo received but product missing from the points table: «CAPS fem meno» (not the same as `CFV` CAPS fem); waiting for its price and points.
+«CAPS fem meno» (`CFM`, provisional id; not the same as `CFV` CAPS fem) was added to the catalog from the PO's shop data; its photo has to be sent again (`CFM3` reuses it).
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
-### Sets (6)
+### Sets (5)
 
 | Id | Product |
 |---|---|
 | `BP1-BSA` | FRESH skin care set light - alternative serum |
-| `BP2` | FRESH skin care set medium |
 | `BP3-BHS` | FRESH skin care set rich - alternative serum |
 | `BP-MEN-BHS` | FRESH skin care set for men |
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
@@ -78,21 +75,21 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `SBA` | FRESH after sun & tan booster |
 | `SSF` | FRESH sunscreen face SPF 30 |
 
-### CAPS & BEYOND (3)
+### CAPS & BEYOND (4)
 
 | Id | Product |
 |---|---|
+| `CFM` | CAPS fem meno |
 | `CBI-WPC` | RINGANA happy gut duo |
 | `CSP` | BEYOND spermidine |
 | `OME-SG-WPA` | RINGANA basic nutrition duo |
 
-### Drinks (3)
+### Drinks (2)
 
 | Id | Product |
 |---|---|
 | `RB12-CBH` | RINGANA inner beauty duo |
 | `RF12-CAV` | RINGANA move your way duo |
-| `RI12` | RINGANAisi |
 
 ### SPORT (3)
 
