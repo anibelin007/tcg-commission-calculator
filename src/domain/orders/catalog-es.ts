@@ -2,9 +2,10 @@
  * Spanish points table (S-07, «Points table ES», created 15.11.2026): price in EUR and points per
  * product. `id` is the match code without spaces. Product names are brand names and are never
  * translated. Left out: merchandising (0 points) and five lines printed without a product name
- * (BSR-5, R X-2026-1/3/4, ES-FLN-BCN, R D12-D-EAT). PF-06, D-027.
+ * (BSR-5, R X-2026-1/3/4, ES-FLN-BCN, R D12-D-EAT), and products no longer sold (PO, 2026-12-16):
+ * the baby range and the x-mas sets. PF-06, D-027.
  */
-export const PRODUCT_CATEGORIES = ['sets', 'fresh', 'packs', 'caps', 'drinks', 'sport', 'complete', 'baby'] as const
+export const PRODUCT_CATEGORIES = ['sets', 'fresh', 'packs', 'caps', 'drinks', 'sport', 'complete'] as const
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]
 
 export interface Product {
@@ -91,15 +92,10 @@ export const PRODUCTS_ES: readonly Product[] = [
   { id: 'FTB', category: 'fresh', name: 'FRESH tooth balm', price: 15.7, points: 8.9 },
   { id: 'FTLL', category: 'fresh', name: 'manadental liquid', price: 29.5, points: 16.0 },
   { id: 'FTLL3', category: 'fresh', name: 'manadental liquid, Set of 3', price: 79.7, points: 38.9 },
-  { id: 'HAIRCARE-SE', category: 'sets', name: 'FRESH hair care x-mas set', price: 66.8, points: 27.9 },
   { id: 'RAE', category: 'fresh', name: 'FRESH ADDS effect', price: 68.4, points: 40.5 },
   { id: 'RAG', category: 'fresh', name: 'FRESH ADDS glow', price: 49.9, points: 29.6 },
   { id: 'RAR', category: 'fresh', name: 'FRESH ADDS repair', price: 49.9, points: 29.6 },
   { id: 'RB12-CBH-FL', category: 'sets', name: 'FRESH timeless beauty set', price: 196.8, points: 99.5 },
-  { id: 'RMABR-FEM', category: 'sets', name: 'FRESH brush on x-mas set - exfoliating', price: 58.2, points: 23.7 },
-  { id: 'RMABR-FPEM', category: 'sets', name: 'FRESH brush on x-mas set - peptide performance', price: 62.7, points: 25.8 },
-  { id: 'RMABR-FPM', category: 'sets', name: 'FRESH brush on x-mas set - purifying', price: 56.4, points: 22.5 },
-  { id: 'RX-2026-2', category: 'sets', name: 'FRESH kiss & care x-mas set', price: 39.8, points: 19.9 },
   { id: 'SBA', category: 'fresh', name: 'FRESH after sun & tan booster', price: 34.3, points: 19.2 },
   { id: 'SSF', category: 'fresh', name: 'FRESH sunscreen face SPF 30', price: 33.8, points: 19.5 },
   { id: 'STF', category: 'fresh', name: 'FRESH stay fresh', price: 11.2, points: 5.7 },
@@ -161,9 +157,6 @@ export const PRODUCTS_ES: readonly Product[] = [
   { id: 'SPU3', category: 'sport', name: 'SPORT push, Set of 3', price: 143.6, points: 70.7 },
   { id: 'D-EAT', category: 'complete', name: 'RINGANA COMPLETE d-eat', price: 67.3, points: 36.0 },
   { id: 'D-EAT3', category: 'complete', name: 'RINGANA COMPLETE d-eat, Set of 3', price: 181.7, points: 87.5 },
-  { id: 'RBC', category: 'baby', name: 'FRESH baby cream', price: 10.6, points: 5.3 },
-  { id: 'RBDC', category: 'baby', name: 'FRESH baby bum cream', price: 11.6, points: 5.8 },
-  { id: 'RBW', category: 'baby', name: 'FRESH baby body & hair wash', price: 8.2, points: 4.1 },
 ]
 
 const BY_ID = new Map(PRODUCTS_ES.map((product) => [product.id, product]))

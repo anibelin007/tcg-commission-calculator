@@ -10,19 +10,19 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (26)
+## Available (31)
 
-`BAC`, `BCL`, `BDB`, `BFB`, `BGL`, `BHB`, `BHC`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
+`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
 
-## Missing (89)
+## Missing (76)
 
-**Priority** (most used in simulations): `BCE` FRESH cream light, `BCM` FRESH cream rich, `BGS` FRESH toner pure, `BHS` FRESH hydro serum, `BP2` FRESH skin care set medium, `BSA` FRESH anti wrinkle serum, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
+**Priority** (most used in simulations): `BP2` FRESH skin care set medium, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
 
 Photo received but product missing from the points table: «CAPS fem meno» (not the same as `CFV` CAPS fem); waiting for its price and points.
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
-### Sets (11)
+### Sets (6)
 
 | Id | Product |
 |---|---|
@@ -31,29 +31,19 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BP3-BHS` | FRESH skin care set rich - alternative serum |
 | `BP-MEN-BHS` | FRESH skin care set for men |
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
-| `HAIRCARE-SE` | FRESH hair care x-mas set |
 | `RB12-CBH-FL` | FRESH timeless beauty set |
-| `RMABR-FEM` | FRESH brush on x-mas set - exfoliating |
-| `RMABR-FPEM` | FRESH brush on x-mas set - peptide performance |
-| `RMABR-FPM` | FRESH brush on x-mas set - purifying |
-| `RX-2026-2` | FRESH kiss & care x-mas set |
 
-### FRESH (45)
+### FRESH (40)
 
 | Id | Product |
 |---|---|
 | `BAS` | FRESH eye serum |
 | `BAS-BAC` | FRESH eyeconic duo |
-| `BCE` | FRESH cream light |
-| `BCM` | FRESH cream rich |
 | `BCN` | FRESH overnight face treatment |
 | `BDO` | FRESH deodorant |
-| `BGS` | FRESH toner pure |
-| `BHS` | FRESH hydro serum |
 | `BMF` | FRESH moisturiser for men |
 | `BML-SH` | FRESH body milk light shimmer |
 | `BMR` | FRESH body milk rich |
-| `BSA` | FRESH anti wrinkle serum |
 | `BSB` | FRESH sunscreen medium SPF 25 |
 | `BSR` | FRESH soap |
 | `BSR-LE-LE` | FRESH soap lemon & elderberry |
@@ -143,10 +133,3 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 |---|---|
 | `D-EAT` | RINGANA COMPLETE d-eat |
 
-### Baby (3)
-
-| Id | Product |
-|---|---|
-| `RBC` | FRESH baby cream |
-| `RBDC` | FRESH baby bum cream |
-| `RBW` | FRESH baby body & hair wash |
