@@ -197,6 +197,15 @@
     "commission": "Estimated commission of your plan",
     "commissionWithOwn": "If you make those {{own}} CT points: {{amount}}.",
     "approximate": "Approximate commission: we do not know in which generation your teams’ points are, so we spread them like your generations in «My current commission» (or all in the 1st generation if there is no data).",
+    "today": {
+      "title": "What you have made so far",
+      "volumes": "So far: TT {{tt}} · TT-1 {{tt1}} · TT-2 {{tt2}} · TT-3 {{tt3}}",
+      "targetMet": "With what you have made so far you already reach Target Level {{level}}!",
+      "ownNeeded": "For Target Level {{level}}, with what your teams have made so far, you need {{extra}} more CT points ({{own}} in total).",
+      "reached": "Today you would reach Target Level {{level}}",
+      "reachedNone": "Today you would not reach Target Level 1 yet.",
+      "commission": "Estimated commission with what you have made so far"
+    },
     "clear": "Delete plan",
     "motivation": {
       "level1": "Active 🔄",
