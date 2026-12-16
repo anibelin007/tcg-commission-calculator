@@ -18,6 +18,12 @@ describe('points table ES (S-07)', () => {
     expect(findProduct(CAPS_MOVE_ID)).toMatchObject({ price: 46.2, points: 23.9 })
   })
 
+  it('has CAPS fem meno apart from CAPS fem (PO, RINGANA shop ES, 2026-12-16)', () => {
+    expect(findProduct('CFM')).toMatchObject({ name: 'CAPS fem meno', price: 61.7, points: 32.9 })
+    expect(findProduct('CFM3')).toMatchObject({ price: 166.6, points: 79.9 })
+    expect(findProduct('CFV')).toMatchObject({ price: 56.7, points: 30.6 })
+  })
+
   it('every Founder Bonus Set reaches level 1 on its own (S-18)', () => {
     expect(FOUNDER_SETS.every((set) => set.points >= 110)).toBe(true)
   })

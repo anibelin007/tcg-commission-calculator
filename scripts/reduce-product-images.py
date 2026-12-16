@@ -15,7 +15,11 @@ from scipy import ndimage
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'src', 'assets', 'products')
 # Sets of several products: keep every piece, there are no badges to remove.
-KEEP_ALL_PREFIXES = ('BP',)
+KEEP_ALL_PREFIXES = ('BP', 'WP1')
+# Drink boxes come with a bottle beside them: keep it too. Award badges always sit in the
+# top-right corner of RINGANA photos, so pieces starting there are dropped.
+SIDE_PIECE_PREFIXES = ('RB12', 'RD12', 'RE12', 'RF12', 'RI12')
+BADGE_COLUMN = 0.75
 
 
 def reduce(path: str, product_id: str) -> None:
@@ -31,7 +35,8 @@ def reduce(path: str, product_id: str) -> None:
         keep = np.zeros_like(mask)
         for index, (r, c) in enumerate(boxes, start=1):
             inside = r.start >= rows.start - 5 and r.stop <= rows.stop + 5 and c.start >= cols.start - 5 and c.stop <= cols.stop + 5
-            if index == biggest or inside:
+            side = product_id.startswith(SIDE_PIECE_PREFIXES) and c.start < BADGE_COLUMN * mask.shape[1]
+            if index == biggest or inside or side:
                 keep |= labels == index
         pixels[~keep, 3] = 0
     image = Image.fromarray(pixels)

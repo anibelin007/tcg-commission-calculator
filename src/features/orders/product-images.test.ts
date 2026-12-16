@@ -12,8 +12,9 @@ describe('product images (D-029)', () => {
     expect(productImage('CDG3')).toBe(productImage('CDG'))
   })
 
-  it('illustrates the fresh & beautiful light and rich Founder Bonus Sets with the skin care set', () => {
+  it('illustrates the fresh & beautiful Founder Bonus Sets with the skin care sets', () => {
     expect(founderImage('fresh-light')).toBe(productImage('BP1'))
+    expect(founderImage('fresh-medium')).toBe(productImage('BP2-BGL'))
     expect(founderImage('fresh-rich')).toBe(productImage('BP3'))
     expect(founderImage('sport')).toBeUndefined()
   })
@@ -27,8 +28,11 @@ describe('product images (D-029)', () => {
 
   it('lists the photos still missing, without multi-packs', () => {
     const missing = idsMissingImage(PRODUCTS_ES.map((product) => product.id))
-    expect(missing).toContain('BP2')
+    expect(missing).toContain('CSP')
+    expect(missing).not.toContain('BP2-BGL')
     expect(missing).not.toContain('CDG3')
+    expect(missing).not.toContain('CFM3')
+    expect(missing).not.toContain('CFM')
     expect(missing).not.toContain('RB24')
     expect(missing).not.toContain('BCL')
     expect(FOUNDER_SETS.length).toBe(6)
