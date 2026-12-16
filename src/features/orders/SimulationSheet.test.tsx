@@ -120,6 +120,7 @@ describe('PDF sheets (D-028, D-029)', () => {
     expect(html).toContain('Socia 1: alta en dic 26')
     expect(html).toContain('En la 4.ª liquidación (abr 27) se conseguiría')
     expect(html).toContain('bono Fast Track 2000,00 €')
+    expect(html).toContain('>Total</th>')
     expect(html).toContain('Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 (825 puntos)')
     expect(html).not.toContain('ago 27')
     expect(html).not.toMatch(/\b(tu|tus|te|Tu|Tus)\b/)
