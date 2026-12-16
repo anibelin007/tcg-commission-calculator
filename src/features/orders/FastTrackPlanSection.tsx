@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Market } from '../../domain/commission'
-import { FAST_TRACK_PLAN_LENGTHS, PARTNER_LEVELS, partnerPoints, type FastTrackPlan, type PartnerLevel } from '../../domain/orders'
+import { FAST_TRACK_PLAN_LENGTHS, PARTNER_LEVELS, PLAN_LEVEL, partnerPoints, type FastTrackPlan, type PartnerLevel } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
 import { planStep } from './plan-text'
 import { selectClass } from './ProductSelect'
@@ -95,6 +95,7 @@ export function FastTrackPlanSection(props: FastTrackPlanSectionProps) {
             </p>
             <p>{t('orders.sheet.planTotal', { count: plan.months, amount: money(plan.total) })}</p>
           </div>
+          <p className="rounded bg-tcg-surface-strong px-4 py-3 font-semibold text-tcg-heading">{t('orders.sheet.planDuplicate', { points: points(partnerPoints(market, PLAN_LEVEL)) })}</p>
           <p className="text-sm">{t('orders.plan.note')}</p>
         </>
       )}

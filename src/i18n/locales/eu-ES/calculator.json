@@ -396,7 +396,8 @@
       "planStepPartner": "{{number}}. bazkideari alta eman",
       "planStart": "1. bazkidea: alta {{month}}, alta-hilabete berean. Bazkide bakoitza aktibotzat hartzen da bere lehen likidaziotik; bazkide bakoitzeko {{points}} puntu suposatzen dira.",
       "planResult": "{{count}}. likidazioan ({{label}}) lortuko litzatekeena: kalkulatutako komisioa {{commission}} + Fast Track bonua {{bonus}} = {{amount}}",
-      "planTotal": "Planaren {{count}} hilabeteetan: {{amount}} guztira (kalkulatutako komisioak eta Fast Track bonuak)"
+      "planTotal": "Planaren {{count}} hilabeteetan: {{amount}} guztira (kalkulatutako komisioak eta Fast Track bonuak)",
+      "planDuplicate": "Bazkide berri bakoitzak plan bera jarrai dezake: 3. helburura iristea ({{points}} puntu), hilean bazkide bat altan ematea eta bere Fast Track-a lortzeko aukera izatea. Hasiera oso ona talde osoarentzat."
     },
     "quickAdd": "Gehitu azkar",
     "quickAddItem": "Gehitu {{name}}",

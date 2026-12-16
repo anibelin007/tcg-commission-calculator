@@ -252,8 +252,10 @@ Approved direction by the PO (D-002, D-013); exact behaviour still to be specifi
   the lowest CT that reaches the month's level with those teams (BR-07), with an estimate in euros
   at the average price per point of the example orders. Each month shows the estimated commission
   and the Fast Track bonus; the result gives the last month (commission + bonus) and the total of
-  the plan. All new partners bring the same points (level 1/2/3 minimum, default level 1), constant
-  every month — *Provisional decision*. Shown in the tab and in the simulation sheet. Neutral
+  the plan. All new partners bring the same points (level 1/2/3 minimum, default level 3: each new
+  partner is meant to follow this same plan), constant every month — *Provisional decision*. A
+  closing line says that every new partner can follow the same plan (level 3, one partner a month,
+  her own Fast Track). Shown in the tab and in the simulation sheet. Neutral
   infinitive wording and conditional results per BR-21 («Conseguir …», «se conseguiría»).
 - **PF-05 Import** of current and previous-month points from RINGANA with the partner's own
   session (D-018); prerequisites Q-17 to Q-19.

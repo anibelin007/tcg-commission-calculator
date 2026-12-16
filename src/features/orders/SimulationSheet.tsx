@@ -5,6 +5,8 @@ import {
   FAST_TRACK_TABLE_EUR,
   fastTrackRequirement,
   findProduct,
+  partnerPoints,
+  PLAN_LEVEL,
   type FastTrackMonth,
   type FastTrackPlan,
   type FounderSet,
@@ -310,6 +312,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                     })}
                   </p>
                   <p>{t('orders.sheet.planTotal', { count: plan.months, amount: money(plan.total) })}</p>
+                  <p className="font-semibold text-tcg-primary">{t('orders.sheet.planDuplicate', { points: points(partnerPoints(market, PLAN_LEVEL)) })}</p>
                 </>
               ) : (
                 <>

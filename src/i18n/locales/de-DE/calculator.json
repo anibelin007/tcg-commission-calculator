@@ -396,7 +396,8 @@
       "planStepPartner": "Partnerin {{number}} anmelden",
       "planStart": "Partnerin 1 kommt im {{month}} dazu, dem Anmeldemonat. Jede Partnerin zählt ab ihrer ersten Abrechnung als aktiv; angenommen werden {{points}} Punkte pro Partnerin.",
       "planResult": "In der {{count}}. Abrechnung ({{label}}) käme dazu: geschätzte Provision {{commission}} + Fast-Track-Bonus {{bonus}} = {{amount}}",
-      "planTotal": "In den {{count}} Monaten des Plans: {{amount}} insgesamt (geschätzte Provisionen und Fast-Track-Boni)"
+      "planTotal": "In den {{count}} Monaten des Plans: {{amount}} insgesamt (geschätzte Provisionen und Fast-Track-Boni)",
+      "planDuplicate": "Jede neue Partnerin kann denselben Plan verfolgen: Stufe 3 erreichen ({{points}} Punkte), jeden Monat eine Partnerin anmelden und ihren eigenen Fast Track anstreben. Ein sehr guter Start für das ganze Team."
     },
     "quickAdd": "Schnell hinzufügen",
     "quickAddItem": "{{name}} hinzufügen",

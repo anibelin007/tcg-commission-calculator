@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FAST_TRACK_MONTHS, FOUNDER_SETS, FOUR_STEPS_ID, findProduct, planFastTrack, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { FAST_TRACK_MONTHS, FOUNDER_SETS, FOUR_STEPS_ID, findProduct, planFastTrack, PLAN_LEVEL, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
 import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, shortMonthLabel, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
@@ -46,7 +46,7 @@ export function OrdersPage() {
   const withFastTrack = prospect && starter.fastTrack
   // With the Fast Track plan (D-030) the active partner of the first month is the plan's partner 1.
   const planMonths = withFastTrack ? (data.planMonths ?? 0) : 0
-  const planPartnerLevel = data.planPartnerLevel ?? 1
+  const planPartnerLevel = data.planPartnerLevel ?? PLAN_LEVEL
   const partners = useMemo(() => (planMonths > 0 ? [planPartnerLevel] : parsed.partners), [planMonths, planPartnerLevel, parsed])
   const simulation = useMemo(() => simulateOrders({ orders: parsed.orders, founderSet, partners }, SPAIN), [parsed, founderSet, partners])
   const fastTrack = withFastTrack ? fastTrackMonth(1, simulation.result.level, partners.length) : null

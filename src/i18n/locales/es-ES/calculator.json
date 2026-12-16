@@ -396,7 +396,8 @@
       "planStepPartner": "dar de alta a la socia {{number}}",
       "planStart": "Socia 1: alta en {{month}}, el mismo mes del alta. Cada socia cuenta como activa desde su primera liquidación; se suponen {{points}} puntos por socia.",
       "planResult": "En la {{count}}.ª liquidación ({{label}}) se conseguiría: comisión estimada {{commission}} + bono Fast Track {{bonus}} = {{amount}}",
-      "planTotal": "En los {{count}} meses del plan: {{amount}} en total (comisiones estimadas y bonos Fast Track)"
+      "planTotal": "En los {{count}} meses del plan: {{amount}} en total (comisiones estimadas y bonos Fast Track)",
+      "planDuplicate": "Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 ({{points}} puntos), dar de alta a una socia al mes y optar a su propio Fast Track. Un muy buen comienzo para todo el equipo."
     },
     "quickAdd": "Añadir rápido",
     "quickAddItem": "Añadir {{name}}",
