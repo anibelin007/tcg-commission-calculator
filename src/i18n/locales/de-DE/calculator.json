@@ -389,6 +389,7 @@
       "planLevel": "Stufe",
       "planCommission": "Geschätzte Provision",
       "planBonus": "Fast-Track-Bonus",
+      "planRowTotal": "Gesamt",
       "planLevelValue": "Stufe {{level}}",
       "planStepFirst": "Beispielbestellungen: {{points}} Punkte",
       "planStepMissing": "es fehlen {{points}} Punkte für Stufe {{level}}",

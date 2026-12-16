@@ -83,7 +83,7 @@ export function FastTrackPlanSection(props: FastTrackPlanSectionProps) {
                 </span>
                 <span>{planStep((key, options) => t(key, options), row, { points, money }, props.euroPerPoint)}</span>
                 <span className="text-sm">
-                  {t('orders.sheet.planActive')}: {row.activePartners} · {t('orders.sheet.planCommission')}: {money(row.commission.amount)} · {t('orders.sheet.planBonus')}: <strong>{money(row.fastTrack.bonus)}</strong>
+                  {t('orders.sheet.planActive')}: {row.activePartners} · {t('orders.sheet.planCommission')}: {money(row.commission.amount)} · {t('orders.sheet.planBonus')}: {money(row.fastTrack.bonus)} · {t('orders.sheet.planRowTotal')}: <strong>{money(row.commission.amount + row.fastTrack.bonus)}</strong>
                 </span>
               </li>
             ))}
