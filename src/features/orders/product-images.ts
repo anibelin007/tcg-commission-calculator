@@ -24,10 +24,12 @@ const MULTIPACKS: Readonly<Record<string, string>> = {
   RI24: 'RI12',
 }
 
-/** Ids that show the photo of another id: multi-packs, «Set of 3» (id + 3) and Founder Bonus Sets. */
+/** Ids that show the photo of another id: multi-packs, «Set of 3» (id + 3) and Founder Bonus Sets
+ * (fresh & beautiful light / medium / rich: the skin care set light, medium with toner calm, rich). */
 const ALIASES: Readonly<Record<string, string>> = {
   ...MULTIPACKS,
   'founder:fresh-light': 'BP1',
+  'founder:fresh-medium': 'BP2-BGL',
   'founder:fresh-rich': 'BP3',
 }
 

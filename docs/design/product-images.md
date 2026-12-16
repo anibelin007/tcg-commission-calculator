@@ -3,36 +3,31 @@
 Photos of tab 4 and its PDF sheets live in `src/assets/products/<id>.webp` (id of the points
 table, cut out on a transparent background, award badges removed, at most 360 px, WebP).
 Multi-packs (sets of 3 and 5, drink sets) reuse the photo of the single product; the
-«fresh & beautiful light / rich» Founder Bonus Sets reuse the skin care set light / rich.
+«fresh & beautiful light / medium / rich» Founder Bonus Sets reuse the skin care set light, medium with toner calm («los 4 pasos») and rich.
 Products without a photo show a tile with their name.
 
 How to add one: a PNG/WebP with a transparent or white background, named after the product.
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (21)
+## Available (26)
 
-`BAC`, `BCL`, `BDB`, `BFB`, `BGL`, `BHB`, `BHC`, `BML`, `BP1`, `BP3`, `BRM`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
+`BAC`, `BCL`, `BDB`, `BFB`, `BGL`, `BHB`, `BHC`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
 
-## Missing (94)
+## Missing (89)
 
-**Priority** (most used in simulations): `BCE` FRESH cream light, `BCM` FRESH cream rich, `BGS` FRESH toner pure, `BHS` FRESH hydro serum, `BP1-BGL` FRESH skin care set light - alternative toner, `BP2` FRESH skin care set medium, `BP2-BGL` FRESH skin care set medium - alternative toner, `BP3-BGS` FRESH skin care set rich - alternative toner, `BSA` FRESH anti wrinkle serum, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
+**Priority** (most used in simulations): `BCE` FRESH cream light, `BCM` FRESH cream rich, `BGS` FRESH toner pure, `BHS` FRESH hydro serum, `BP2` FRESH skin care set medium, `BSA` FRESH anti wrinkle serum, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
 
 Photo received but product missing from the points table: «CAPS fem meno» (not the same as `CFV` CAPS fem); waiting for its price and points.
 
-Founder Bonus Sets without a photo: fresh & beautiful medium, BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
+Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
-### Sets (16)
+### Sets (11)
 
 | Id | Product |
 |---|---|
-| `BP1-BGL` | FRESH skin care set light - alternative toner |
 | `BP1-BSA` | FRESH skin care set light - alternative serum |
 | `BP2` | FRESH skin care set medium |
-| `BP2-BGL` | FRESH skin care set medium - alternative toner |
-| `BP2-BSA` | FRESH skin care set medium - alternative serum |
-| `BP2-BSA-BGL` | FRESH skin care set medium - alternative serum & toner |
-| `BP3-BGS` | FRESH skin care set rich - alternative toner |
 | `BP3-BHS` | FRESH skin care set rich - alternative serum |
 | `BP-MEN-BHS` | FRESH skin care set for men |
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
