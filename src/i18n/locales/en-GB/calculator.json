@@ -80,9 +80,14 @@
       "title": "Your estimated commission by CT",
       "subtitle": "With your teams’ forecast. The jumps are Target Level changes.",
       "xAxis": "Your CT (points)",
-      "current": "Now",
+      "current": "Forecast",
       "tooltip": "CT {{ct}} → {{amount}} ({{level}})",
-      "noLevel": "no level"
+      "noLevel": "no level",
+      "today": "Today",
+      "legendForecast": "With your teams’ forecast",
+      "legendToday": "With what your teams have made so far",
+      "subtitleToday": "Two lines: with your teams’ forecast and with what they have made so far. The jumps are Target Level changes.",
+      "tooltipToday": "CT {{ct}} → forecast {{forecast}} ({{forecastLevel}}) · today {{today}} ({{todayLevel}})"
     }
   },
   "legs": {

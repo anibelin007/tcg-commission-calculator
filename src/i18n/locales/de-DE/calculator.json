@@ -80,9 +80,14 @@
       "title": "Deine geschätzte Provision nach KU",
       "subtitle": "Mit der Prognose deiner Teams. Die Sprünge sind Wechsel der Zielstufe.",
       "xAxis": "Dein KU (Punkte)",
-      "current": "Jetzt",
+      "current": "Prognose",
       "tooltip": "KU {{ct}} → {{amount}} ({{level}})",
-      "noLevel": "keine Zielstufe"
+      "noLevel": "keine Zielstufe",
+      "today": "Heute",
+      "legendForecast": "Mit der Prognose deiner Teams",
+      "legendToday": "Mit dem, was deine Teams bisher erreicht haben",
+      "subtitleToday": "Zwei Linien: mit der Prognose deiner Teams und mit dem bisher Erreichten. Die Sprünge sind Wechsel der Zielstufe.",
+      "tooltipToday": "KU {{ct}} → Prognose {{forecast}} ({{forecastLevel}}) · heute {{today}} ({{todayLevel}})"
     }
   },
   "legs": {

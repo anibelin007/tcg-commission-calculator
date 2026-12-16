@@ -10,6 +10,8 @@ interface CommissionChartProps {
   current: CommissionResult
   /** Extra own points to the next level, to keep the next jump in view. */
   nextExtraOwn: number | null
+  /** What has been made so far (current month, PO 2026-12-16): a second line with a «today» point. */
+  today?: { input: CommissionInput; current: CommissionResult } | null
 }
 
 const WIDTH = 640
@@ -19,31 +21,37 @@ const PLOT_W = WIDTH - MARGIN.left - MARGIN.right
 const PLOT_H = HEIGHT - MARGIN.top - MARGIN.bottom
 
 /**
- * Single-series step chart: estimated commission against own CT, team unchanged (PF-04).
+ * Step chart: estimated commission against own CT, team unchanged (PF-04). With «made so far»
+ * entered it adds a second line with the legs as they are today and a «today» point (D-032).
  * Brand colour for the mark, text tokens for labels, hairline grid, crosshair + tooltip on
  * hover/focus; the keyboard readout (arrow keys) reaches every value and the next-level summary
  * states the key jump in text (PO: only the next level matters).
  */
-export function CommissionChart({ input, market, current, nextExtraOwn }: CommissionChartProps) {
+export function CommissionChart({ input, market, current, nextExtraOwn, today = null }: CommissionChartProps) {
   const { t, i18n } = useTranslation('calculator')
   const locale = i18n.language
   const [hoverCt, setHoverCt] = useState<number | null>(null)
   const ct = input.customerTurnover
   const maxOwn = Math.max(1000, ct * 1.5, nextExtraOwn !== null ? (ct + nextExtraOwn) * 1.2 : 0)
   const curve = useMemo(() => commissionCurve(input, market, maxOwn), [input, market, maxOwn])
+  const todayCurve = useMemo(() => (today ? commissionCurve(today.input, market, maxOwn) : null), [today, market, maxOwn])
   const xTicks = niceTicks(maxOwn)
-  const yTicks = niceTicks(Math.max(...curve.map((point) => point.amount), current.amount, 1))
+  const yTicks = niceTicks(Math.max(...curve.map((point) => point.amount), ...(todayCurve ?? []).map((point) => point.amount), current.amount, 1))
   const xMax = xTicks.at(-1)!
   const yMax = yTicks.at(-1)!
   const x = (value: number) => MARGIN.left + (value / xMax) * PLOT_W
   const y = (value: number) => MARGIN.top + PLOT_H - (value / yMax) * PLOT_H
-  const line = curve.map((point, i) => `${i === 0 ? 'M' : 'L'}${x(point.ownTurnover).toFixed(1)},${y(point.amount).toFixed(1)}`).join(' ')
+  const path = (points: typeof curve) => points.map((point, i) => `${i === 0 ? 'M' : 'L'}${x(point.ownTurnover).toFixed(1)},${y(point.amount).toFixed(1)}`).join(' ')
+  const line = path(curve)
+  const todayLine = todayCurve ? path(todayCurve) : null
+  const todayCt = today ? Math.min(today.input.customerTurnover, xMax) : 0
   const area = `${line} L${x(curve.at(-1)!.ownTurnover).toFixed(1)},${y(0)} L${x(0)},${y(0)} Z`
   const money = (value: number) => formatAmount(locale, value, market.currency)
   const compactMoney = (value: number) =>
     new Intl.NumberFormat(locale, { style: 'currency', currency: market.currency, notation: 'compact', maximumFractionDigits: 1 }).format(value)
   const levelName = (level: number | null) => (level === null ? t('simulation.chart.noLevel') : t('result.level', { level }))
   const hover = hoverCt === null ? null : computeCommission({ ...input, customerTurnover: hoverCt }, market)
+  const hoverToday = hoverCt === null || !today ? null : computeCommission({ ...today.input, customerTurnover: hoverCt }, market)
 
   const pointerToCt = (clientX: number, svg: SVGSVGElement) => {
     const box = svg.getBoundingClientRect()
@@ -56,7 +64,19 @@ export function CommissionChart({ input, market, current, nextExtraOwn }: Commis
     <figure className="flex flex-col gap-2">
       <figcaption>
         <p className="text-lg font-semibold text-tcg-heading">{t('simulation.chart.title')}</p>
-        <p className="text-sm">{t('simulation.chart.subtitle')}</p>
+        <p className="text-sm">{t(today ? 'simulation.chart.subtitleToday' : 'simulation.chart.subtitle')}</p>
+        {today && (
+          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-tcg-heading">
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block h-0.5 w-5 rounded bg-tcg-primary" />
+              {t('simulation.chart.legendForecast')}
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block h-0 w-5 border-t-2 border-dashed border-tcg-accent" />
+              {t('simulation.chart.legendToday')}
+            </li>
+          </ul>
+        )}
       </figcaption>
       <div className="relative">
         <svg
@@ -93,14 +113,24 @@ export function CommissionChart({ input, market, current, nextExtraOwn }: Commis
           </text>
           <path d={area} className="fill-tcg-primary" fillOpacity={0.1} />
           <path d={line} className="stroke-tcg-primary" fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          {todayLine && <path d={todayLine} className="stroke-tcg-accent" fill="none" strokeWidth={2} strokeDasharray="6 4" strokeLinejoin="round" strokeLinecap="round" />}
           <circle cx={x(Math.min(ct, xMax))} cy={y(current.amount)} r={5} className="fill-tcg-primary stroke-white" strokeWidth={2} />
           <text x={x(Math.min(ct, xMax))} y={y(current.amount) - 12} textAnchor="middle" className="fill-tcg-heading text-[11px] font-semibold">
             {t('simulation.chart.current')}
           </text>
+          {today && (
+            <>
+              <circle cx={x(todayCt)} cy={y(today.current.amount)} r={5} className="fill-tcg-accent stroke-white" strokeWidth={2} />
+              <text x={x(todayCt)} y={y(today.current.amount) + 20} textAnchor="middle" className="fill-tcg-heading text-[11px] font-semibold">
+                {t('simulation.chart.today')}
+              </text>
+            </>
+          )}
           {hover && hoverCt !== null && (
             <g pointerEvents="none">
               <line x1={x(hoverCt)} x2={x(hoverCt)} y1={MARGIN.top} y2={y(0)} className="stroke-tcg-body" strokeWidth={1} />
               <circle cx={x(hoverCt)} cy={y(hover.amount)} r={4} className="fill-tcg-primary stroke-white" strokeWidth={2} />
+              {hoverToday && <circle cx={x(hoverCt)} cy={y(hoverToday.amount)} r={4} className="fill-tcg-accent stroke-white" strokeWidth={2} />}
             </g>
           )}
         </svg>
@@ -110,7 +140,9 @@ export function CommissionChart({ input, market, current, nextExtraOwn }: Commis
             className="pointer-events-none absolute top-1 rounded border border-tcg-surface-strong bg-white px-2 py-1 text-xs text-tcg-heading shadow-xs"
             style={{ left: `${(x(hoverCt) / WIDTH) * 100}%`, transform: hoverCt > xMax / 2 ? 'translateX(-105%)' : 'translateX(5%)' }}
           >
-            {t('simulation.chart.tooltip', { ct: formatPoints(locale, hoverCt), amount: money(hover.amount), level: levelName(hover.level) })}
+            {hoverToday
+              ? t('simulation.chart.tooltipToday', { ct: formatPoints(locale, hoverCt), forecast: money(hover.amount), forecastLevel: levelName(hover.level), today: money(hoverToday.amount), todayLevel: levelName(hoverToday.level) })
+              : t('simulation.chart.tooltip', { ct: formatPoints(locale, hoverCt), amount: money(hover.amount), level: levelName(hover.level) })}
           </div>
         )}
       </div>

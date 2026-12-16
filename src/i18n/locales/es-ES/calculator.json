@@ -80,9 +80,14 @@
       "title": "Tu comisión estimada según tu VC",
       "subtitle": "Con la previsión de tus patas. Los saltos son los cambios de meta.",
       "xAxis": "Tu VC (puntos)",
-      "current": "Ahora",
+      "current": "Previsión",
       "tooltip": "VC {{ct}} → {{amount}} ({{level}})",
-      "noLevel": "sin meta"
+      "noLevel": "sin meta",
+      "today": "Hoy",
+      "legendForecast": "Con la previsión de tus patas",
+      "legendToday": "Con lo que llevan hoy tus patas",
+      "subtitleToday": "Las dos líneas: con la previsión de tus patas y con lo que llevan hasta hoy. Los saltos son los cambios de meta.",
+      "tooltipToday": "VC {{ct}} → previsión {{forecast}} ({{forecastLevel}}) · hoy {{today}} ({{todayLevel}})"
     }
   },
   "legs": {
