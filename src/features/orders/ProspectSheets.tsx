@@ -31,6 +31,7 @@ interface ProspectSheetsProps {
   registrationShort: string
   /** Fast Track plan (PF-10), if any. */
   plan: FastTrackPlan | null
+  euroPerPoint: number
   today: Date
 }
 
@@ -43,7 +44,7 @@ export function ProspectSheets(props: ProspectSheetsProps) {
   const fileName = (key: string, ...extra: string[]) => [t(key), prospectName.trim(), ...extra].filter(Boolean).join(' – ')
   // The founder set and the partners tell apart several simulations for the same person.
   const simulationFile = () =>
-    fileName('orders.sheet.fileSimulation', founderSet?.name.replace(/^Founder Bonus /, '') ?? '', partnersPart((key, options) => t(key, options), simulation?.partnerPoints.length ?? 0), props.plan ? t('orders.sheet.filePlan', { month: props.plan.target }) : '')
+    fileName('orders.sheet.fileSimulation', founderSet?.name.replace(/^Founder Bonus /, '') ?? '', partnersPart((key, options) => t(key, options), simulation?.partnerPoints.length ?? 0), props.plan ? t('orders.sheet.filePlan', { count: props.plan.months }) : '')
   const header = { registration: props.registration, prospectName, contact: contact.state, today: props.today }
 
   return (
@@ -73,6 +74,7 @@ export function ProspectSheets(props: ProspectSheetsProps) {
             fastTrackMonths={props.fastTrackMonths}
             registrationShort={props.registrationShort}
             plan={props.plan}
+            euroPerPoint={props.euroPerPoint}
           />
         </PrintPortal>
       )}

@@ -15,6 +15,7 @@ import {
 import { formatAmount, formatPoints, formatRate } from '../../shared/format'
 import type { SheetContact } from '../../state/sheet-contact'
 import { founderImage, productImage } from './product-images'
+import { planStep } from './plan-text'
 import { ProductThumb } from './ProductThumb'
 import { scenarioParts } from './scenario'
 import { SheetFooter } from './SheetFooter'
@@ -37,6 +38,8 @@ interface SimulationSheetProps {
   registrationShort: string
   /** Fast Track plan (PF-10, D-030): replaces the month-by-month minimums. */
   plan: FastTrackPlan | null
+  /** Euros per point of the example orders, to express the plan's points as sales. */
+  euroPerPoint: number
   prospectName: string
   contact: SheetContact
   today: Date
@@ -80,7 +83,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
     activePartners: simulation.partnerPoints.length,
   })
   const plan = fastTrack ? props.plan : null
-  if (plan) scenario.push(t('orders.sheet.scenarioPlan', { month: plan.target }))
+  if (plan) scenario.push(t('orders.sheet.scenarioPlan', { count: plan.months }))
   const planLast = plan?.rows.at(-1) ?? null
   const highlighted = planLast ? planLast.fastTrack.bonus : fastTrack?.bonus
 
@@ -209,40 +212,40 @@ export function SimulationSheet(props: SimulationSheetProps) {
           <h2 className={sectionTitle}>{t('orders.sheet.fastTrackTitle')}</h2>
           {plan ? (
             <>
-              <table className="w-full table-fixed border-collapse text-center tabular-nums">
+              <h3 className="mb-1 text-[10pt] font-semibold text-tcg-heading">{t('orders.sheet.planTitle')}</h3>
+              <table className="w-full border-collapse tabular-nums">
                 <thead>
                   <tr>
-                    <th scope="row" className={`${head} w-[24%] text-left`}>{t('orders.sheet.ftMonth')}</th>
-                    {plan.rows.map((row) => (
-                      <th key={row.month} scope="col" className={`${headBase} ${row.month === plan.target ? 'bg-tcg-accent' : 'bg-tcg-surface-strong'}`}>
-                        <span className="block text-[10pt]">{row.month}</span>
-                        <span className="block font-normal normal-case">{props.fastTrackMonths[row.month - 1]}</span>
-                      </th>
-                    ))}
+                    <th scope="col" className={`${head} w-[16%]`}>{t('orders.sheet.ftMonth')}</th>
+                    <th scope="col" className={head}>{t('orders.sheet.planTodo')}</th>
+                    <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planActive')}</th>
+                    <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planLevel')}</th>
+                    <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.planCommission')}</th>
+                    <th scope="col" className={`${head} w-[11%]`}>{t('orders.sheet.planBonus')}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {(
-                    [
-                      ['planJoining', (row) => (row.joining ? t('orders.partners.name', { number: row.joining }) : '—')],
-                      ['planActive', (row) => String(row.activePartners)],
-                      ['planMinimum', (row) => t('orders.plan.minimumValue', { level: row.requirement.level, count: row.requirement.partners })],
-                      ['planNeeded', (row) => points(row.requiredCt)],
-                      ['planCommission', (row) => money(row.commission.amount)],
-                      ['planBonus', (row) => money(row.fastTrack.bonus)],
-                    ] as const satisfies readonly (readonly [string, (row: FastTrackPlan['rows'][number]) => string])[]
-                  ).map(([key, value]) => (
-                    <tr key={key}>
-                      <th scope="row" className={rowHead}>{t(`orders.sheet.${key}`)}</th>
-                      {plan.rows.map((row) => (
-                        <td key={row.month} className={`${cell} ${row.month === plan.target ? 'bg-tcg-accent/40 font-semibold' : ''}`}>{value(row)}</td>
-                      ))}
-                    </tr>
-                  ))}
+                  {plan.rows.map((row) => {
+                    const last = row.month === plan.months
+                    const tone = last ? 'bg-tcg-accent/40 font-semibold text-tcg-heading' : ''
+                    return (
+                      <tr key={row.month} className={tone}>
+                        <th scope="row" className={`${cell} text-left`}>
+                          <span className="block font-semibold text-tcg-heading">{row.month}</span>
+                          <span className="block text-[8pt] font-normal">{props.fastTrackMonths[row.month - 1]}</span>
+                        </th>
+                        <td className={cell}>{planStep((key, options) => t(key, options), row, { points, money }, props.euroPerPoint)}</td>
+                        <td className={`${cell} text-center`}>{row.activePartners}</td>
+                        <td className={`${cell} text-center`}>{row.commission.level === null ? t('orders.result.noLevel') : t('orders.sheet.planLevelValue', { level: row.commission.level })}</td>
+                        <td className={`${cell} text-right`}>{money(row.commission.amount)}</td>
+                        <td className={`${cell} text-right`}>{money(row.fastTrack.bonus)}</td>
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
               <p className="mt-1 text-[8pt]">
-                {t('orders.sheet.planNote', { month: props.registrationShort, partners: plan.rows.at(-1)?.teamVolumes.map((volume) => points(volume)).join(' · ') ?? '' })}
+                {t('orders.sheet.planStart', { month: props.registrationShort, points: points(simulation.partnerPoints[0] ?? 0) })}
               </p>
             </>
           ) : (
@@ -298,9 +301,15 @@ export function SimulationSheet(props: SimulationSheetProps) {
               {plan && planLast ? (
                 <>
                   <p className="font-semibold text-tcg-heading">
-                    {t('orders.sheet.planSummary', { month: plan.target, label: props.fastTrackMonths[plan.target - 1] ?? '', level: planLast.requirement.level, count: planLast.activePartners, amount: money(planLast.fastTrack.bonus) })}
+                    {t('orders.sheet.planResult', {
+                      count: plan.months,
+                      label: props.fastTrackMonths[plan.months - 1] ?? '',
+                      commission: money(planLast.commission.amount),
+                      bonus: money(planLast.fastTrack.bonus),
+                      amount: money(planLast.commission.amount + planLast.fastTrack.bonus),
+                    })}
                   </p>
-                  <p>{t('orders.sheet.planTotal', { total: money(plan.totalBonus) })}</p>
+                  <p>{t('orders.sheet.planTotal', { count: plan.months, amount: money(plan.total) })}</p>
                 </>
               ) : (
                 <>

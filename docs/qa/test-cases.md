@@ -92,11 +92,11 @@ Derived from BR-07 (EU-ES p. 5–6) and BR-24 (EU-ES p. 17–22). Tests in `src/
 
 | ID | Case | Expected |
 |---|---|---|
-| FTP-01 | Target month 4, four new partners at 110 | lowest CT 110 / 385 / 825 / 2,870 (level 4: CT 440 and TT-1 3,200 = CT + 3 × 110); levels 1–4; bonus 0 / 100 / 200 / 2,000 €; plan total 2,300 € |
-| FTP-02 | Same with partners at 825 | lowest CT 110 / 220 (220 + TT 1,000) / 330 (330 + TT-1 1,600) / 725 (440 and TT-1 = CT + 2,475); month 4 bonus 2,000 € |
-| FTP-03 | Target 2 with three partners; target 12 | only partners 1–2 are used; the target is clamped to 8 months |
-| FTP-04 | Target month 8, eight partners at 5,000 | level 8 + 6 partners; TT-3 = CT + 25,000 ≥ 20,000, so CT 660 decides; bonus 10,000 € |
-| FTP-05 | Simulation sheet with the FTP-01 plan | scenario says «plan Fast Track hasta el mes 4»; plan table instead of the month minimums; summary «meta 4 con 4 socias activas → 2000,00 €», plan total 2300,00 € |
+| FTP-01 | 4-month plan, partners at 110, example CT 637.2 | levels 3/3/3/4; required CT 825 / 825 / 825 / 2,870 (level 4: CT 440 and TT-1 3,200 = CT + 3 × 110); month 1 uses CT 637.2 → level 2, 187.8 points missing, bonus 100 €; then 200 / 200 / 2,000 €; month 2 commission 447.94 € |
+| FTP-02 | Same with example CT 1,316.2 | month 1 reaches level 3: nothing missing, bonus 200 € |
+| FTP-03 | Partners at 825 | required CT 825 (1 leg: TT-1 = own only) / 775 (330 path, TT-1 = CT + 825 ≥ 1,600) / 330 (TT-1 = CT + 1,650) / 725 (level 4: 440 and TT-1 = CT + 2,475 ≥ 3,200) |
+| FTP-04 | Length 2; length 8; length 1 | 2 months: level 3 (200 €) then level 4 (2,000 €); lengths are clamped to 2–4 |
+| FTP-05 | Simulation sheet with a 4-month plan | scenario «plan de 4 meses con una socia nueva cada mes»; «qué hacer» table («Conseguir 2870 puntos (≈ … € en pedidos)», «dar de alta a la socia 2»); result «En la 4.ª liquidación (abr 27) se conseguiría …»; no month 8 |
 
 ## Cross-plan and cross-locale checks
 

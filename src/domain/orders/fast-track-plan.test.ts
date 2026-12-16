@@ -20,34 +20,37 @@ describe('requiredOwnVolume (BR-07)', () => {
 })
 
 describe('planFastTrack (PF-10)', () => {
-  it('one new partner a month up to month 4 (FTP-01)', () => {
-    const plan = planFastTrack(spain, 4, [110, 110, 110, 110])
-    expect(plan.rows.map((row) => [row.month, row.teamVolumes.length, row.joining, row.requiredCt, row.commission.level, row.fastTrack.bonus])).toEqual([
-      [1, 1, 2, 110, 1, 0],
-      [2, 2, 3, 385, 2, 100],
-      [3, 3, 4, 825, 3, 200],
-      [4, 4, null, 2870, 4, 2000],
+  it('four months, level 3 then level 4, partners at 110, month 1 = the example orders (FTP-01)', () => {
+    const plan = planFastTrack(spain, 4, 110, 637.2)
+    expect(plan.rows.map((row) => [row.month, row.targetLevel, row.joining, row.activePartners, row.requiredCt, row.ct, row.commission.level, row.fastTrack.bonus])).toEqual([
+      [1, 3, 2, 1, 825, 637.2, 2, 100],
+      [2, 3, 3, 2, 825, 825, 3, 200],
+      [3, 3, 4, 3, 825, 825, 3, 200],
+      [4, 4, null, 4, 2870, 2870, 4, 2000],
     ])
-    expect(plan.totalBonus).toBe(2300)
+    expect(plan.rows[0]!.missing).toBe(187.8)
+    // Month 2: (825 × 39 % + 220 × 8 %) × 1.32 = 447.94 €.
+    expect(plan.rows[1]!.commission.amount).toBe(447.94)
+    expect(plan.total).toBe(Math.round(plan.rows.reduce((sum, row) => sum + row.commission.amount + row.fastTrack.bonus, 0) * 100) / 100)
   })
 
-  it('stronger partners lower what she needs (FTP-02)', () => {
-    const plan = planFastTrack(spain, 4, [825, 825, 825, 825])
-    expect(plan.rows.map((row) => row.requiredCt)).toEqual([110, 220, 330, 725])
-    expect(plan.rows[3]!.fastTrack.bonus).toBe(2000)
+  it('month 1 already at level 3 with one partner pays 200 € (FTP-02)', () => {
+    const plan = planFastTrack(spain, 4, 110, 1316.2)
+    expect(plan.rows[0]).toMatchObject({ missing: 0, ct: 1316.2, fastTrack: { bonus: 200 } })
   })
 
-  it('only uses the partners of the target months and clamps the target (FTP-03)', () => {
-    expect(planFastTrack(spain, 2, [110, 110, 110]).rows.at(-1)!.teamVolumes).toHaveLength(2)
-    expect(planFastTrack(spain, 12, []).rows).toHaveLength(8)
+  it('stronger partners lower what she needs (FTP-03)', () => {
+    const plan = planFastTrack(spain, 4, 825, 637.2)
+    expect(plan.rows.map((row) => row.requiredCt)).toEqual([825, 775, 330, 725])
   })
 
-  it('month 8 asks for level 8 and pays 10,000 € (FTP-04)', () => {
-    const plan = planFastTrack(spain, 8, Array(8).fill(5000))
-    const last = plan.rows.at(-1)!
-    expect(last.requirement).toEqual({ level: 8, partners: 6 })
-    // TT-3 20,000: 5 × 5,000 = 25,000 from the weaker teams, so the CT minimum 660 decides.
-    expect(last.requiredCt).toBe(660)
-    expect(last.fastTrack.bonus).toBe(10000)
+  it('lasts 2 to 4 months, the last one at level 4 (FTP-04)', () => {
+    const two = planFastTrack(spain, 2, 110, 900)
+    expect(two.rows.map((row) => [row.targetLevel, row.fastTrack.bonus])).toEqual([
+      [3, 200],
+      [4, 2000],
+    ])
+    expect(planFastTrack(spain, 8, 110, 900).rows).toHaveLength(4)
+    expect(planFastTrack(spain, 1, 110, 900).rows).toHaveLength(2)
   })
 })

@@ -45,6 +45,7 @@ describe('PDF sheets (D-028, D-029)', () => {
         fastTrackMonths={months}
         registrationShort="dic 26"
         plan={null}
+        euroPerPoint={1}
       />,
     )
     expect(html).toContain('Simulación para Empresa Ejemplo')
@@ -80,6 +81,7 @@ describe('PDF sheets (D-028, D-029)', () => {
         fastTrackMonths={months}
         registrationShort="dic 26"
         plan={null}
+        euroPerPoint={1}
       />,
     )
     expect(html).toContain('Alta con Starter set Business Booster · ventas a clientas por 995,00 € · 2 socias directas activas')
@@ -91,9 +93,9 @@ describe('PDF sheets (D-028, D-029)', () => {
     expect(html).toContain('Meta mínima')
   })
 
-  it('FTP-05: the Fast Track plan replaces the month minimums and says what is planned', async () => {
-    const simulation = simulateOrders({ orders, founderSet: medium, partners: [] }, spain)
-    const fastTrack = fastTrackMonth(1, simulation.result.level, 0)
+  it('FTP-05: the Fast Track plan says what to do month by month and what the last month would bring', async () => {
+    const simulation = simulateOrders({ orders, founderSet: medium, partners: [1] }, spain)
+    const fastTrack = fastTrackMonth(1, simulation.result.level, 1)
     const html = await render(
       <SimulationSheet
         {...header}
@@ -107,15 +109,17 @@ describe('PDF sheets (D-028, D-029)', () => {
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
         fastTrackMonths={months}
         registrationShort="dic 26"
-        plan={planFastTrack(spain, 4, [110, 110, 110, 110])}
+        plan={planFastTrack(spain, 4, 110, simulation.ct)}
+        euroPerPoint={2}
       />,
     )
-    expect(html).toContain('plan Fast Track hasta el mes 4, con una socia nueva cada mes')
-    expect(html).toContain('La socia 1 entra en dic 26')
-    expect(html).toContain('meta 4 · 2 socias')
-    expect(html).toContain('2870')
-    expect(html).toContain('Mes 4 (abr 27): meta 4 con 4 socias activas → 2000,00 €')
-    expect(html).toContain('Bonos Fast Track de todo el plan: 2300,00 €')
+    expect(html).toContain('plan de 4 meses con una socia nueva cada mes')
+    expect(html).toContain('Plan Fast Track: qué hacer mes a mes')
+    expect(html).toContain('Conseguir 2870 puntos (≈ 5740,00 € en pedidos)')
+    expect(html).toContain('dar de alta a la socia 2')
+    expect(html).toContain('Socia 1: alta en dic 26')
+    expect(html).toContain('En la 4.ª liquidación (abr 27) se conseguiría')
+    expect(html).toContain('bono Fast Track 2000,00 €')
     expect(html).not.toContain('ago 27')
     expect(html).not.toMatch(/\b(tu|tus|te|Tu|Tus)\b/)
   })
