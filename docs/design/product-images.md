@@ -10,11 +10,11 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (54)
+## Available (55)
 
-`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+`BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (54)
+## Missing (53)
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
@@ -28,11 +28,10 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
 | `RB12-CBH-FL` | FRESH timeless beauty set |
 
-### FRESH (40)
+### FRESH (39)
 
 | Id | Product |
 |---|---|
-| `BAS` | FRESH eye serum |
 | `BAS-BAC` | FRESH eyeconic duo |
 | `BCN` | FRESH overnight face treatment |
 | `BDO` | FRESH deodorant |
