@@ -80,9 +80,14 @@
       "title": "La teva comissió estimada segons el teu VC",
       "subtitle": "Amb la previsió de les teves branques. Els salts són els canvis de meta.",
       "xAxis": "El teu VC (punts)",
-      "current": "Ara",
+      "current": "Previsió",
       "tooltip": "VC {{ct}} → {{amount}} ({{level}})",
-      "noLevel": "sense meta"
+      "noLevel": "sense meta",
+      "today": "Avui",
+      "legendForecast": "Amb la previsió de les teves branques",
+      "legendToday": "Amb el que porten avui les teves branques",
+      "subtitleToday": "Les dues línies: amb la previsió de les teves branques i amb el que porten fins avui. Els salts són els canvis de meta.",
+      "tooltipToday": "VC {{ct}} → previsió {{forecast}} ({{forecastLevel}}) · avui {{today}} ({{todayLevel}})"
     }
   },
   "legs": {

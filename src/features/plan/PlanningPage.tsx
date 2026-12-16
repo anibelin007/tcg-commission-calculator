@@ -180,7 +180,15 @@ export function PlanningPage() {
         </div>
       )}
 
-      {result && <CommissionChart input={planToInput(parsed.plan)} market={market} current={result} nextExtraOwn={check && !check.met ? check.ownNeeded - parsed.plan.ownCt : null} />}
+      {result && (
+        <CommissionChart
+          input={planToInput(parsed.plan)}
+          market={market}
+          current={result}
+          nextExtraOwn={check && !check.met ? check.ownNeeded - parsed.plan.ownCt : null}
+          today={todayCheck ? { input: planToInput(todayPlan), current: todayCheck.result } : null}
+        />
+      )}
 
       {!isEmptyPlanData(data) && (
         <button type="button" onClick={reset} className="self-end text-sm font-semibold text-tcg-primary underline">

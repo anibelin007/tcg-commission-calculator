@@ -80,9 +80,14 @@
       "title": "Zure komisio estimatua zure VCaren arabera",
       "subtitle": "Zure adarren aurreikuspenarekin. Jauziak helburu-aldaketak dira.",
       "xAxis": "Zure VC (puntuak)",
-      "current": "Orain",
+      "current": "Aurreikuspena",
       "tooltip": "VC {{ct}} → {{amount}} ({{level}})",
-      "noLevel": "helbururik ez"
+      "noLevel": "helbururik ez",
+      "today": "Gaur",
+      "legendForecast": "Zure adarren aurreikuspenarekin",
+      "legendToday": "Zure adarrek gaur daramatenarekin",
+      "subtitleToday": "Bi lerroak: zure adarren aurreikuspenarekin eta gaur arte daramatenarekin. Jauziak helburu-aldaketak dira.",
+      "tooltipToday": "VC {{ct}} → aurreikuspena {{forecast}} ({{forecastLevel}}) · gaur {{today}} ({{todayLevel}})"
     }
   },
   "legs": {

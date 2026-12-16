@@ -130,7 +130,8 @@ and its own data:
 - Tab 2 starts with the month planned (month and year, D-025); «made so far» and the pace only
   apply to the current month. When any «made so far» is entered, a second result card «Lo que
   llevas hasta hoy» appears next to the forecast (D-031): the same comparison with the target,
-  the own CT still missing, the level reached today and the estimated commission so far.
+  the own CT still missing, the level reached today and the estimated commission so far. The
+  chart then shows both lines, forecast and today, with a «Previsión» and a «Hoy» point (D-032).
 - A leg can be marked as a fictitious (planned) partner: the plan then reminds that she must
   join the month before the goal month and suggests 10 business conversations per partner (D-024).
 - Legs can be reordered with ↑ ↓ buttons in tabs 2 and 3 (order is display only; the engine
