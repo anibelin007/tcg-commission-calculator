@@ -28,10 +28,11 @@ describe('product images (D-029)', () => {
 
   it('lists the photos still missing, without multi-packs', () => {
     const missing = idsMissingImage(PRODUCTS_ES.map((product) => product.id))
-    expect(missing).toContain('CFM')
+    expect(missing).toContain('CSP')
     expect(missing).not.toContain('BP2-BGL')
     expect(missing).not.toContain('CDG3')
     expect(missing).not.toContain('CFM3')
+    expect(missing).not.toContain('CFM')
     expect(missing).not.toContain('RB24')
     expect(missing).not.toContain('BCL')
     expect(FOUNDER_SETS.length).toBe(6)

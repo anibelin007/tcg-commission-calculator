@@ -10,13 +10,11 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (53)
+## Available (54)
 
-`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (55)
-
-«CAPS fem meno» (`CFM`, provisional id; not the same as `CFV` CAPS fem) was added to the catalog from the PO's shop data; its photo has to be sent again (`CFM3` reuses it).
+## Missing (54)
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
@@ -75,11 +73,10 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `SBA` | FRESH after sun & tan booster |
 | `SSF` | FRESH sunscreen face SPF 30 |
 
-### CAPS & BEYOND (4)
+### CAPS & BEYOND (3)
 
 | Id | Product |
 |---|---|
-| `CFM` | CAPS fem meno |
 | `CBI-WPC` | RINGANA happy gut duo |
 | `CSP` | BEYOND spermidine |
 | `OME-SG-WPA` | RINGANA basic nutrition duo |
