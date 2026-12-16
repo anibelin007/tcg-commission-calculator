@@ -10,13 +10,13 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (31)
+## Available (51)
 
-`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CDG`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `RAE`, `STF`
+`BAC`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (76)
+## Missing (56)
 
-**Priority** (most used in simulations): `BP2` FRESH skin care set medium, `CAV` CAPS move, `RB12` RINGANAbty, `RD12` RINGANAdea, `RE12` RINGANAchi, `RF12` RINGANAflx, `RI12` RINGANAisi.
+**Priority** (most used in simulations): `BP2` FRESH skin care set medium, `RI12` RINGANAisi.
 
 Photo received but product missing from the points table: «CAPS fem meno» (not the same as `CFV` CAPS fem); waiting for its price and points.
 
@@ -78,44 +78,19 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `SBA` | FRESH after sun & tan booster |
 | `SSF` | FRESH sunscreen face SPF 30 |
 
-### Packs (4)
+### CAPS & BEYOND (3)
 
 | Id | Product |
 |---|---|
-| `WP1` | FRESH pack ABC |
-| `WPA` | FRESH pack antiox |
-| `WPB` | FRESH pack balancing |
-| `WPC` | FRESH pack cleansing |
-
-### CAPS & BEYOND (14)
-
-| Id | Product |
-|---|---|
-| `CAV` | CAPS move |
-| `CBH` | CAPS beauty&hair |
-| `CBI` | BEYOND biotic |
 | `CBI-WPC` | RINGANA happy gut duo |
-| `CCB` | CAPS cerebro |
-| `CFV` | CAPS fem |
-| `CIV` | CAPS immu |
-| `CMO` | CAPS moodoo |
-| `CMV` | CAPS mascu |
 | `CSP` | BEYOND spermidine |
-| `CSV` | CAPS protect |
-| `CUV` | CAPS hydro |
-| `OME-SG` | BEYOND omega |
 | `OME-SG-WPA` | RINGANA basic nutrition duo |
 
-### Drinks (8)
+### Drinks (3)
 
 | Id | Product |
 |---|---|
-| `RB12` | RINGANAbty |
 | `RB12-CBH` | RINGANA inner beauty duo |
-| `RD12` | RINGANAdea |
-| `RE12` | RINGANAchi |
-| `RE12-LE-PS` | RINGANAchi pumpkin spice |
-| `RF12` | RINGANAflx |
 | `RF12-CAV` | RINGANA move your way duo |
 | `RI12` | RINGANAisi |
 
