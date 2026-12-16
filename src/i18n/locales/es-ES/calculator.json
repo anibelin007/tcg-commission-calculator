@@ -197,6 +197,15 @@
     "commission": "Comisión estimada de tu planificación",
     "commissionWithOwn": "Si haces esos {{own}} puntos de VC: {{amount}}.",
     "approximate": "Comisión aproximada: no sabemos en qué generación están los puntos de tus patas, así que los repartimos como tus generaciones de «Mi comisión actual» (o todos en 1.ª generación si no hay datos).",
+    "today": {
+      "title": "Lo que llevas hasta hoy",
+      "volumes": "Hasta hoy: VE {{tt}} · VE-1 {{tt1}} · VE-2 {{tt2}} · VE-3 {{tt3}}",
+      "targetMet": "¡Con lo que llevas hasta hoy ya llegas a la meta {{level}}!",
+      "ownNeeded": "Para la meta {{level}}, con lo que llevan hoy tus patas, te faltan {{extra}} puntos de VC ({{own}} en total).",
+      "reached": "Hoy llegarías a la meta {{level}}",
+      "reachedNone": "Hoy todavía no llegarías a la meta 1.",
+      "commission": "Comisión estimada con lo que llevas hasta hoy"
+    },
     "clear": "Borrar planificación",
     "motivation": {
       "level1": "Activo 🔄",

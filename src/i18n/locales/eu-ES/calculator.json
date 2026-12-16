@@ -197,6 +197,15 @@
     "commission": "Zure planifikazioaren komisio estimatua",
     "commissionWithOwn": "{{own}} VC puntu horiek egiten badituzu: {{amount}}.",
     "approximate": "Gutxi gorabeherako komisioa: ez dakigu zure adarren puntuak zein belaunaldiatan dauden; beraz, «Nire oraingo komisioa» ataleko zure belaunaldiak bezala banatzen ditugu (edo denak 1. belaunaldian daturik ez badago).",
+    "today": {
+      "title": "Gaur arte daramazuna",
+      "volumes": "Gaur arte: VE {{tt}} · VE-1 {{tt1}} · VE-2 {{tt2}} · VE-3 {{tt3}}",
+      "targetMet": "Gaur arte daramazunarekin {{level}}. helburura iristen zara dagoeneko!",
+      "ownNeeded": "{{level}}. helbururako, zure adarrek gaur daramatenarekin, {{extra}} VC puntu falta zaizkizu ({{own}} guztira).",
+      "reached": "Gaur {{level}}. helburura iritsiko zinateke",
+      "reachedNone": "Gaur oraindik ez zinateke 1. helburura iritsiko.",
+      "commission": "Gaur arte daramazunarekin komisio estimatua"
+    },
     "clear": "Ezabatu planifikazioa",
     "motivation": {
       "level1": "Aktibo 🔄",

@@ -1,15 +1,16 @@
 import { Button } from '@anibelin007/tcg-ui'
 import { useCallback, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TARGET_LEVELS, levelDefinition, PLANS, type TargetLevel } from '../../domain/commission'
-import { businessConversationsFor, checkTarget, latestJoiningMonth, daysLeftInMonth, generationShares, motivationKey, planToInput, surplusOverLevel } from '../../domain/planning'
-import { formatAmount, formatPoints } from '../../shared/format'
+import { TARGET_LEVELS, levelDefinition, PLANS } from '../../domain/commission'
+import { businessConversationsFor, checkTarget, latestJoiningMonth, daysLeftInMonth, generationShares, planToInput } from '../../domain/planning'
+import { formatPoints } from '../../shared/format'
 import { usePartnerData } from '../../state/partner-data-context'
 import { PLAN_STORAGE_KEY, initialPlanData, isEmptyPlanData, isPlanData, parsePlanData, targetLevelOf, type PlanData, fictitiousLegCount, plannedMonthOf } from '../../state/plan-data'
 import { useRememberableState } from '../../state/use-session-state'
 import { moveItem } from '../../shared/move-item'
 import { compareYearMonth, formatYearMonth, monthLabel, nextMonths, yearMonthOf } from '../../shared/year-month'
 import { CommissionChart } from './CommissionChart'
+import { PlanResultCard } from './PlanResultCard'
 import { PlanRow } from './PlanRow'
 
 const legendClass = 'mb-2 text-xl font-semibold text-tcg-heading'
@@ -43,9 +44,12 @@ export function PlanningPage() {
   const joining = latestJoiningMonth(planned)
   const joiningLate = compareYearMonth(joining, thisMonth) < 0
   const points = (value: number) => formatPoints(locale, value)
-  const money = (value: number) => formatAmount(locale, value, market.currency)
   const measure = (key: string) => t(`simulation.measures.${key}`)
   const newPartners = fictitiousLegCount(data)
+  // What has been made so far (PO, 2026-12-16): shown next to the forecast in the current month.
+  const hasDone = isCurrentMonth && (data.ownDone.trim() !== '' || data.legs.some((leg) => leg.done.trim() !== ''))
+  const todayPlan = useMemo(() => ({ ...parsed.plan, ownCt: parsed.ownDone, legs: parsed.legsDone }), [parsed])
+  const todayCheck = useMemo(() => (hasDone && target ? checkTarget(todayPlan, market, target) : null), [hasDone, todayPlan, market, target])
   const legName = (index: number) => data.legs[index]?.alias.trim() || t('legs.defaultName', { number: index + 1 })
 
   return (
@@ -163,57 +167,17 @@ export function PlanningPage() {
       )}
 
       {check && result && target && (
-        <section aria-label={t('plan.resultTitle')} className="flex flex-col gap-4 rounded border border-tcg-surface-strong bg-white p-4 sm:p-6">
-          <h2 className="text-2xl">{t('plan.resultTitle', { month: plannedLabel })}</h2>
-          <ul className="flex flex-col gap-2 text-sm">
-            {check.paths.map((path, index) => (
-              <li key={index} className="rounded bg-tcg-page px-3 py-2">
-                {check.paths.length > 1 && <p className="font-semibold">{t('simulation.next.option', { number: index + 1 })}</p>}
-                {path.requirements.map((r) => (
-                  <p key={r.measure}>
-                    {r.missing > 0
-                      ? t('plan.requirementMissing', { measure: measure(r.measure), actual: points(r.actual), min: points(r.min), missing: points(r.missing) })
-                      : t('plan.requirementMet', { measure: measure(r.measure), actual: points(r.actual), min: points(r.min) })}
-                  </p>
-                ))}
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm">
-            {t('plan.volumes', { tt: points(result.volumes.tt), tt1: points(result.volumes.tt1), tt2: points(result.volumes.tt2), tt3: points(result.volumes.tt3) })}
-          </p>
-          <div className="flex flex-col gap-3 rounded bg-tcg-surface px-4 py-4">
-            {check.met ? (
-              <p className="text-lg font-semibold text-tcg-primary">{t('plan.targetMet', { level: target })}</p>
-            ) : (
-              <p className="font-semibold text-tcg-heading">
-                {t('plan.ownNeeded', { own: points(check.ownNeeded), extra: points(Math.max(0, check.ownNeeded - parsed.plan.ownCt)), level: target })}
-              </p>
-            )}
-            <p className="font-semibold text-tcg-heading">
-              {result.level === null
-                ? t('plan.reachedNone')
-                : `${t('plan.reached', { level: result.level })} · ${t(`plan.motivation.${motivationKey(result.level)}`)}`}
-            </p>
-            {result.level !== null && (
-              <p className="text-sm">{t('plan.surplus', { percent: new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(surplusOverLevel(parsed.plan, market, result.level as TargetLevel)) })}</p>
-            )}
-            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-              <span className="font-semibold text-tcg-heading">{t('plan.commission')}</span>
-              <span className="text-3xl font-semibold text-tcg-primary tabular-nums sm:text-4xl">{money(result.amount)}</span>
-            </div>
-            {!check.met && (
-              <p className="text-sm font-semibold">
-                {t('plan.commissionWithOwn', { own: points(check.ownNeeded), amount: money(check.resultWithOwnNeeded.amount) })}
-              </p>
-            )}
+        <div className="flex flex-col gap-4">
+          <div className={`grid gap-4 ${todayCheck ? 'md:grid-cols-2' : ''}`}>
+            <PlanResultCard variant="forecast" title={t('plan.resultTitle', { month: plannedLabel })} check={check} plan={parsed.plan} market={market} target={target} />
+            {todayCheck && <PlanResultCard variant="today" title={t('plan.today.title')} check={todayCheck} plan={todayPlan} market={market} target={target} />}
           </div>
           <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
             <li>{t('plan.approximate')}</li>
             <li>{t('simulation.next.newPartners')}</li>
             <li>{t('reverse.notes.estimate')}</li>
           </ul>
-        </section>
+        </div>
       )}
 
       {result && <CommissionChart input={planToInput(parsed.plan)} market={market} current={result} nextExtraOwn={check && !check.met ? check.ownNeeded - parsed.plan.ownCt : null} />}

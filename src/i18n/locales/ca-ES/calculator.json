@@ -197,6 +197,15 @@
     "commission": "Comissió estimada de la teva planificació",
     "commissionWithOwn": "Si fas aquests {{own}} punts de VC: {{amount}}.",
     "approximate": "Comissió aproximada: no sabem en quina generació són els punts de les teves branques, així que els repartim com les teves generacions de «La meva comissió actual» (o tots a la 1a generació si no hi ha dades).",
+    "today": {
+      "title": "El que portes fins avui",
+      "volumes": "Fins avui: VE {{tt}} · VE-1 {{tt1}} · VE-2 {{tt2}} · VE-3 {{tt3}}",
+      "targetMet": "Amb el que portes fins avui ja arribes a la meta {{level}}!",
+      "ownNeeded": "Per a la meta {{level}}, amb el que porten avui les teves branques, et falten {{extra}} punts de VC ({{own}} en total).",
+      "reached": "Avui arribaries a la meta {{level}}",
+      "reachedNone": "Avui encara no arribaries a la meta 1.",
+      "commission": "Comissió estimada amb el que portes fins avui"
+    },
     "clear": "Esborra la planificació",
     "motivation": {
       "level1": "Activa 🔄",

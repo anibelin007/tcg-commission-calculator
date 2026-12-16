@@ -197,6 +197,15 @@
     "commission": "Geschätzte Provision deiner Planung",
     "commissionWithOwn": "Wenn du diese {{own}} KU-Punkte machst: {{amount}}.",
     "approximate": "Ungefähre Provision: Wir wissen nicht, in welcher Generation die Punkte deiner Teams liegen, daher verteilen wir sie wie deine Generationen unter «Meine aktuelle Provision» (oder alle in der 1. Generation, wenn keine Daten vorliegen).",
+    "today": {
+      "title": "Bisher erreicht",
+      "volumes": "Bisher: TU {{tt}} · TU-1 {{tt1}} · TU-2 {{tt2}} · TU-3 {{tt3}}",
+      "targetMet": "Mit dem bisher Erreichten hast du Zielstufe {{level}} schon erreicht!",
+      "ownNeeded": "Für Zielstufe {{level}} fehlen dir mit dem, was deine Teams bisher erreicht haben, noch {{extra}} KU-Punkte ({{own}} insgesamt).",
+      "reached": "Heute würdest du Zielstufe {{level}} erreichen",
+      "reachedNone": "Heute würdest du Zielstufe 1 noch nicht erreichen.",
+      "commission": "Geschätzte Provision mit dem bisher Erreichten"
+    },
     "clear": "Planung löschen",
     "motivation": {
       "level1": "Aktiv 🔄",
