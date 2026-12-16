@@ -380,9 +380,46 @@
       "scenarioNoSales": "sense vendes a clientes",
       "scenarioNoPartners": "sense sòcies actives",
       "scenarioPartners_one": "{{count}} sòcia directa activa",
-      "scenarioPartners_other": "{{count}} sòcies directes actives"
+      "scenarioPartners_other": "{{count}} sòcies directes actives",
+      "scenarioPlan": "pla Fast Track fins al mes {{month}}, amb una sòcia nova cada mes",
+      "filePlan": "pla FT mes {{month}}",
+      "planJoining": "Sòcia nova",
+      "planActive": "Sòcies actives",
+      "planMinimum": "Mínim Fast Track",
+      "planNeeded": "Punts necessaris (VC)",
+      "planCommission": "Comissió estimada",
+      "planBonus": "Bo Fast Track",
+      "planNote": "La sòcia 1 entra el {{month}}, el mes de l’alta; cada sòcia compta com a activa des de la seva primera liquidació. Punts suposats de cada sòcia: {{partners}}.",
+      "planSummary_one": "Mes {{month}} ({{label}}): meta {{level}} amb {{count}} sòcia activa → {{amount}}",
+      "planSummary_other": "Mes {{month}} ({{label}}): meta {{level}} amb {{count}} sòcies actives → {{amount}}",
+      "planTotal": "Bons Fast Track de tot el pla: {{total}}"
     },
     "quickAdd": "Afegeix ràpidament",
-    "quickAddItem": "Afegeix {{name}}"
+    "quickAddItem": "Afegeix {{name}}",
+    "plan": {
+      "title": "Pla Fast Track",
+      "intro": "Planifica mes a mes com arribar a una meta del Fast Track incorporant una sòcia nova cada mes, des del mateix mes de l’alta. Cada sòcia nova compta com a activa des de la seva primera liquidació (M+1), igual que la nova sòcia.",
+      "toggle": "Incloure un pla Fast Track (també al PDF)",
+      "target": "Mes del Fast Track al qual es vol arribar",
+      "targetOption_one": "Mes {{month}} ({{label}}) · meta {{level}} amb {{count}} sòcia → {{amount}}",
+      "targetOption_other": "Mes {{month}} ({{label}}) · meta {{level}} amb {{count}} sòcies → {{amount}}",
+      "partnersHelp": "Punts que aporta cada mes cada sòcia nova (els seus i els del seu equip). Per a les metes altes les sòcies també necessiten equip: tria «Una altra xifra».",
+      "joins": "{{name}} · entra el {{month}}",
+      "partnerPoints": "Punts de {{name}}",
+      "custom": "Una altra xifra (amb el seu equip)",
+      "customPoints": "Punts de {{name}}",
+      "month": "Mes",
+      "joining": "Entra",
+      "active": "Sòcies actives",
+      "minimum": "Mínim Fast Track",
+      "needed": "Punts que necessitaries (VC)",
+      "commission": "Comissió estimada",
+      "bonus": "Bo Fast Track",
+      "monthLabel": "Mes {{month}} · {{label}}",
+      "minimumValue_one": "meta {{level}} · {{count}} sòcia",
+      "minimumValue_other": "meta {{level}} · {{count}} sòcies",
+      "summary": "Seguint el pla, el mes {{month}} el bo Fast Track seria de {{amount}}. Bons Fast Track de tot el pla: {{total}}.",
+      "note": "Estimació amb la taula de punts d’Espanya i les metes de RINGANA. Els punts que necessitaries són el mínim per a la meta de cada mes amb les sòcies indicades (el teu VC: consum propi i vendes a clientes). La comissió del mes no inclou el bo. No és una promesa d’ingressos."
+    }
   }
 }

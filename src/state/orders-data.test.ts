@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, parseQuantity } from './orders-data'
+import { initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, parsePlanPoints, parseQuantity } from './orders-data'
 
 describe('orders data (D-027)', () => {
   it('starts empty and valid', () => {
@@ -13,6 +13,24 @@ describe('orders data (D-027)', () => {
     expect(isOrdersData(data)).toBe(true)
     expect(isEmptyOrdersData(data)).toBe(false)
     expect(isOrdersData({ ...initialOrdersData(), prospectName: 3 })).toBe(false)
+  })
+
+  it('keeps the optional Fast Track plan (PF-10)', () => {
+    const data = { ...initialOrdersData(), planTarget: 4, planPartners: ['110', '3000'] }
+    expect(isOrdersData(data)).toBe(true)
+    expect(isEmptyOrdersData(data)).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), planTarget: 9 })).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), planPartners: [110] })).toBe(false)
+  })
+
+  it.each([
+    ['', 0],
+    ['825', 825],
+    ['1500,5', 1500.5],
+    ['-1', null],
+    ['x', null],
+  ])('plan points %j → %s', (raw, expected) => {
+    expect(parsePlanPoints(raw)).toBe(expected)
   })
 
   it.each([

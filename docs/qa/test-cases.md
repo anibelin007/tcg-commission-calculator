@@ -86,6 +86,18 @@ Spain, points table S-07, Founder Bonus Sets S-18. Tests in `src/domain/orders/`
 | O-05 | Starting cost of O-01 (D-028) | investment 34 + 273.40 = 307.40 €; earnings 243.92 + 100 = 343.92 € → exceeds the investment by 36.52 € |
 | O-06 | Founder medium alone (D-028) | 139.2 points → level 1 → 139.2 × 19 % × 1.32 = 34.91 €; no Fast Track; final cost 307.40 − 34.91 = 272.49 € |
 
+## Fast Track plan (PF-10, D-030)
+
+Derived from BR-07 (EU-ES p. 5–6) and BR-24 (EU-ES p. 17–22). Tests in `src/domain/orders/fast-track-plan.test.ts`.
+
+| ID | Case | Expected |
+|---|---|---|
+| FTP-01 | Target month 4, four new partners at 110 | lowest CT 110 / 385 / 825 / 2,870 (level 4: CT 440 and TT-1 3,200 = CT + 3 × 110); levels 1–4; bonus 0 / 100 / 200 / 2,000 €; plan total 2,300 € |
+| FTP-02 | Same with partners at 825 | lowest CT 110 / 220 (220 + TT 1,000) / 330 (330 + TT-1 1,600) / 725 (440 and TT-1 = CT + 2,475); month 4 bonus 2,000 € |
+| FTP-03 | Target 2 with three partners; target 12 | only partners 1–2 are used; the target is clamped to 8 months |
+| FTP-04 | Target month 8, eight partners at 5,000 | level 8 + 6 partners; TT-3 = CT + 25,000 ≥ 20,000, so CT 660 decides; bonus 10,000 € |
+| FTP-05 | Simulation sheet with the FTP-01 plan | scenario says «plan Fast Track hasta el mes 4»; plan table instead of the month minimums; summary «meta 4 con 4 socias activas → 2000,00 €», plan total 2300,00 € |
+
 ## Cross-plan and cross-locale checks
 
 - Same inputs ⇒ same level and points in every UI language; only the formatting changes.

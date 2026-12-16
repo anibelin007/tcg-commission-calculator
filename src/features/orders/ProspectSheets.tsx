@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FounderSet, type OrderLine, type OrderSimulation, type StarterSetId } from '../../domain/orders'
+import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FastTrackPlan, type FounderSet, type OrderLine, type OrderSimulation, type StarterSetId } from '../../domain/orders'
 import { SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isEmptySheetContact, isSheetContact } from '../../state/sheet-contact'
 import { useRememberableState } from '../../state/use-session-state'
 import { FounderOptionsSheet } from './FounderOptionsSheet'
@@ -27,6 +27,10 @@ interface ProspectSheetsProps {
   dates: { statement: string; payDate: string }
   /** The 8 Fast Track accounting months from the first statement, formatted short. */
   fastTrackMonths: readonly string[]
+  /** Registration month, formatted short. */
+  registrationShort: string
+  /** Fast Track plan (PF-10), if any. */
+  plan: FastTrackPlan | null
   today: Date
 }
 
@@ -39,7 +43,7 @@ export function ProspectSheets(props: ProspectSheetsProps) {
   const fileName = (key: string, ...extra: string[]) => [t(key), prospectName.trim(), ...extra].filter(Boolean).join(' – ')
   // The founder set and the partners tell apart several simulations for the same person.
   const simulationFile = () =>
-    fileName('orders.sheet.fileSimulation', founderSet?.name.replace(/^Founder Bonus /, '') ?? '', partnersPart((key, options) => t(key, options), simulation?.partnerPoints.length ?? 0))
+    fileName('orders.sheet.fileSimulation', founderSet?.name.replace(/^Founder Bonus /, '') ?? '', partnersPart((key, options) => t(key, options), simulation?.partnerPoints.length ?? 0), props.plan ? t('orders.sheet.filePlan', { month: props.plan.target }) : '')
   const header = { registration: props.registration, prospectName, contact: contact.state, today: props.today }
 
   return (
@@ -67,6 +71,8 @@ export function ProspectSheets(props: ProspectSheetsProps) {
             cost={startingCost(starter.price, founderSet, simulation.result.amount + (props.fastTrack?.bonus ?? 0))}
             dates={props.dates}
             fastTrackMonths={props.fastTrackMonths}
+            registrationShort={props.registrationShort}
+            plan={props.plan}
           />
         </PrintPortal>
       )}

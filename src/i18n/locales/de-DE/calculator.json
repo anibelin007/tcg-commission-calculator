@@ -380,9 +380,46 @@
       "scenarioNoSales": "keine Verkäufe an Kundinnen",
       "scenarioNoPartners": "keine aktiven Partnerinnen",
       "scenarioPartners_one": "{{count}} aktive direkte Partnerin",
-      "scenarioPartners_other": "{{count}} aktive direkte Partnerinnen"
+      "scenarioPartners_other": "{{count}} aktive direkte Partnerinnen",
+      "scenarioPlan": "Fast-Track-Plan bis Monat {{month}}, mit einer neuen Partnerin pro Monat",
+      "filePlan": "FT-Plan Monat {{month}}",
+      "planJoining": "Neue Partnerin",
+      "planActive": "Aktive Partnerinnen",
+      "planMinimum": "Fast-Track-Minimum",
+      "planNeeded": "Benötigte Punkte (KU)",
+      "planCommission": "Geschätzte Provision",
+      "planBonus": "Fast-Track-Bonus",
+      "planNote": "Partnerin 1 kommt im {{month}} dazu, dem Anmeldemonat; jede Partnerin zählt ab ihrer ersten Abrechnung als aktiv. Angenommene Punkte jeder Partnerin: {{partners}}.",
+      "planSummary_one": "Monat {{month}} ({{label}}): Stufe {{level}} mit {{count}} aktiven Partnerin → {{amount}}",
+      "planSummary_other": "Monat {{month}} ({{label}}): Stufe {{level}} mit {{count}} aktiven Partnerinnen → {{amount}}",
+      "planTotal": "Fast-Track-Boni des ganzen Plans: {{total}}"
     },
     "quickAdd": "Schnell hinzufügen",
-    "quickAddItem": "{{name}} hinzufügen"
+    "quickAddItem": "{{name}} hinzufügen",
+    "plan": {
+      "title": "Fast-Track-Plan",
+      "intro": "Plane Monat für Monat, wie eine Fast-Track-Stufe erreicht wird, indem jeden Monat eine neue Partnerin dazukommt, schon ab dem Anmeldemonat. Jede neue Partnerin zählt ab ihrer ersten Abrechnung (M+1) als aktiv, genau wie die neue Partnerin.",
+      "toggle": "Einen Fast-Track-Plan aufnehmen (auch im PDF)",
+      "target": "Fast-Track-Monat, der erreicht werden soll",
+      "targetOption_one": "Monat {{month}} ({{label}}) · Stufe {{level}} mit {{count}} Partnerin → {{amount}}",
+      "targetOption_other": "Monat {{month}} ({{label}}) · Stufe {{level}} mit {{count}} Partnerinnen → {{amount}}",
+      "partnersHelp": "Punkte, die jede neue Partnerin pro Monat einbringt (ihre eigenen und die ihres Teams). Für die hohen Stufen brauchen auch die Partnerinnen ein Team: wähle «Andere Zahl».",
+      "joins": "{{name}} · kommt im {{month}} dazu",
+      "partnerPoints": "Punkte von {{name}}",
+      "custom": "Andere Zahl (mit ihrem Team)",
+      "customPoints": "Punkte von {{name}}",
+      "month": "Monat",
+      "joining": "Kommt dazu",
+      "active": "Aktive Partnerinnen",
+      "minimum": "Fast-Track-Minimum",
+      "needed": "Punkte, die du bräuchtest (KU)",
+      "commission": "Geschätzte Provision",
+      "bonus": "Fast-Track-Bonus",
+      "monthLabel": "Monat {{month}} · {{label}}",
+      "minimumValue_one": "Stufe {{level}} · {{count}} Partnerin",
+      "minimumValue_other": "Stufe {{level}} · {{count}} Partnerinnen",
+      "summary": "Nach diesem Plan läge der Fast-Track-Bonus im Monat {{month}} bei {{amount}}. Fast-Track-Boni des ganzen Plans: {{total}}.",
+      "note": "Schätzung mit der spanischen Punktetabelle und den RINGANA-Stufen. Die Punkte, die du bräuchtest, sind das Minimum für die Stufe jedes Monats mit den angegebenen Partnerinnen (dein KU: Eigenverbrauch und Kundinnenumsatz). Die Provision des Monats enthält den Bonus nicht. Dies ist kein Einkommensversprechen."
+    }
   }
 }

@@ -380,9 +380,46 @@
       "scenarioNoSales": "bezeroei salmentarik gabe",
       "scenarioNoPartners": "bazkide aktiborik gabe",
       "scenarioPartners_one": "zuzeneko bazkide aktibo {{count}}",
-      "scenarioPartners_other": "{{count}} zuzeneko bazkide aktibo"
+      "scenarioPartners_other": "{{count}} zuzeneko bazkide aktibo",
+      "scenarioPlan": "Fast Track plana {{month}}. hilabetera arte, hilero bazkide berri batekin",
+      "filePlan": "FT plana {{month}}. hilabetea",
+      "planJoining": "Bazkide berria",
+      "planActive": "Bazkide aktiboak",
+      "planMinimum": "Fast Track gutxienekoa",
+      "planNeeded": "Behar diren puntuak (VC)",
+      "planCommission": "Kalkulatutako komisioa",
+      "planBonus": "Fast Track bonua",
+      "planNote": "1. bazkidea {{month}} sartzen da, alta-hilabetean; bazkide bakoitza aktibotzat hartzen da bere lehen likidaziotik. Bazkide bakoitzaren ustezko puntuak: {{partners}}.",
+      "planSummary_one": "{{month}}. hilabetea ({{label}}): {{level}}. helburua {{count}} bazkide aktiborekin → {{amount}}",
+      "planSummary_other": "{{month}}. hilabetea ({{label}}): {{level}}. helburua {{count}} bazkide aktiborekin → {{amount}}",
+      "planTotal": "Plan osoko Fast Track bonuak: {{total}}"
     },
     "quickAdd": "Gehitu azkar",
-    "quickAddItem": "Gehitu {{name}}"
+    "quickAddItem": "Gehitu {{name}}",
+    "plan": {
+      "title": "Fast Track plana",
+      "intro": "Planifikatu hilabetez hilabete nola iritsi Fast Trackeko helburu batera, hilero bazkide berri bat sartuz, alta-hilabetetik bertatik. Bazkide berri bakoitza aktibotzat hartzen da bere lehen likidaziotik (M+1), bazkide berria bezala.",
+      "toggle": "Fast Track plana sartu (PDFan ere bai)",
+      "target": "Iritsi nahi den Fast Trackeko hilabetea",
+      "targetOption_one": "{{month}}. hilabetea ({{label}}) · {{level}}. helburua {{count}} bazkiderekin → {{amount}}",
+      "targetOption_other": "{{month}}. hilabetea ({{label}}) · {{level}}. helburua {{count}} bazkiderekin → {{amount}}",
+      "partnersHelp": "Bazkide berri bakoitzak hilero ekartzen dituen puntuak (bereak eta bere taldearenak). Helburu altuetarako bazkideek ere taldea behar dute: aukeratu «Beste kopuru bat».",
+      "joins": "{{name}} · {{month}} sartzen da",
+      "partnerPoints": "{{name}}: puntuak",
+      "custom": "Beste kopuru bat (bere taldearekin)",
+      "customPoints": "{{name}}: puntuak",
+      "month": "Hilabetea",
+      "joining": "Sartzen da",
+      "active": "Bazkide aktiboak",
+      "minimum": "Fast Track gutxienekoa",
+      "needed": "Beharko zenituzkeen puntuak (VC)",
+      "commission": "Kalkulatutako komisioa",
+      "bonus": "Fast Track bonua",
+      "monthLabel": "{{month}}. hilabetea · {{label}}",
+      "minimumValue_one": "{{level}}. helburua · {{count}} bazkide",
+      "minimumValue_other": "{{level}}. helburua · {{count}} bazkide",
+      "summary": "Planari jarraituz, {{month}}. hilabetean Fast Track bonua {{amount}} izango litzateke. Plan osoko Fast Track bonuak: {{total}}.",
+      "note": "Espainiako puntu-taularekin eta RINGANAren helburuekin egindako kalkulua. Beharko zenituzkeen puntuak hilabete bakoitzeko helbururako gutxienekoak dira, adierazitako bazkideekin (zure VC: kontsumo propioa eta bezeroei salmentak). Hilabeteko komisioak ez du bonua barne hartzen. Ez da diru-sarreren promesa bat."
+    }
   }
 }

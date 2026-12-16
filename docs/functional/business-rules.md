@@ -243,5 +243,13 @@ Approved direction by the PO (D-002, D-013); exact behaviour still to be specifi
   live comparison with the target, own CT needed (exact: own CT raises TT-n one to one), points
   missing per day until month end, approximate commission (legs spread like the real
   generations). Based on the team planner sheet «Planificador de metas TCG».
+- **PF-10 Fast Track plan** (D-030): in tab 4 (prospect, Business Booster) a career plan up to a
+  chosen Fast Track month (2–8, default 4): one new direct partner every calendar month from the
+  registration month; each counts as active from her own first statement month (BR-23, BR-24),
+  so in month *k* there are *k* active partners. For each month the plan gives the lowest CT that
+  reaches the month's minimum level with those teams (BR-07), the estimated commission and the
+  Fast Track bonus. Each new partner's VE is an editable assumption (level 1–3 minimum or any
+  figure), constant every month — *Provisional decision*. Shown in the tab and in the simulation
+  sheet. Worded per BR-21 («necesitarías», «sería»).
 - **PF-05 Import** of current and previous-month points from RINGANA with the partner's own
   session (D-018); prerequisites Q-17 to Q-19.

@@ -29,6 +29,10 @@ export interface OrdersData {
   readonly partners: readonly PartnerDraft[]
   /** Prospective partner's name or company, only for the PDF sheet (D-028). Tab only, never on the device. */
   readonly prospectName?: string
+  /** Fast Track plan (PF-10, D-030): target month, 0 or missing = no plan. */
+  readonly planTarget?: number
+  /** VE assumed for each new partner of the plan, in joining order (typed points). */
+  readonly planPartners?: readonly string[]
 }
 
 export function initialOrdersData(): OrdersData {
@@ -36,7 +40,7 @@ export function initialOrdersData(): OrdersData {
 }
 
 export function isEmptyOrdersData(data: OrdersData): boolean {
-  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName
+  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName && !data.planTarget
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string'
@@ -50,6 +54,8 @@ export function isOrdersData(value: unknown): value is OrdersData {
     isString(data.founderSetId) &&
     isString(data.registrationMonth) &&
     (data.prospectName === undefined || isString(data.prospectName)) &&
+    (data.planTarget === undefined || (typeof data.planTarget === 'number' && Number.isInteger(data.planTarget) && data.planTarget >= 0 && data.planTarget <= 8)) &&
+    (data.planPartners === undefined || (Array.isArray(data.planPartners) && data.planPartners.length <= 8 && data.planPartners.every(isString))) &&
     Array.isArray(data.orders) &&
     data.orders.every((line: unknown) => {
       const l = line as Record<string, unknown> | null
@@ -90,4 +96,12 @@ export function parseOrdersData(data: OrdersData): ParsedOrders {
 
 export function newDraftId(): string {
   return globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
+/** Points typed for a plan partner: a non-negative number ('' → 0), or null when invalid. */
+export function parsePlanPoints(raw: string): number | null {
+  const text = raw.trim().replace(',', '.')
+  if (text === '') return 0
+  const value = Number(text)
+  return Number.isFinite(value) && value >= 0 ? value : null
 }

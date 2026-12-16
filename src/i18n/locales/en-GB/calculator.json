@@ -380,9 +380,46 @@
       "scenarioNoSales": "no customer sales",
       "scenarioNoPartners": "no active partners",
       "scenarioPartners_one": "{{count}} active direct partner",
-      "scenarioPartners_other": "{{count}} active direct partners"
+      "scenarioPartners_other": "{{count}} active direct partners",
+      "scenarioPlan": "Fast Track plan up to month {{month}}, with one new partner every month",
+      "filePlan": "FT plan month {{month}}",
+      "planJoining": "New partner",
+      "planActive": "Active partners",
+      "planMinimum": "Fast Track minimum",
+      "planNeeded": "Points needed (CT)",
+      "planCommission": "Estimated commission",
+      "planBonus": "Fast Track bonus",
+      "planNote": "Partner 1 joins in {{month}}, the registration month; each partner counts as active from her first statement. Points assumed for each partner: {{partners}}.",
+      "planSummary_one": "Month {{month}} ({{label}}): level {{level}} with {{count}} active partner → {{amount}}",
+      "planSummary_other": "Month {{month}} ({{label}}): level {{level}} with {{count}} active partners → {{amount}}",
+      "planTotal": "Fast Track bonuses of the whole plan: {{total}}"
     },
     "quickAdd": "Quick add",
-    "quickAddItem": "Add {{name}}"
+    "quickAddItem": "Add {{name}}",
+    "plan": {
+      "title": "Fast Track plan",
+      "intro": "Plan month by month how to reach a Fast Track level by bringing in one new partner every month, starting in the registration month. Each new partner counts as active from her first statement (M+1), just like the new partner.",
+      "toggle": "Include a Fast Track plan (also in the PDF)",
+      "target": "Fast Track month to reach",
+      "targetOption_one": "Month {{month}} ({{label}}) · level {{level}} with {{count}} partner → {{amount}}",
+      "targetOption_other": "Month {{month}} ({{label}}) · level {{level}} with {{count}} partners → {{amount}}",
+      "partnersHelp": "Points each new partner brings every month (her own and her team’s). For the higher levels the partners need a team too: choose «Other figure».",
+      "joins": "{{name}} · joins in {{month}}",
+      "partnerPoints": "Points of {{name}}",
+      "custom": "Other figure (with her team)",
+      "customPoints": "Points of {{name}}",
+      "month": "Month",
+      "joining": "Joins",
+      "active": "Active partners",
+      "minimum": "Fast Track minimum",
+      "needed": "Points you would need (CT)",
+      "commission": "Estimated commission",
+      "bonus": "Fast Track bonus",
+      "monthLabel": "Month {{month}} · {{label}}",
+      "minimumValue_one": "level {{level}} · {{count}} partner",
+      "minimumValue_other": "level {{level}} · {{count}} partners",
+      "summary": "Following the plan, the Fast Track bonus in month {{month}} would be {{amount}}. Fast Track bonuses of the whole plan: {{total}}.",
+      "note": "Estimate with the Spanish points table and the RINGANA levels. The points you would need are the minimum for each month’s level with the partners shown (your CT: own consumption and customer sales). The month’s commission does not include the bonus. This is not a promise of income."
+    }
   }
 }

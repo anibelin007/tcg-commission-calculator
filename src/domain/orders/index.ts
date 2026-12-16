@@ -3,3 +3,4 @@ export { FAST_TRACK_MONTHS, FAST_TRACK_TABLE_EUR, fastTrackMonth, fastTrackRequi
 export { PARTNER_LEVELS, partnerPoints, simulateOrders, type OrderLine, type OrderSimulation, type PartnerLevel } from './simulate'
 export { FOUNDER_SETS, STARTER_SETS, findFounderSet, findStarterSet, type FounderSet, type StarterSetId } from './starter-sets'
 export { founderOption, startingCost, type FounderOption, type StartingCost } from './starting-cost'
+export { DEFAULT_FAST_TRACK_PLAN_TARGET, FAST_TRACK_PLAN_TARGETS, planFastTrack, requiredOwnVolume, type FastTrackPlan, type FastTrackPlanRow } from './fast-track-plan'
