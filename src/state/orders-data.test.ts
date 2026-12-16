@@ -15,6 +15,14 @@ describe('orders data (D-027)', () => {
     expect(isOrdersData({ ...initialOrdersData(), prospectName: 3 })).toBe(false)
   })
 
+  it('keeps the optional Fast Track plan (PF-10)', () => {
+    const data = { ...initialOrdersData(), planMonths: 4, planPartnerLevel: 2 as const }
+    expect(isOrdersData(data)).toBe(true)
+    expect(isEmptyOrdersData(data)).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), planMonths: 5 })).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), planPartnerLevel: 4 })).toBe(false)
+  })
+
   it.each([
     ['', 0],
     ['5', 5],

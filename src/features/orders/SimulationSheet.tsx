@@ -5,7 +5,10 @@ import {
   FAST_TRACK_TABLE_EUR,
   fastTrackRequirement,
   findProduct,
+  partnerPoints,
+  PLAN_LEVEL,
   type FastTrackMonth,
+  type FastTrackPlan,
   type FounderSet,
   type OrderLine,
   type OrderSimulation,
@@ -14,6 +17,7 @@ import {
 import { formatAmount, formatPoints, formatRate } from '../../shared/format'
 import type { SheetContact } from '../../state/sheet-contact'
 import { founderImage, productImage } from './product-images'
+import { planStep } from './plan-text'
 import { ProductThumb } from './ProductThumb'
 import { scenarioParts } from './scenario'
 import { SheetFooter } from './SheetFooter'
@@ -32,6 +36,12 @@ interface SimulationSheetProps {
   dates: { statement: string; payDate: string }
   /** The 8 Fast Track accounting months from the first statement, formatted short. */
   fastTrackMonths: readonly string[]
+  /** Registration month, formatted short. */
+  registrationShort: string
+  /** Fast Track plan (PF-10, D-030): replaces the month-by-month minimums. */
+  plan: FastTrackPlan | null
+  /** Euros per point of the example orders, to express the plan's points as sales. */
+  euroPerPoint: number
   prospectName: string
   contact: SheetContact
   today: Date
@@ -74,6 +84,10 @@ export function SimulationSheet(props: SimulationSheetProps) {
     sales: simulation.customerRevenue > 0 ? money(simulation.customerRevenue) : null,
     activePartners: simulation.partnerPoints.length,
   })
+  const plan = fastTrack ? props.plan : null
+  if (plan) scenario.push(t('orders.sheet.scenarioPlan', { count: plan.months }))
+  const planLast = plan?.rows.at(-1) ?? null
+  const highlighted = planLast ? planLast.fastTrack.bonus : fastTrack?.bonus
 
   return (
     <article className="flex flex-col gap-3 text-[9pt] leading-snug">
@@ -198,33 +212,73 @@ export function SimulationSheet(props: SimulationSheetProps) {
       {fastTrack && (
         <section className="break-inside-avoid">
           <h2 className={sectionTitle}>{t('orders.sheet.fastTrackTitle')}</h2>
-          <table className="w-full table-fixed border-collapse text-center tabular-nums">
-            <thead>
-              <tr>
-                <th scope="row" className={`${head} w-[24%] text-left`}>{t('orders.sheet.ftMonth')}</th>
-                {MONTHS.map((month, index) => (
-                  <th key={month} scope="col" className={`${headBase} ${month === fastTrack.month ? 'bg-tcg-accent' : 'bg-tcg-surface-strong'}`}>
-                    <span className="block text-[10pt]">{month}</span>
-                    <span className="block font-normal normal-case">{props.fastTrackMonths[index]}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" className={rowHead}>{t('orders.sheet.ftMinLevel')}</th>
-                {MONTHS.map((month) => (
-                  <td key={month} className={`${cell} ${month === fastTrack.month ? 'bg-tcg-accent/40 font-semibold' : ''}`}>{fastTrackRequirement(month).level}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row" className={rowHead}>{t('orders.sheet.ftPartners')}</th>
-                {MONTHS.map((month) => (
-                  <td key={month} className={`${cell} ${month === fastTrack.month ? 'bg-tcg-accent/40 font-semibold' : ''}`}>{fastTrackRequirement(month).partners}</td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
+          {plan ? (
+            <>
+              <h3 className="mb-1 text-[10pt] font-semibold text-tcg-heading">{t('orders.sheet.planTitle')}</h3>
+              <table className="w-full border-collapse tabular-nums">
+                <thead>
+                  <tr>
+                    <th scope="col" className={`${head} w-[16%]`}>{t('orders.sheet.ftMonth')}</th>
+                    <th scope="col" className={head}>{t('orders.sheet.planTodo')}</th>
+                    <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planActive')}</th>
+                    <th scope="col" className={`${head} w-[9%]`}>{t('orders.sheet.planLevel')}</th>
+                    <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.planCommission')}</th>
+                    <th scope="col" className={`${head} w-[11%]`}>{t('orders.sheet.planBonus')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {plan.rows.map((row) => {
+                    const last = row.month === plan.months
+                    const tone = last ? 'bg-tcg-accent/40 font-semibold text-tcg-heading' : ''
+                    return (
+                      <tr key={row.month} className={tone}>
+                        <th scope="row" className={`${cell} text-left`}>
+                          <span className="block font-semibold text-tcg-heading">{row.month}</span>
+                          <span className="block text-[8pt] font-normal">{props.fastTrackMonths[row.month - 1]}</span>
+                        </th>
+                        <td className={cell}>{planStep((key, options) => t(key, options), row, { points, money }, props.euroPerPoint)}</td>
+                        <td className={`${cell} text-center`}>{row.activePartners}</td>
+                        <td className={`${cell} text-center`}>{row.commission.level === null ? t('orders.result.noLevel') : t('orders.sheet.planLevelValue', { level: row.commission.level })}</td>
+                        <td className={`${cell} text-right`}>{money(row.commission.amount)}</td>
+                        <td className={`${cell} text-right`}>{money(row.fastTrack.bonus)}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+              <p className="mt-1 text-[8pt]">
+                {t('orders.sheet.planStart', { month: props.registrationShort, points: points(simulation.partnerPoints[0] ?? 0) })}
+              </p>
+            </>
+          ) : (
+            <table className="w-full table-fixed border-collapse text-center tabular-nums">
+              <thead>
+                <tr>
+                  <th scope="row" className={`${head} w-[24%] text-left`}>{t('orders.sheet.ftMonth')}</th>
+                  {MONTHS.map((month, index) => (
+                    <th key={month} scope="col" className={`${headBase} ${month === fastTrack.month ? 'bg-tcg-accent' : 'bg-tcg-surface-strong'}`}>
+                      <span className="block text-[10pt]">{month}</span>
+                      <span className="block font-normal normal-case">{props.fastTrackMonths[index]}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className={rowHead}>{t('orders.sheet.ftMinLevel')}</th>
+                  {MONTHS.map((month) => (
+                    <td key={month} className={`${cell} ${month === fastTrack.month ? 'bg-tcg-accent/40 font-semibold' : ''}`}>{fastTrackRequirement(month).level}</td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row" className={rowHead}>{t('orders.sheet.ftPartners')}</th>
+                  {MONTHS.map((month) => (
+                    <td key={month} className={`${cell} ${month === fastTrack.month ? 'bg-tcg-accent/40 font-semibold' : ''}`}>{fastTrackRequirement(month).partners}</td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          )}
 
           <div className="mt-2 grid grid-cols-[1fr_1fr] items-start gap-6">
             <table className="w-full border-collapse text-center tabular-nums">
@@ -237,7 +291,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
               </thead>
               <tbody>
                 {FAST_TRACK_TABLE_EUR.map((row) => (
-                  <tr key={row.amount} className={fastTrack.bonus === row.amount ? 'bg-tcg-accent font-semibold text-tcg-heading' : undefined}>
+                  <tr key={row.amount} className={highlighted === row.amount ? 'bg-tcg-accent font-semibold text-tcg-heading' : undefined}>
                     <td className={tight}>{row.level}</td>
                     <td className={tight}>{row.partners}</td>
                     <td className={`${tight} text-right`}>{money(row.amount)}</td>
@@ -246,17 +300,35 @@ export function SimulationSheet(props: SimulationSheetProps) {
               </tbody>
             </table>
             <div className="flex flex-col gap-2 rounded border-2 border-tcg-accent px-4 py-3">
-              <p className="font-semibold text-tcg-heading">
-                {fastTrack.met
-                  ? t('orders.sheet.ftSummary', { month: props.fastTrackMonths[0], level: result.level ?? 0, count: simulation.partnerPoints.length, amount: money(fastTrack.bonus) })
-                  : t('orders.sheet.ftOut')}
-              </p>
-              {fastTrack.met && fastTrack.next && (
-                <p>
-                  {fastTrack.next.partners === 0
-                    ? t('orders.result.fastTrackNextSolo', { level: fastTrack.next.level, amount: money(fastTrack.next.amount) })
-                    : t('orders.result.fastTrackNext', { level: fastTrack.next.level, count: fastTrack.next.partners, amount: money(fastTrack.next.amount) })}
-                </p>
+              {plan && planLast ? (
+                <>
+                  <p className="font-semibold text-tcg-heading">
+                    {t('orders.sheet.planResult', {
+                      count: plan.months,
+                      label: props.fastTrackMonths[plan.months - 1] ?? '',
+                      commission: money(planLast.commission.amount),
+                      bonus: money(planLast.fastTrack.bonus),
+                      amount: money(planLast.commission.amount + planLast.fastTrack.bonus),
+                    })}
+                  </p>
+                  <p>{t('orders.sheet.planTotal', { count: plan.months, amount: money(plan.total) })}</p>
+                  <p className="font-semibold text-tcg-primary">{t('orders.sheet.planDuplicate', { points: points(partnerPoints(market, PLAN_LEVEL)) })}</p>
+                </>
+              ) : (
+                <>
+                  <p className="font-semibold text-tcg-heading">
+                    {fastTrack.met
+                      ? t('orders.sheet.ftSummary', { month: props.fastTrackMonths[0], level: result.level ?? 0, count: simulation.partnerPoints.length, amount: money(fastTrack.bonus) })
+                      : t('orders.sheet.ftOut')}
+                  </p>
+                  {fastTrack.met && fastTrack.next && (
+                    <p>
+                      {fastTrack.next.partners === 0
+                        ? t('orders.result.fastTrackNextSolo', { level: fastTrack.next.level, amount: money(fastTrack.next.amount) })
+                        : t('orders.result.fastTrackNext', { level: fastTrack.next.level, count: fastTrack.next.partners, amount: money(fastTrack.next.amount) })}
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </div>

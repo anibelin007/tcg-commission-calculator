@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider } from 'react-i18next'
 import { describe, expect, it } from 'vitest'
 import { findMarket } from '../../domain/commission'
-import { CAPS_MOVE_ID, FOUNDER_SETS, FOUR_STEPS_ID, fastTrackMonth, findFounderSet, founderOption, simulateOrders, startingCost } from '../../domain/orders'
+import { CAPS_MOVE_ID, FOUNDER_SETS, FOUR_STEPS_ID, fastTrackMonth, planFastTrack, findFounderSet, founderOption, simulateOrders, startingCost } from '../../domain/orders'
 import { createAppI18n } from '../../i18n'
 import { FounderOptionsSheet } from './FounderOptionsSheet'
 import { SimulationSheet } from './SimulationSheet'
@@ -43,6 +43,9 @@ describe('PDF sheets (D-028, D-029)', () => {
         cost={startingCost(34, medium, simulation.result.amount + fastTrack.bonus)}
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
         fastTrackMonths={months}
+        registrationShort="dic 26"
+        plan={null}
+        euroPerPoint={1}
       />,
     )
     expect(html).toContain('Simulación para Empresa Ejemplo')
@@ -76,6 +79,9 @@ describe('PDF sheets (D-028, D-029)', () => {
         cost={startingCost(34, null, simulation.result.amount)}
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
         fastTrackMonths={months}
+        registrationShort="dic 26"
+        plan={null}
+        euroPerPoint={1}
       />,
     )
     expect(html).toContain('Alta con Starter set Business Booster · ventas a clientas por 995,00 € · 2 socias directas activas')
@@ -85,6 +91,38 @@ describe('PDF sheets (D-028, D-029)', () => {
     expect(html).toContain('Mes contable')
     expect(html).toContain('ago 27')
     expect(html).toContain('Meta mínima')
+  })
+
+  it('FTP-05: the Fast Track plan says what to do month by month and what the last month would bring', async () => {
+    const simulation = simulateOrders({ orders, founderSet: medium, partners: [1] }, spain)
+    const fastTrack = fastTrackMonth(1, simulation.result.level, 1)
+    const html = await render(
+      <SimulationSheet
+        {...header}
+        simulation={simulation}
+        market={spain}
+        orders={orders}
+        starter={starter}
+        founderSet={medium}
+        fastTrack={fastTrack}
+        cost={startingCost(34, medium, simulation.result.amount + fastTrack.bonus)}
+        dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
+        fastTrackMonths={months}
+        registrationShort="dic 26"
+        plan={planFastTrack(spain, 4, 110, simulation.ct)}
+        euroPerPoint={2}
+      />,
+    )
+    expect(html).toContain('plan de 4 meses con una socia nueva cada mes')
+    expect(html).toContain('Plan Fast Track: qué hacer mes a mes')
+    expect(html).toContain('Conseguir 2870 puntos (≈ 5740,00 € en pedidos)')
+    expect(html).toContain('dar de alta a la socia 2')
+    expect(html).toContain('Socia 1: alta en dic 26')
+    expect(html).toContain('En la 4.ª liquidación (abr 27) se conseguiría')
+    expect(html).toContain('bono Fast Track 2000,00 €')
+    expect(html).toContain('Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 (825 puntos)')
+    expect(html).not.toContain('ago 27')
+    expect(html).not.toMatch(/\b(tu|tus|te|Tu|Tus)\b/)
   })
 
   it('O-06: the comparison sheet lists every Founder Bonus Set with its final cost', async () => {

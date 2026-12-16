@@ -29,6 +29,10 @@ export interface OrdersData {
   readonly partners: readonly PartnerDraft[]
   /** Prospective partner's name or company, only for the PDF sheet (D-028). Tab only, never on the device. */
   readonly prospectName?: string
+  /** Fast Track plan (PF-10, D-030): length in months (2–4), 0 or missing = no plan. */
+  readonly planMonths?: number
+  /** Level whose points every new partner of the plan brings (default 1). */
+  readonly planPartnerLevel?: PartnerLevel
 }
 
 export function initialOrdersData(): OrdersData {
@@ -36,7 +40,7 @@ export function initialOrdersData(): OrdersData {
 }
 
 export function isEmptyOrdersData(data: OrdersData): boolean {
-  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName
+  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName && !data.planMonths
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string'
@@ -50,6 +54,8 @@ export function isOrdersData(value: unknown): value is OrdersData {
     isString(data.founderSetId) &&
     isString(data.registrationMonth) &&
     (data.prospectName === undefined || isString(data.prospectName)) &&
+    (data.planMonths === undefined || [0, 2, 3, 4].includes(data.planMonths as number)) &&
+    (data.planPartnerLevel === undefined || (PARTNER_LEVELS as readonly unknown[]).includes(data.planPartnerLevel)) &&
     Array.isArray(data.orders) &&
     data.orders.every((line: unknown) => {
       const l = line as Record<string, unknown> | null
@@ -91,3 +97,4 @@ export function parseOrdersData(data: OrdersData): ParsedOrders {
 export function newDraftId(): string {
   return globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
+

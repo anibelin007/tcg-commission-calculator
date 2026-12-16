@@ -86,6 +86,18 @@ Spain, points table S-07, Founder Bonus Sets S-18. Tests in `src/domain/orders/`
 | O-05 | Starting cost of O-01 (D-028) | investment 34 + 273.40 = 307.40 €; earnings 243.92 + 100 = 343.92 € → exceeds the investment by 36.52 € |
 | O-06 | Founder medium alone (D-028) | 139.2 points → level 1 → 139.2 × 19 % × 1.32 = 34.91 €; no Fast Track; final cost 307.40 − 34.91 = 272.49 € |
 
+## Fast Track plan (PF-10, D-030)
+
+Derived from BR-07 (EU-ES p. 5–6) and BR-24 (EU-ES p. 17–22). Tests in `src/domain/orders/fast-track-plan.test.ts`.
+
+| ID | Case | Expected |
+|---|---|---|
+| FTP-01 | 4-month plan, partners at 110, example CT 637.2 | levels 3/3/3/4; required CT 825 / 825 / 825 / 2,870 (level 4: CT 440 and TT-1 3,200 = CT + 3 × 110); month 1 uses CT 637.2 → level 2, 187.8 points missing, bonus 100 €; then 200 / 200 / 2,000 €; month 2 commission 447.94 € |
+| FTP-02 | Same with example CT 1,316.2 | month 1 reaches level 3: nothing missing, bonus 200 € |
+| FTP-03 | Partners at 825 | required CT 825 (1 leg: TT-1 = own only) / 775 (330 path, TT-1 = CT + 825 ≥ 1,600) / 330 (TT-1 = CT + 1,650) / 725 (level 4: 440 and TT-1 = CT + 2,475 ≥ 3,200) |
+| FTP-04 | Length 2; length 8; length 1 | 2 months: level 3 (200 €) then level 4 (2,000 €); lengths are clamped to 2–4 |
+| FTP-05 | Simulation sheet with a 4-month plan | scenario «plan de 4 meses con una socia nueva cada mes»; «qué hacer» table («Conseguir 2870 puntos (≈ … € en pedidos)», «dar de alta a la socia 2»); result «En la 4.ª liquidación (abr 27) se conseguiría …»; no month 8 |
+
 ## Cross-plan and cross-locale checks
 
 - Same inputs ⇒ same level and points in every UI language; only the formatting changes.

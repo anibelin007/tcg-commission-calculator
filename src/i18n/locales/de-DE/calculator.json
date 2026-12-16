@@ -380,9 +380,36 @@
       "scenarioNoSales": "keine Verkäufe an Kundinnen",
       "scenarioNoPartners": "keine aktiven Partnerinnen",
       "scenarioPartners_one": "{{count}} aktive direkte Partnerin",
-      "scenarioPartners_other": "{{count}} aktive direkte Partnerinnen"
+      "scenarioPartners_other": "{{count}} aktive direkte Partnerinnen",
+      "scenarioPlan": "Plan über {{count}} Monate mit einer neuen Partnerin pro Monat",
+      "filePlan": "Plan {{count}} Monate",
+      "planTitle": "Fast-Track-Plan: was Monat für Monat zu tun ist",
+      "planTodo": "Was zu tun ist",
+      "planActive": "Aktive Partnerinnen",
+      "planLevel": "Stufe",
+      "planCommission": "Geschätzte Provision",
+      "planBonus": "Fast-Track-Bonus",
+      "planLevelValue": "Stufe {{level}}",
+      "planStepFirst": "Beispielbestellungen: {{points}} Punkte",
+      "planStepMissing": "es fehlen {{points}} Punkte für Stufe {{level}}",
+      "planStepPoints": "{{points}} Punkte erreichen (≈ {{amount}} an Bestellungen)",
+      "planStepPartner": "Partnerin {{number}} anmelden",
+      "planStart": "Partnerin 1 kommt im {{month}} dazu, dem Anmeldemonat. Jede Partnerin zählt ab ihrer ersten Abrechnung als aktiv; angenommen werden {{points}} Punkte pro Partnerin.",
+      "planResult": "In der {{count}}. Abrechnung ({{label}}) käme dazu: geschätzte Provision {{commission}} + Fast-Track-Bonus {{bonus}} = {{amount}}",
+      "planTotal": "In den {{count}} Monaten des Plans: {{amount}} insgesamt (geschätzte Provisionen und Fast-Track-Boni)",
+      "planDuplicate": "Jede neue Partnerin kann denselben Plan verfolgen: Stufe 3 erreichen ({{points}} Punkte), jeden Monat eine Partnerin anmelden und ihren eigenen Fast Track anstreben. Ein sehr guter Start für das ganze Team."
     },
     "quickAdd": "Schnell hinzufügen",
-    "quickAddItem": "{{name}} hinzufügen"
+    "quickAddItem": "{{name}} hinzufügen",
+    "plan": {
+      "title": "Fast-Track-Plan: was Monat für Monat zu tun ist",
+      "intro": "Ein Plan für die ersten Monate der zukünftigen Partnerin: jeden Monat eine neue Partnerin anmelden, schon ab dem Anmeldemonat (jede zählt ab ihrer ersten Abrechnung als aktiv, M+1), jeden Monat Stufe 3 und im letzten Monat Stufe 4.",
+      "toggle": "Fast-Track-Plan aufnehmen (auch im PDF)",
+      "length": "Dauer des Plans",
+      "lengthOption": "{{count}} Monate: Stufe 3 und Stufe 4 im Monat {{count}}",
+      "partnerLevel": "Punkte, die jede neue Partnerin einbringt",
+      "partnersNote": "Mit dem Plan ist die aktive Partnerin des ersten Monats Partnerin 1 des Plans (sie kommt im Anmeldemonat dazu).",
+      "note": "Schätzung mit der spanischen Punktetabelle und den RINGANA-Stufen. Ab Monat 2 zeigt der Plan die Mindestpunkte für die Stufe (Eigenverbrauch und Kundinnenumsatz); die Euro werden mit dem durchschnittlichen Preis pro Punkt der Beispielbestellungen geschätzt. Dies ist kein Einkommensversprechen."
+    }
   }
 }

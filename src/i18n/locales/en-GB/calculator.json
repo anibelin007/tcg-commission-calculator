@@ -380,9 +380,36 @@
       "scenarioNoSales": "no customer sales",
       "scenarioNoPartners": "no active partners",
       "scenarioPartners_one": "{{count}} active direct partner",
-      "scenarioPartners_other": "{{count}} active direct partners"
+      "scenarioPartners_other": "{{count}} active direct partners",
+      "scenarioPlan": "{{count}}-month plan with one new partner every month",
+      "filePlan": "{{count}}-month plan",
+      "planTitle": "Fast Track plan: what to do month by month",
+      "planTodo": "What to do",
+      "planActive": "Active partners",
+      "planLevel": "Level",
+      "planCommission": "Estimated commission",
+      "planBonus": "Fast Track bonus",
+      "planLevelValue": "level {{level}}",
+      "planStepFirst": "Example orders: {{points}} points",
+      "planStepMissing": "{{points}} points short of level {{level}}",
+      "planStepPoints": "Reach {{points}} points (≈ {{amount}} in orders)",
+      "planStepPartner": "bring in partner {{number}}",
+      "planStart": "Partner 1 joins in {{month}}, the registration month. Each partner counts as active from her first statement; {{points}} points are assumed per partner.",
+      "planResult": "Statement of month {{count}} ({{label}}) would bring: estimated commission {{commission}} + Fast Track bonus {{bonus}} = {{amount}}",
+      "planTotal": "Over the {{count}} months of the plan: {{amount}} in total (estimated commissions and Fast Track bonuses)",
+      "planDuplicate": "Every new partner can follow this same plan: reach level 3 ({{points}} points), register one partner a month and aim for her own Fast Track. A very good start for the whole team."
     },
     "quickAdd": "Quick add",
-    "quickAddItem": "Add {{name}}"
+    "quickAddItem": "Add {{name}}",
+    "plan": {
+      "title": "Fast Track plan: what to do month by month",
+      "intro": "A plan for the prospective partner’s first months: bring in one new partner every month from the registration month (each counts as active from her first statement, M+1), level 3 every month and level 4 in the last one.",
+      "toggle": "Include the Fast Track plan (also in the PDF)",
+      "length": "Length of the plan",
+      "lengthOption": "{{count}} months: level 3, and level 4 in month {{count}}",
+      "partnerLevel": "Points each new partner brings",
+      "partnersNote": "With the plan on, the active partner of the first month is partner 1 of the plan (she joins in the registration month).",
+      "note": "Estimate with the Spanish points table and the RINGANA levels. From month 2 on, the plan shows the minimum points for the level (own consumption and customer sales); euros are estimated with the average price per point of the example orders. This is not a promise of income."
+    }
   }
 }

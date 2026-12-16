@@ -151,6 +151,12 @@ same orders»:
 - Data: `src/domain/orders/` (points table ES, starter and Founder Bonus Sets, Fast Track table,
   `simulateOrders` on top of the commission engine). Spain only until other points tables exist (Q-15).
 - Each simulated partner adds the own-CT minimum of her level to generation 1 (provisional).
+- **Fast Track plan (D-030, PF-10):** Business Booster only. A checkbox adds a «what to do month
+  by month» plan for 2–4 months (level 3, level 4 in the last month): one new partner a month from
+  the registration month, one selector for the points every new partner brings, and per month the
+  points to reach (with sales euros), the partner to bring in, the estimated commission and the
+  bonus (`planFastTrack` in `src/domain/orders/fast-track-plan.ts`, wording in `plan-text.ts`).
+  It also replaces the month minimums of the PDF's Fast Track section.
 - The form is kept in `sessionStorage` like the other tabs; nothing leaves the browser.
 - **PDF sheets (D-028):** in «Futura socia» mode a card asks for the prospect's name or company
   and the partner's name, phone and email (opt-in «remember on this device» for the partner's own

@@ -380,9 +380,36 @@
       "scenarioNoSales": "sense vendes a clientes",
       "scenarioNoPartners": "sense sòcies actives",
       "scenarioPartners_one": "{{count}} sòcia directa activa",
-      "scenarioPartners_other": "{{count}} sòcies directes actives"
+      "scenarioPartners_other": "{{count}} sòcies directes actives",
+      "scenarioPlan": "pla de {{count}} mesos amb una sòcia nova cada mes",
+      "filePlan": "pla {{count}} mesos",
+      "planTitle": "Pla Fast Track: què fer mes a mes",
+      "planTodo": "Què fer",
+      "planActive": "Sòcies actives",
+      "planLevel": "Meta",
+      "planCommission": "Comissió estimada",
+      "planBonus": "Bo Fast Track",
+      "planLevelValue": "meta {{level}}",
+      "planStepFirst": "Comandes d’exemple: {{points}} punts",
+      "planStepMissing": "falten {{points}} punts per a la meta {{level}}",
+      "planStepPoints": "Aconseguir {{points}} punts (≈ {{amount}} en comandes)",
+      "planStepPartner": "donar d’alta la sòcia {{number}}",
+      "planStart": "Sòcia 1: alta el {{month}}, el mateix mes de l’alta. Cada sòcia compta com a activa des de la seva primera liquidació; se suposen {{points}} punts per sòcia.",
+      "planResult": "A la {{count}}a liquidació ({{label}}) s’aconseguiria: comissió estimada {{commission}} + bo Fast Track {{bonus}} = {{amount}}",
+      "planTotal": "En els {{count}} mesos del pla: {{amount}} en total (comissions estimades i bons Fast Track)",
+      "planDuplicate": "Cada sòcia nova pot seguir aquest mateix pla: arribar a la meta 3 ({{points}} punts), donar d'alta una sòcia al mes i optar al seu propi Fast Track. Un molt bon començament per a tot l'equip."
     },
     "quickAdd": "Afegeix ràpidament",
-    "quickAddItem": "Afegeix {{name}}"
+    "quickAddItem": "Afegeix {{name}}",
+    "plan": {
+      "title": "Pla Fast Track: què fer mes a mes",
+      "intro": "Un pla dels primers mesos per a la futura sòcia: donar d’alta una sòcia nova cada mes des del mateix mes de l’alta (cadascuna compta com a activa des de la seva primera liquidació, M+1), meta 3 cada mes i meta 4 l’últim.",
+      "toggle": "Incloure el pla Fast Track (també al PDF)",
+      "length": "Durada del pla",
+      "lengthOption": "{{count}} mesos: meta 3 i meta 4 el mes {{count}}",
+      "partnerLevel": "Punts que aporta cada sòcia nova",
+      "partnersNote": "Amb el pla activat, la sòcia activa del primer mes és la sòcia 1 del pla (entra el mateix mes de l’alta).",
+      "note": "Estimació amb la taula de punts d’Espanya i les metes de RINGANA. Els mesos 2 i següents indiquen el mínim de punts per a la meta (consum propi i vendes a clientes); els euros s’estimen amb el preu mitjà per punt de les comandes d’exemple. No és una promesa d’ingressos."
+    }
   }
 }

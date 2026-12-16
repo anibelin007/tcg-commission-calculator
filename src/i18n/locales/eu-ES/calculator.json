@@ -380,9 +380,36 @@
       "scenarioNoSales": "bezeroei salmentarik gabe",
       "scenarioNoPartners": "bazkide aktiborik gabe",
       "scenarioPartners_one": "zuzeneko bazkide aktibo {{count}}",
-      "scenarioPartners_other": "{{count}} zuzeneko bazkide aktibo"
+      "scenarioPartners_other": "{{count}} zuzeneko bazkide aktibo",
+      "scenarioPlan": "{{count}} hilabeteko plana, hilero bazkide berri batekin",
+      "filePlan": "{{count}} hilabeteko plana",
+      "planTitle": "Fast Track plana: zer egin hilabetez hilabete",
+      "planTodo": "Zer egin",
+      "planActive": "Bazkide aktiboak",
+      "planLevel": "Helburua",
+      "planCommission": "Kalkulatutako komisioa",
+      "planBonus": "Fast Track bonua",
+      "planLevelValue": "{{level}}. helburua",
+      "planStepFirst": "Adibideko eskaerak: {{points}} puntu",
+      "planStepMissing": "{{points}} puntu falta dira {{level}}. helbururako",
+      "planStepPoints": "{{points}} puntu lortu (≈ {{amount}} eskaeretan)",
+      "planStepPartner": "{{number}}. bazkideari alta eman",
+      "planStart": "1. bazkidea: alta {{month}}, alta-hilabete berean. Bazkide bakoitza aktibotzat hartzen da bere lehen likidaziotik; bazkide bakoitzeko {{points}} puntu suposatzen dira.",
+      "planResult": "{{count}}. likidazioan ({{label}}) lortuko litzatekeena: kalkulatutako komisioa {{commission}} + Fast Track bonua {{bonus}} = {{amount}}",
+      "planTotal": "Planaren {{count}} hilabeteetan: {{amount}} guztira (kalkulatutako komisioak eta Fast Track bonuak)",
+      "planDuplicate": "Bazkide berri bakoitzak plan bera jarrai dezake: 3. helburura iristea ({{points}} puntu), hilean bazkide bat altan ematea eta bere Fast Track-a lortzeko aukera izatea. Hasiera oso ona talde osoarentzat."
     },
     "quickAdd": "Gehitu azkar",
-    "quickAddItem": "Gehitu {{name}}"
+    "quickAddItem": "Gehitu {{name}}",
+    "plan": {
+      "title": "Fast Track plana: zer egin hilabetez hilabete",
+      "intro": "Lehen hilabeteetarako plana etorkizuneko bazkidearentzat: hilero bazkide berri bati alta eman, alta-hilabetetik bertatik (bakoitza aktibotzat hartzen da bere lehen likidaziotik, M+1), hilero 3. helburua eta azkenean 4.a.",
+      "toggle": "Fast Track plana sartu (PDFan ere bai)",
+      "length": "Planaren iraupena",
+      "lengthOption": "{{count}} hilabete: 3. helburua eta 4.a {{count}}. hilabetean",
+      "partnerLevel": "Bazkide berri bakoitzak ekartzen dituen puntuak",
+      "partnersNote": "Plana aktibatuta, lehen hilabeteko bazkide aktiboa planaren 1. bazkidea da (alta-hilabetean sartzen da).",
+      "note": "Espainiako puntu-taularekin eta RINGANAren helburuekin egindako kalkulua. 2. hilabetetik aurrera helbururako gutxieneko puntuak adierazten dira (kontsumo propioa eta bezeroei salmentak); euroak adibideko eskaeren puntuko batez besteko prezioarekin kalkulatzen dira. Ez da diru-sarreren promesa bat."
+    }
   }
 }

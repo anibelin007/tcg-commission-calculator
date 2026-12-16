@@ -1,10 +1,11 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FAST_TRACK_MONTHS, FOUNDER_SETS, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { FAST_TRACK_MONTHS, FOUNDER_SETS, FOUR_STEPS_ID, findProduct, planFastTrack, PLAN_LEVEL, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
 import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, shortMonthLabel, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
+import { FastTrackPlanSection } from './FastTrackPlanSection'
 import { useSessionState } from '../../state/use-session-state'
 import { ProspectSheets } from './ProspectSheets'
 import { OrderLines } from './OrderLines'
@@ -42,16 +43,28 @@ export function OrdersPage() {
   const starter = findStarterSet(data.modality) ?? STARTER_SETS[0]
   const founderSet = (prospect && starter.founderSets && findFounderSet(data.founderSetId)) || null
   const parsed = useMemo(() => parseOrdersData(data), [data])
-  const simulation = useMemo(() => simulateOrders({ orders: parsed.orders, founderSet, partners: parsed.partners }, SPAIN), [parsed, founderSet])
   const withFastTrack = prospect && starter.fastTrack
-  const fastTrack = withFastTrack ? fastTrackMonth(1, simulation.result.level, parsed.partners.length) : null
+  // With the Fast Track plan (D-030) the active partner of the first month is the plan's partner 1.
+  const planMonths = withFastTrack ? (data.planMonths ?? 0) : 0
+  const planPartnerLevel = data.planPartnerLevel ?? PLAN_LEVEL
+  const partners = useMemo(() => (planMonths > 0 ? [planPartnerLevel] : parsed.partners), [planMonths, planPartnerLevel, parsed])
+  const simulation = useMemo(() => simulateOrders({ orders: parsed.orders, founderSet, partners }, SPAIN), [parsed, founderSet, partners])
+  const fastTrack = withFastTrack ? fastTrackMonth(1, simulation.result.level, partners.length) : null
   const withoutFounder = useMemo(() => {
     if (!founderSet) return null
-    const without = simulateOrders({ orders: parsed.orders, partners: parsed.partners }, SPAIN)
-    return { simulation: without, fastTrack: withFastTrack ? fastTrackMonth(1, without.result.level, parsed.partners.length) : null }
-  }, [founderSet, parsed, withFastTrack])
+    const without = simulateOrders({ orders: parsed.orders, partners }, SPAIN)
+    return { simulation: without, fastTrack: withFastTrack ? fastTrackMonth(1, without.result.level, partners.length) : null }
+  }, [founderSet, parsed, partners, withFastTrack])
+  const plan = useMemo(
+    () => (planMonths > 0 ? planFastTrack(SPAIN, planMonths, simulation.partnerPoints[0] ?? 0, simulation.ct) : null),
+    [planMonths, simulation],
+  )
+  // Euros per point of the example orders; without orders, those of «los 4 pasos».
+  const fourSteps = findProduct(FOUR_STEPS_ID)!
+  const euroPerPoint = simulation.customerPoints > 0 ? simulation.customerRevenue / simulation.customerPoints : fourSteps.price / fourSteps.points
+  const fastTrackMonths = nextMonths(addMonths(registration, 1), FAST_TRACK_MONTHS).map((month) => shortMonthLabel(locale, month))
   const dates = prospect ? { statement: monthLabel(locale, addMonths(registration, 1)), payDate: dayLabel(locale, addMonths(registration, 2), 14) } : null
-  const hasInput = parsed.orders.some((line) => line.quantity > 0) || parsed.partners.length > 0 || founderSet !== null
+  const hasInput = parsed.orders.some((line) => line.quantity > 0) || partners.length > 0 || founderSet !== null
   const money = (value: number) => formatAmount(locale, value, 'EUR')
 
   return (
@@ -127,10 +140,28 @@ export function OrdersPage() {
         <p className="text-sm">
           {t('orders.partners.help')} {prospect && t('orders.partners.prospectHelp')}
         </p>
-        <PartnerList partners={data.partners} market={SPAIN} onChange={(partners) => update({ partners })} />
+        {planMonths > 0 ? (
+          <p className="text-sm font-semibold">{t('orders.plan.partnersNote')}</p>
+        ) : (
+          <PartnerList partners={data.partners} market={SPAIN} onChange={(partners) => update({ partners })} />
+        )}
       </fieldset>
 
       {hasInput && <OrdersResult simulation={simulation} market={SPAIN} fastTrack={fastTrack} dates={dates} founderSet={founderSet} withoutFounder={withoutFounder} />}
+      {withFastTrack && (
+        <FastTrackPlanSection
+          market={SPAIN}
+          months={planMonths}
+          partnerLevel={planPartnerLevel}
+          plan={plan}
+          euroPerPoint={euroPerPoint}
+          registrationLabel={shortMonthLabel(locale, registration)}
+          monthLabels={fastTrackMonths}
+          onMonthsChange={(months) => update({ planMonths: months })}
+          onPartnerLevelChange={(level) => update({ planPartnerLevel: level })}
+        />
+      )}
+
       {prospect && starter.founderSets && !founderSet && hasInput && <p className="text-sm font-semibold">{t('orders.comparison.choose')}</p>}
 
       {prospect && dates && (
@@ -144,7 +175,10 @@ export function OrdersPage() {
           fastTrack={fastTrack}
           registration={monthLabel(locale, registration)}
           dates={dates}
-          fastTrackMonths={nextMonths(addMonths(registration, 1), FAST_TRACK_MONTHS).map((month) => shortMonthLabel(locale, month))}
+          fastTrackMonths={fastTrackMonths}
+          registrationShort={shortMonthLabel(locale, registration)}
+          plan={plan}
+          euroPerPoint={euroPerPoint}
           today={today}
         />
       )}
