@@ -10,35 +10,29 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (55)
+## Available (79)
 
-`BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+`BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BCN`, `BDB`, `BDO`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BMF`, `BML`, `BMR`, `BP-MEN-BHS`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `BSR`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `D-EAT`, `FCW`, `FDO50`, `FEM`, `FHB50`, `FHSR`, `FHSV`, `FHT`, `FLB`, `FLB-P`, `FLB-RW`, `FLB-SPF15`, `FLL`, `FLN`, `FPEM`, `FPM`, `FSC`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RAG`, `RAR`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `SBA`, `SEN`, `SPR`, `SPU`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (46)
+## Missing (22)
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
-### Sets (5)
+### Sets (4)
 
 | Id | Product |
 |---|---|
 | `BP1-BSA` | FRESH skin care set light - alternative serum |
 | `BP3-BHS` | FRESH skin care set rich - alternative serum |
-| `BP-MEN-BHS` | FRESH skin care set for men |
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
 | `RB12-CBH-FL` | FRESH timeless beauty set |
 
-### FRESH (32)
+### FRESH (13)
 
 | Id | Product |
 |---|---|
 | `BAS-BAC` | FRESH eyeconic duo |
-| `BCN` | FRESH overnight face treatment |
-| `BDO` | FRESH deodorant |
-| `BMF` | FRESH moisturiser for men |
-| `BMR` | FRESH body milk rich |
 | `BSB` | FRESH sunscreen medium SPF 25 |
-| `BSR` | FRESH soap |
 | `BTF` | FRESH tinted moisturiser |
 | `BTF-N1` | FRESH tinted moisturiser SPF30 N1 |
 | `BTF-N2` | FRESH tinted moisturiser SPF30 N2 |
@@ -46,23 +40,9 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BTF-N4` | FRESH tinted moisturiser SPF30 N4 |
 | `BTF-TAN` | FRESH tinted moisturiser tan |
 | `BZO` | FRESH tooth oil |
-| `FCW` | FRESH cleansing water |
-| `FDO50` | FRESH deodorant pocket |
-| `FHB50` | FRESH hand balm pocket |
-| `FHSR` | FRESH repair shampoo |
-| `FHSV` | FRESH volume shampoo |
-| `FLB` | FRESH lip balm classic |
-| `FLB-RW` | FRESH lip balm l&c rosewood |
-| `FLB-SPF15` | FRESH lip balm nude SPF 15 |
-| `FLL` | FRESH light legs |
-| `FLN` | FRESH skin perfection |
 | `FLN-BCN` | FRESH skin perfecting duo |
-| `FSC` | FRESH scrub face & body |
 | `FTB` | FRESH tooth balm |
 | `FTLL` | manadental liquid |
-| `RAG` | FRESH ADDS glow |
-| `RAR` | FRESH ADDS repair |
-| `SBA` | FRESH after sun & tan booster |
 | `SSF` | FRESH sunscreen face SPF 30 |
 
 ### CAPS & BEYOND (3)
@@ -79,18 +59,3 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 |---|---|
 | `RB12-CBH` | RINGANA inner beauty duo |
 | `RF12-CAV` | RINGANA move your way duo |
-
-### SPORT (3)
-
-| Id | Product |
-|---|---|
-| `SEN` | SPORT endurance |
-| `SPR` | SPORT protein |
-| `SPU` | SPORT push |
-
-### COMPLETE (1)
-
-| Id | Product |
-|---|---|
-| `D-EAT` | RINGANA COMPLETE d-eat |
-
