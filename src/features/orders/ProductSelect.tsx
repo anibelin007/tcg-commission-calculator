@@ -1,12 +1,15 @@
 import { useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { findProduct, type Product } from '../../domain/orders'
+import { findFounderSet, findProduct, type FounderSet, type Product } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
-import { productImage } from './product-images'
-import { searchProducts } from './product-search'
+import { founderImage, productImage } from './product-images'
+import { searchFounderSets, searchProducts } from './product-search'
 import { ProductThumb } from './ProductThumb'
 
+type SearchOption = (FounderSet & { category?: Product['category'] }) | Pick<Product, 'id' | 'name'>
+
 interface ProductSelectProps {
+  founder?: boolean
   id?: string
   value: string
   onChange: (productId: string) => void
@@ -22,26 +25,30 @@ export const selectClass =
  * Product search with autocomplete (ARIA combobox): type part of the name, id or category, choose
  * with the mouse or with ↑ ↓ and Enter; Escape closes. Names are never translated.
  */
-export function ProductSelect({ id, value, onChange, placeholder, ariaLabel }: ProductSelectProps) {
+export function ProductSelect({ founder = false, id, value, onChange, placeholder, ariaLabel }: ProductSelectProps) {
   const { t, i18n } = useTranslation('calculator')
   const locale = i18n.language
   const listId = useId()
   const optionId = (index: number) => `${listId}-option-${index}`
-  const selected = value ? findProduct(value) : undefined
+  const selected = founder ? findFounderSet(value) : findProduct(value)
   const [query, setQuery] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
   const categoryLabel = (category: Product['category']) => t(`orders.category.${category}`)
   const text = query ?? selected?.name ?? ''
-  const results = useMemo(() => searchProducts(query ?? '', (category) => t(`orders.category.${category}`)), [query, t])
+  const results = useMemo<SearchOption[]>(() => {
+    if (!founder) return searchProducts(query ?? '', (category) => t(`orders.category.${category}`))
+    const sets = searchFounderSets(query ?? '')
+    return query?.trim() ? sets : [{ id: '', name: t('orders.founder.none') }, ...sets]
+  }, [founder, query, t])
 
   const close = () => {
     setOpen(false)
     setQuery(null)
     setActive(0)
   }
-  const choose = (product: Product) => {
+  const choose = (product: { id: string }) => {
     onChange(product.id)
     close()
   }
@@ -50,7 +57,7 @@ export function ProductSelect({ id, value, onChange, placeholder, ariaLabel }: P
     if (results.length === 0) return
     const next = (active + delta + results.length) % results.length
     setActive(next)
-    listRef.current?.querySelector(`#${CSS.escape(optionId(next))}`)?.scrollIntoView({ block: 'nearest' })
+    listRef.current?.children[next]?.scrollIntoView?.({ block: 'nearest' })
   }
 
   return (
@@ -74,6 +81,10 @@ export function ProductSelect({ id, value, onChange, placeholder, ariaLabel }: P
         }}
         onFocus={(event) => {
           event.target.select()
+          setOpen(true)
+        }}
+        onClick={(event) => {
+          if (query === null) event.currentTarget.select()
           setOpen(true)
         }}
         onBlur={close}
@@ -111,12 +122,17 @@ export function ProductSelect({ id, value, onChange, placeholder, ariaLabel }: P
               onMouseEnter={() => setActive(index)}
               className={`flex cursor-pointer items-center gap-3 px-3 py-2 ${index === active ? 'bg-tcg-surface' : ''}`}
             >
-              <ProductThumb src={productImage(product.id)} name={product.name} className="size-10" />
+              {product.id && (
+                <ProductThumb src={founder ? founderImage(product.id) : productImage(product.id)} name={product.name} className={founder ? 'h-16 w-20' : 'size-10'} />
+              )}
               <span className="flex min-w-0 flex-col">
                 <span className="line-clamp-2 leading-tight font-semibold text-tcg-heading">{product.name}</span>
-                <span className="text-xs">
-                  {categoryLabel(product.category)} · {formatAmount(locale, product.price, 'EUR')} · {t('orders.sheet.points', { points: formatPoints(locale, product.points) })}
-                </span>
+                {'price' in product && (
+                  <span className="text-xs">
+                    {product.category && `${categoryLabel(product.category)} · `}
+                    {formatAmount(locale, product.price, 'EUR')} · {t('orders.sheet.points', { points: formatPoints(locale, product.points) })}
+                  </span>
+                )}
               </span>
             </li>
           ))}
