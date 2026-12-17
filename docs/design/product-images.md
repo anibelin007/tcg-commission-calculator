@@ -10,11 +10,11 @@ How to add one: a PNG/WebP with a transparent or white background, named after t
 Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
 Photos with a white background need the background removed first.
 
-## Available (79)
+## Available (90)
 
-`BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BCN`, `BDB`, `BDO`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BMF`, `BML`, `BMR`, `BP-MEN-BHS`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `BSR`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `D-EAT`, `FCW`, `FDO50`, `FEM`, `FHB50`, `FHSR`, `FHSV`, `FHT`, `FLB`, `FLB-P`, `FLB-RW`, `FLB-SPF15`, `FLL`, `FLN`, `FPEM`, `FPM`, `FSC`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RAG`, `RAR`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `SBA`, `SEN`, `SPR`, `SPU`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+`BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BCN`, `BDB`, `BDO`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BMF`, `BML`, `BMR`, `BP-MEN-BHS`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `BSB`, `BSR`, `BTF`, `BTF-N1`, `BTF-N2`, `BTF-N3`, `BTF-N4`, `BTF-TAN`, `BZO`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSP`, `CSV`, `CUV`, `D-EAT`, `FCW`, `FDO50`, `FEM`, `FHB50`, `FHSR`, `FHSV`, `FHT`, `FLB`, `FLB-P`, `FLB-RW`, `FLB-SPF15`, `FLL`, `FLN`, `FPEM`, `FPM`, `FSC`, `FSLP`, `FSLP-LE-PS`, `FTB`, `OME-SG`, `RAE`, `RAG`, `RAR`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `SBA`, `SEN`, `SPR`, `SPU`, `SSF`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (22)
+## Missing (11)
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
@@ -27,30 +27,19 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
 | `RB12-CBH-FL` | FRESH timeless beauty set |
 
-### FRESH (13)
+### FRESH (3)
 
 | Id | Product |
 |---|---|
 | `BAS-BAC` | FRESH eyeconic duo |
-| `BSB` | FRESH sunscreen medium SPF 25 |
-| `BTF` | FRESH tinted moisturiser |
-| `BTF-N1` | FRESH tinted moisturiser SPF30 N1 |
-| `BTF-N2` | FRESH tinted moisturiser SPF30 N2 |
-| `BTF-N3` | FRESH tinted moisturiser SPF30 N3 |
-| `BTF-N4` | FRESH tinted moisturiser SPF30 N4 |
-| `BTF-TAN` | FRESH tinted moisturiser tan |
-| `BZO` | FRESH tooth oil |
 | `FLN-BCN` | FRESH skin perfecting duo |
-| `FTB` | FRESH tooth balm |
 | `FTLL` | manadental liquid |
-| `SSF` | FRESH sunscreen face SPF 30 |
 
-### CAPS & BEYOND (3)
+### CAPS & BEYOND (2)
 
 | Id | Product |
 |---|---|
 | `CBI-WPC` | RINGANA happy gut duo |
-| `CSP` | BEYOND spermidine |
 | `OME-SG-WPA` | RINGANA basic nutrition duo |
 
 ### Drinks (2)
