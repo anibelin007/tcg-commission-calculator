@@ -412,7 +412,8 @@
       "planStart": "1. bazkidea: alta {{month}}, alta-hilabete berean. Bazkide bakoitza aktibotzat hartzen da bere lehen likidaziotik; bazkide bakoitzeko {{points}} puntu suposatzen dira.",
       "planResult": "{{count}}. likidazioan ({{label}}) lortuko litzatekeena: kalkulatutako komisioa {{commission}} + Fast Track bonua {{bonus}} = {{amount}}",
       "planTotal": "Planaren {{count}} hilabeteetan: {{amount}} guztira (kalkulatutako komisioak eta Fast Track bonuak)",
-      "planDuplicate": "Bazkide berri bakoitzak plan bera jarrai dezake: 3. helburura iristea ({{points}} puntu), hilean bazkide bat altan ematea eta bere Fast Track-a lortzeko aukera izatea. Hasiera oso ona talde osoarentzat."
+      "planDuplicate": "Bazkide berri bakoitzak plan bera jarrai dezake: 3. helburura iristea ({{points}} puntu), hilean bazkide bat altan ematea eta bere Fast Track-a lortzeko aukera izatea. Hasiera oso ona talde osoarentzat.",
+      "planTotalRow": "Planaren guztizkoa ({{count}} hilabete)"
     },
     "quickAdd": "Gehitu azkar",
     "quickAddItem": "Gehitu {{name}}",
@@ -467,7 +468,21 @@
       "boostTitle": "Fast Track-aren bultzada",
       "boostText": "Business Booster-arekin bakarrik: lehen 8 likidazioetan, bonu gehigarri bat hilabeteko gutxieneko helburura iristen den hilabete bakoitzean, hilabetean {{max}} arte (taula 2. orrian).",
       "boostExample": "Adibidea: {{level}}. helburua {{partners}} bazkide aktiborekin lehen {{months}} likidazio bakoitzean: {{months}} × {{amount}} = {{total}} Fast Track bonuetan, komisioez gain.",
-      "boostNote": "Fast Track-aren taula ofizialarekin egindako adibidea; ez da diru-sarreren promesa bat."
+      "boostNote": "Fast Track-aren taula ofizialarekin egindako adibidea; ez da diru-sarreren promesa bat.",
+      "promoTitle": "Bazkide berrientzako promoa: oparia altarekin",
+      "promoValue": "Katalogoko balioa: {{amount}}",
+      "rowPromo": "Opari-produktuak (promoa)",
+      "promoRowValue": "balioa {{amount}}",
+      "roiTitle": "Autonomo eta enpresentzat: ROI",
+      "roiText": "ROI (Erkidegoko Operadoreen Erregistroa) Ogasunaren erregistro bat da, Europar Batasuneko beste herrialde batzuetako enpresekin (adibidez RINGANA, Austrian dagoena) zenbait merkataritza-eragiketa egiten dituzten autonomo eta enpresentzat. Alta ematen ari den pertsona autonomoa bada, bertan alta ematea balora dezake. Informazio orokorra: komeni da aholkularitza batekin kontsultatzea."
+    },
+    "promo": {
+      "toggle": "Bazkide berrientzako promoa dago (opari-produktuak altarekin)",
+      "help": "Ez dago beti promorik. Opari-produktuek ez dute punturik batzen; katalogoko balioa erakusten da.",
+      "empty": "Gehitu promoak oparitzen dituen produktuak.",
+      "add": "Gehitu opari-produktua…",
+      "remove": "Kendu {{name}}",
+      "value": "Opariaren balioa: {{amount}}"
     }
   }
 }

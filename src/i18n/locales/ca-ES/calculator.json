@@ -412,7 +412,8 @@
       "planStart": "Sòcia 1: alta el {{month}}, el mateix mes de l’alta. Cada sòcia compta com a activa des de la seva primera liquidació; se suposen {{points}} punts per sòcia.",
       "planResult": "A la {{count}}a liquidació ({{label}}) s’aconseguiria: comissió estimada {{commission}} + bo Fast Track {{bonus}} = {{amount}}",
       "planTotal": "En els {{count}} mesos del pla: {{amount}} en total (comissions estimades i bons Fast Track)",
-      "planDuplicate": "Cada sòcia nova pot seguir aquest mateix pla: arribar a la meta 3 ({{points}} punts), donar d'alta una sòcia al mes i optar al seu propi Fast Track. Un molt bon començament per a tot l'equip."
+      "planDuplicate": "Cada sòcia nova pot seguir aquest mateix pla: arribar a la meta 3 ({{points}} punts), donar d'alta una sòcia al mes i optar al seu propi Fast Track. Un molt bon començament per a tot l'equip.",
+      "planTotalRow": "Total del pla ({{count}} mesos)"
     },
     "quickAdd": "Afegeix ràpidament",
     "quickAddItem": "Afegeix {{name}}",
@@ -467,7 +468,21 @@
       "boostTitle": "L'impuls del Fast Track",
       "boostText": "Només amb el Business Booster: durant les 8 primeres liquidacions, un bo extra cada mes en què s'arriba a la meta mínima del mes, fins a {{max}} en un mes (taula a la pàgina 2).",
       "boostExample": "Exemple: meta {{level}} amb {{partners}} sòcies actives en cadascuna de les {{months}} primeres liquidacions: {{months}} × {{amount}} = {{total}} en bons Fast Track, a més de les comissions.",
-      "boostNote": "Exemple amb la taula oficial del Fast Track; no és una promesa d'ingressos."
+      "boostNote": "Exemple amb la taula oficial del Fast Track; no és una promesa d'ingressos.",
+      "promoTitle": "Promo de sòcies noves: regal amb l'alta",
+      "promoValue": "Valor de catàleg: {{amount}}",
+      "rowPromo": "Productes de regal (promo)",
+      "promoRowValue": "valor {{amount}}",
+      "roiTitle": "Per a autònomes i empreses: el ROI",
+      "roiText": "El ROI (Registre d'Operadors Intracomunitaris) és un registre d'Hisenda per a autònoms i empreses que fan determinades operacions comercials amb empreses d'altres països de la Unió Europea, com RINGANA, que és a Àustria. Si la persona que es dona d'alta és autònoma, pot valorar donar-s'hi d'alta. Informació general: convé consultar-ho amb una assessoria."
+    },
+    "promo": {
+      "toggle": "Hi ha promo de sòcies noves (productes de regal amb l'alta)",
+      "help": "No sempre hi ha promo. Els productes de regal no sumen punts; se'n mostra el valor de catàleg.",
+      "empty": "Afegeix els productes que regala la promo.",
+      "add": "Afegir producte de regal…",
+      "remove": "Treure {{name}}",
+      "value": "Valor dels regals: {{amount}}"
     }
   }
 }

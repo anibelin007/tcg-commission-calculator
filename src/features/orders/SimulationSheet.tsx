@@ -87,6 +87,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
   const plan = fastTrack ? props.plan : null
   if (plan) scenario.push(t('orders.sheet.scenarioPlan', { count: plan.months }))
   const planLast = plan?.rows.at(-1) ?? null
+  const planSum = (value: (row: FastTrackPlan['rows'][number]) => number) => Math.round((plan?.rows ?? []).reduce((sum, row) => sum + value(row), 0) * 100) / 100
   const highlighted = planLast ? planLast.fastTrack.bonus : fastTrack?.bonus
 
   return (
@@ -247,6 +248,14 @@ export function SimulationSheet(props: SimulationSheetProps) {
                     )
                   })}
                 </tbody>
+                <tfoot>
+                  <tr className="text-[10pt]">
+                    <th scope="row" colSpan={4} className={`${cell} text-right font-semibold text-tcg-heading`}>{t('orders.sheet.planTotalRow', { count: plan.months })}</th>
+                    <td className={`${cell} text-right font-semibold`}>{money(planSum((row) => row.commission.amount))}</td>
+                    <td className={`${cell} bg-tcg-accent text-right font-semibold text-tcg-heading`}>{money(planSum((row) => row.fastTrack.bonus))}</td>
+                    <td className={`${cell} text-right font-semibold text-tcg-primary`}>{money(planSum((row) => row.commission.amount + row.fastTrack.bonus))}</td>
+                  </tr>
+                </tfoot>
               </table>
               <p className="mt-1 text-[8pt]">
                 {t('orders.sheet.planStart', { month: props.registrationShort, points: points(simulation.partnerPoints[0] ?? 0) })}

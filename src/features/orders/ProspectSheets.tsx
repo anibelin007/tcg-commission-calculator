@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FastTrackPlan, type FounderSet, type OrderLine, type OrderSimulation, type StarterOutcome, type StarterSetId } from '../../domain/orders'
+import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FastTrackPlan, type FounderSet, type OrderLine, type OrderSimulation, type Product, type StarterOutcome, type StarterSetId } from '../../domain/orders'
 import { SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isEmptySheetContact, isSheetContact } from '../../state/sheet-contact'
 import { useRememberableState } from '../../state/use-session-state'
 import { FounderOptionsSheet } from './FounderOptionsSheet'
@@ -35,6 +35,8 @@ interface ProspectSheetsProps {
   euroPerPoint: number
   /** The same example with each registration option, for the first page (D-033). */
   comparison: Record<StarterSetId, StarterOutcome> | null
+  /** Products of the new-partner promotion (D-034), if any. */
+  promoGifts: readonly Product[]
   today: Date
 }
 
@@ -70,6 +72,7 @@ export function ProspectSheets(props: ProspectSheetsProps) {
               market={SPAIN}
               starter={starter.id}
               comparison={props.comparison}
+              promoGifts={props.promoGifts}
               dates={props.dates}
               fastTrackMonths={props.fastTrackMonths}
             />

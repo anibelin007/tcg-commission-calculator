@@ -168,7 +168,8 @@ same orders»:
   outside `#root`, hidden on screen; `printSheet()` marks `body[data-print]` so the print styles
   in `index.css` show only that sheet on A4, and sets the document title as the PDF file name.
   The simulation PDF has two pages (D-033): `StartSheet` («Cómo arrancar el negocio») and then
-  `SimulationSheet`; each `<article>` starts a new page and is fitted to A4 on its own.
+  `SimulationSheet`; each `<article>` starts a new page and is fitted to A4 on its own. With the
+  Business Booster an opt-in new-partner promotion lists gifted products (no points, D-034).
 - **Photos and graphic sheets (D-029):** `product-images.ts` maps a product id to its photo in
   `src/assets/products/` (multi-packs and two Founder Bonus Sets through aliases); `ProductThumb`
   shows the photo or a name tile; `TeamDiagram` draws the new partner in the centre and her active

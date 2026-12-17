@@ -108,6 +108,7 @@ Derived from BR-07, BR-10, BR-24 and the starter sets of S-18. Tests in `src/dom
 | SC-02 | 2 × «los 4 pasos» (151.4), one partner at 110, no Founder | both 49.59 € (level 1; 110 × 8 % × 1.32 = 11.62); no bonus; Business Booster investment 34 € |
 | SC-03 | Page 1 with SC-01, Business Booster chosen | contents of both options, payment date, «ene 27 – ago 27», difference 193.26 €, example «4 × 2000,00 € = 8000,00 €», neutral tone |
 | SC-04 | Page 1, Basic chosen, below level 2 | «Sin Fast Track con el alta Basic»; month 1 does not reach level 2 |
+| SC-05 | Page 1 with two promo gifts (eye serum ×2) | promo strip and row with the catalogue value (2 × price, no points); ROI note; no promo row without gifts |
 
 ## Cross-plan and cross-locale checks
 

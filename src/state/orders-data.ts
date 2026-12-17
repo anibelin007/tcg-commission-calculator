@@ -33,6 +33,10 @@ export interface OrdersData {
   readonly planMonths?: number
   /** Level whose points every new partner of the plan brings (default 1). */
   readonly planPartnerLevel?: PartnerLevel
+  /** New-partner promotion (D-034): only sometimes, Business Booster only. */
+  readonly promo?: boolean
+  /** Products given away by the promotion, one entry per unit (product ids). No points. */
+  readonly promoGifts?: readonly string[]
 }
 
 export function initialOrdersData(): OrdersData {
@@ -40,7 +44,7 @@ export function initialOrdersData(): OrdersData {
 }
 
 export function isEmptyOrdersData(data: OrdersData): boolean {
-  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName && !data.planMonths
+  return data.orders.length === 0 && data.partners.length === 0 && data.founderSetId === '' && data.registrationMonth === '' && !data.prospectName && !data.planMonths && !data.promo && !data.promoGifts?.length
 }
 
 const isString = (value: unknown): value is string => typeof value === 'string'
@@ -56,6 +60,8 @@ export function isOrdersData(value: unknown): value is OrdersData {
     (data.prospectName === undefined || isString(data.prospectName)) &&
     (data.planMonths === undefined || [0, 2, 3, 4].includes(data.planMonths as number)) &&
     (data.planPartnerLevel === undefined || (PARTNER_LEVELS as readonly unknown[]).includes(data.planPartnerLevel)) &&
+    (data.promo === undefined || typeof data.promo === 'boolean') &&
+    (data.promoGifts === undefined || (Array.isArray(data.promoGifts) && data.promoGifts.every(isString))) &&
     Array.isArray(data.orders) &&
     data.orders.every((line: unknown) => {
       const l = line as Record<string, unknown> | null

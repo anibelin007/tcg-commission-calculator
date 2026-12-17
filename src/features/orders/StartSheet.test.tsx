@@ -2,14 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { I18nextProvider } from 'react-i18next'
 import { describe, expect, it } from 'vitest'
 import { findMarket } from '../../domain/commission'
-import { FOUR_STEPS_ID, compareStarterSets, findFounderSet, type StarterSetId } from '../../domain/orders'
+import { FOUR_STEPS_ID, compareStarterSets, findFounderSet, findProduct, type Product, type StarterSetId } from '../../domain/orders'
 import { createAppI18n } from '../../i18n'
 import { StartSheet } from './StartSheet'
 
 const spain = findMarket('ES')!
 const months = ['ene 27', 'feb 27', 'mar 27', 'abr 27', 'may 27', 'jun 27', 'jul 27', 'ago 27']
 
-async function render(starter: StarterSetId, quantity: number) {
+async function render(starter: StarterSetId, quantity: number, promoGifts: readonly Product[] = []) {
   const founder = starter === 'businessBooster' ? findFounderSet('fresh-medium')! : null
   const i18n = await createAppI18n('es-ES')
   return renderToStaticMarkup(
@@ -17,6 +17,7 @@ async function render(starter: StarterSetId, quantity: number) {
       <StartSheet
         market={spain}
         starter={starter}
+        promoGifts={promoGifts}
         comparison={compareStarterSets([{ productId: FOUR_STEPS_ID, quantity }], founder, [], spain)}
         registration="diciembre de 2026"
         dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
@@ -50,5 +51,16 @@ describe('StartSheet: first page of the simulation PDF (D-033)', () => {
     const html = await render('basic', 2)
     expect(html).toContain('Sin Fast Track con el alta Basic')
     expect(html).toContain('no llega a la meta 2')
+  })
+
+  it('SC-05: shows the new-partner promotion gifts with their value and the ROI note (D-034)', async () => {
+    const eyeSerum = findProduct('BAS')!
+    const html = await render('businessBooster', 4, [eyeSerum, eyeSerum])
+    expect(html).toContain('Promo de socias nuevas: regalo con el alta')
+    expect(html).toContain('Productos de regalo (promo)')
+    const value = (Math.round(eyeSerum.price * 2 * 100) / 100).toFixed(2).replace('.', ',')
+    expect(html).toContain(`Valor de catálogo: ${value} €`)
+    expect(html).toContain('Registro de Operadores Intracomunitarios')
+    expect((await render('businessBooster', 4)).includes('Productos de regalo')).toBe(false)
   })
 })

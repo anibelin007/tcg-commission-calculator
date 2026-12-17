@@ -412,7 +412,8 @@
       "planStart": "Socia 1: alta en {{month}}, el mismo mes del alta. Cada socia cuenta como activa desde su primera liquidación; se suponen {{points}} puntos por socia.",
       "planResult": "En la {{count}}.ª liquidación ({{label}}) se conseguiría: comisión estimada {{commission}} + bono Fast Track {{bonus}} = {{amount}}",
       "planTotal": "En los {{count}} meses del plan: {{amount}} en total (comisiones estimadas y bonos Fast Track)",
-      "planDuplicate": "Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 ({{points}} puntos), dar de alta a una socia al mes y optar a su propio Fast Track. Un muy buen comienzo para todo el equipo."
+      "planDuplicate": "Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 ({{points}} puntos), dar de alta a una socia al mes y optar a su propio Fast Track. Un muy buen comienzo para todo el equipo.",
+      "planTotalRow": "Total del plan ({{count}} meses)"
     },
     "quickAdd": "Añadir rápido",
     "quickAddItem": "Añadir {{name}}",
@@ -467,7 +468,21 @@
       "boostTitle": "El impulso del Fast Track",
       "boostText": "Solo con el Business Booster: durante las 8 primeras liquidaciones, un bono extra cada mes en que se llega a la meta mínima del mes, hasta {{max}} en un mes (tabla en la página 2).",
       "boostExample": "Ejemplo: meta {{level}} con {{partners}} socias activas en cada una de las {{months}} primeras liquidaciones: {{months}} × {{amount}} = {{total}} en bonos Fast Track, además de las comisiones.",
-      "boostNote": "Ejemplo con la tabla oficial del Fast Track; no es una promesa de ingresos."
+      "boostNote": "Ejemplo con la tabla oficial del Fast Track; no es una promesa de ingresos.",
+      "promoTitle": "Promo de socias nuevas: regalo con el alta",
+      "promoValue": "Valor de catálogo: {{amount}}",
+      "rowPromo": "Productos de regalo (promo)",
+      "promoRowValue": "valor {{amount}}",
+      "roiTitle": "Para autónomas y empresas: el ROI",
+      "roiText": "El ROI (Registro de Operadores Intracomunitarios) es un registro de Hacienda para autónomos y empresas que realizan determinadas operaciones comerciales con empresas de otros países de la Unión Europea, como RINGANA, que está en Austria. Si la persona que se da de alta es autónoma, puede valorar darse de alta en él. Información general: conviene consultarlo con una asesoría."
+    },
+    "promo": {
+      "toggle": "Hay promo de socias nuevas (productos de regalo con el alta)",
+      "help": "No siempre hay promo. Los productos de regalo no suman puntos; se muestra su valor de catálogo.",
+      "empty": "Añade los productos que regala la promo.",
+      "add": "Añadir producto de regalo…",
+      "remove": "Quitar {{name}}",
+      "value": "Valor de los regalos: {{amount}}"
     }
   }
 }

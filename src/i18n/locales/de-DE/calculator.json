@@ -412,7 +412,8 @@
       "planStart": "Partnerin 1 kommt im {{month}} dazu, dem Anmeldemonat. Jede Partnerin zählt ab ihrer ersten Abrechnung als aktiv; angenommen werden {{points}} Punkte pro Partnerin.",
       "planResult": "In der {{count}}. Abrechnung ({{label}}) käme dazu: geschätzte Provision {{commission}} + Fast-Track-Bonus {{bonus}} = {{amount}}",
       "planTotal": "In den {{count}} Monaten des Plans: {{amount}} insgesamt (geschätzte Provisionen und Fast-Track-Boni)",
-      "planDuplicate": "Jede neue Partnerin kann denselben Plan verfolgen: Stufe 3 erreichen ({{points}} Punkte), jeden Monat eine Partnerin anmelden und ihren eigenen Fast Track anstreben. Ein sehr guter Start für das ganze Team."
+      "planDuplicate": "Jede neue Partnerin kann denselben Plan verfolgen: Stufe 3 erreichen ({{points}} Punkte), jeden Monat eine Partnerin anmelden und ihren eigenen Fast Track anstreben. Ein sehr guter Start für das ganze Team.",
+      "planTotalRow": "Summe des Plans ({{count}} Monate)"
     },
     "quickAdd": "Schnell hinzufügen",
     "quickAddItem": "{{name}} hinzufügen",
@@ -467,7 +468,21 @@
       "boostTitle": "Der Schub des Fast Track",
       "boostText": "Nur mit dem Business Booster: in den ersten 8 Abrechnungen ein Extrabonus in jedem Monat, in dem die Mindest-Zielstufe des Monats erreicht wird, bis zu {{max}} in einem Monat (Tabelle auf Seite 2).",
       "boostExample": "Beispiel: Zielstufe {{level}} mit {{partners}} aktiven Partnerinnen in jeder der ersten {{months}} Abrechnungen: {{months}} × {{amount}} = {{total}} an Fast-Track-Boni, zusätzlich zu den Provisionen.",
-      "boostNote": "Beispiel mit der offiziellen Fast-Track-Tabelle; kein Einkommensversprechen."
+      "boostNote": "Beispiel mit der offiziellen Fast-Track-Tabelle; kein Einkommensversprechen.",
+      "promoTitle": "Aktion für neue Partnerinnen: Geschenk zur Anmeldung",
+      "promoValue": "Katalogwert: {{amount}}",
+      "rowPromo": "Geschenkprodukte (Aktion)",
+      "promoRowValue": "Wert {{amount}}",
+      "roiTitle": "Für Selbstständige und Unternehmen: das ROI",
+      "roiText": "Das ROI (spanisches Register der innergemeinschaftlichen Unternehmer) ist ein Register des Finanzamts für Selbstständige und Unternehmen, die bestimmte Geschäfte mit Unternehmen aus anderen Ländern der Europäischen Union tätigen, etwa mit RINGANA in Österreich. Ist die Person, die sich anmeldet, selbstständig, kann sie eine Eintragung in Betracht ziehen. Allgemeine Information: am besten mit einer Steuerberatung klären."
+    },
+    "promo": {
+      "toggle": "Es gibt eine Aktion für neue Partnerinnen (Geschenkprodukte zur Anmeldung)",
+      "help": "Nicht immer gibt es eine Aktion. Geschenkprodukte bringen keine Punkte; gezeigt wird ihr Katalogwert.",
+      "empty": "Füge die Produkte hinzu, die die Aktion verschenkt.",
+      "add": "Geschenkprodukt hinzufügen…",
+      "remove": "{{name}} entfernen",
+      "value": "Wert der Geschenke: {{amount}}"
     }
   }
 }
