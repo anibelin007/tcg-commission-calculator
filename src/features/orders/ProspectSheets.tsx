@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FastTrackPlan, type FounderSet, type OrderLine, type OrderSimulation, type StarterSetId } from '../../domain/orders'
+import { FOUNDER_SETS, founderOption, startingCost, type FastTrackMonth, type FastTrackPlan, type FounderSet, type OrderLine, type OrderSimulation, type Product, type StarterOutcome, type StarterSetId } from '../../domain/orders'
 import { SHEET_CONTACT_STORAGE_KEY, initialSheetContact, isEmptySheetContact, isSheetContact } from '../../state/sheet-contact'
 import { useRememberableState } from '../../state/use-session-state'
 import { FounderOptionsSheet } from './FounderOptionsSheet'
@@ -9,6 +9,7 @@ import { PrintPortal } from './PrintPortal'
 import { partnersPart } from './scenario'
 import { SheetDetails } from './SheetDetails'
 import { SimulationSheet } from './SimulationSheet'
+import { StartSheet } from './StartSheet'
 
 /** Only the Spanish points table exists so far (Q-15, D-027). */
 const SPAIN = findMarket('ES')!
@@ -32,6 +33,10 @@ interface ProspectSheetsProps {
   /** Fast Track plan (PF-10), if any. */
   plan: FastTrackPlan | null
   euroPerPoint: number
+  /** The same example with each registration option, for the first page (D-033). */
+  comparison: Record<StarterSetId, StarterOutcome> | null
+  /** Products of the new-partner promotion (D-034), if any. */
+  promoGifts: readonly Product[]
   today: Date
 }
 
@@ -61,6 +66,17 @@ export function ProspectSheets(props: ProspectSheetsProps) {
       />
       {simulation && (
         <PrintPortal kind="simulation">
+          {props.comparison && (
+            <StartSheet
+              {...header}
+              market={SPAIN}
+              starter={starter.id}
+              comparison={props.comparison}
+              promoGifts={props.promoGifts}
+              dates={props.dates}
+              fastTrackMonths={props.fastTrackMonths}
+            />
+          )}
           <SimulationSheet
             {...header}
             simulation={simulation}

@@ -10,6 +10,33 @@ export const STARTER_SETS = [
 ] as const
 export type StarterSetId = (typeof STARTER_SETS)[number]['id']
 
+/** What each starter set includes, as listed in the team slide «Cómo arrancar mi negocio» (S-18). */
+export const STARTER_SET_ITEMS = [
+  'pin',
+  'folderDesign',
+  'folderStarterbox',
+  'freshTakeOff',
+  'freshChance',
+  'freshMatters',
+  'onlineOffice',
+  'fastTrack',
+  'founderSets',
+  'customerVouchers',
+  'dateBag',
+  'webshopVoucher',
+] as const
+export type StarterSetItem = (typeof STARTER_SET_ITEMS)[number]
+
+export const STARTER_SET_CONTENTS: Record<StarterSetId, readonly StarterSetItem[]> = {
+  basic: ['pin', 'folderDesign', 'freshTakeOff', 'freshChance', 'freshMatters', 'onlineOffice'],
+  businessBooster: ['pin', 'folderStarterbox', 'freshTakeOff', 'freshChance', 'freshMatters', 'fastTrack', 'founderSets', 'customerVouchers', 'dateBag', 'webshopVoucher'],
+}
+
+/** Items of the Business Booster that the Basic set does not list. */
+export const BUSINESS_BOOSTER_EXTRAS: readonly StarterSetItem[] = STARTER_SET_CONTENTS.businessBooster.filter(
+  (item) => !STARTER_SET_CONTENTS.basic.includes(item) && item !== 'folderStarterbox',
+)
+
 export interface FounderSet {
   readonly id: string
   /** Name as printed (brand names, not translated). */

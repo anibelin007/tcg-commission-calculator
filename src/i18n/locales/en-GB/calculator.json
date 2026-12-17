@@ -412,7 +412,8 @@
       "planStart": "Partner 1 joins in {{month}}, the registration month. Each partner counts as active from her first statement; {{points}} points are assumed per partner.",
       "planResult": "Statement of month {{count}} ({{label}}) would bring: estimated commission {{commission}} + Fast Track bonus {{bonus}} = {{amount}}",
       "planTotal": "Over the {{count}} months of the plan: {{amount}} in total (estimated commissions and Fast Track bonuses)",
-      "planDuplicate": "Every new partner can follow this same plan: reach level 3 ({{points}} points), register one partner a month and aim for her own Fast Track. A very good start for the whole team."
+      "planDuplicate": "Every new partner can follow this same plan: reach level 3 ({{points}} points), register one partner a month and aim for her own Fast Track. A very good start for the whole team.",
+      "planTotalRow": "Plan total ({{count}} months)"
     },
     "quickAdd": "Quick add",
     "quickAddItem": "Add {{name}}",
@@ -425,6 +426,63 @@
       "partnerLevel": "Points each new partner brings",
       "partnersNote": "With the plan on, the active partner of the first month is partner 1 of the plan (she joins in the registration month).",
       "note": "Estimate with the Spanish points table and the RINGANA levels. From month 2 on, the plan shows the minimum points for the level (own consumption and customer sales); euros are estimated with the average price per point of the example orders. This is not a promise of income."
+    },
+    "start": {
+      "title": "How to start the business",
+      "chosen": "Chosen registration",
+      "includes": "Includes",
+      "onlyBooster": "Business Booster only",
+      "items": {
+        "pin": "RINGANA pin",
+        "folderDesign": "RINGANA design starter folder",
+        "folderStarterbox": "RINGANA starterbox starter folder",
+        "freshTakeOff": "RINGANA fresh take-off",
+        "freshChance": "RINGANA fresh chance ×2",
+        "freshMatters": "RINGANA fresh matters ×2",
+        "onlineOffice": "Access to the Online Office",
+        "fastTrack": "Fast Track bonus programme",
+        "founderSets": "Founder Bonus Sets at an exclusive special price (−30 %)",
+        "customerVouchers": "8 vouchers of 20 € for new customers",
+        "dateBag": "Free FRESH date bag with the purchase of a Founder Bonus Set",
+        "webshopVoucher": "Digital voucher for 3 free months of Partner Webshop"
+      },
+      "timelineTitle": "Timeline",
+      "registration": "Registration",
+      "statement": "First statement",
+      "pay": "Payment",
+      "payValue": "by {{date}} at the latest",
+      "fastTrack": "Fast Track: 8 statements",
+      "noFastTrack": "No Fast Track with the Basic registration",
+      "compareTitle": "The same scenario with each registration",
+      "compareIntro": "Same customer orders and same partners. The Founder Bonus Set only exists with the Business Booster.",
+      "rowInvestment": "Initial investment",
+      "rowFounder": "Founder Bonus Set",
+      "rowCt": "CT of the first month",
+      "rowLevel": "Target Level",
+      "rowCommission": "Estimated commission",
+      "rowFastTrack": "Fast Track bonus (month 1)",
+      "rowTotal": "Estimated first statement",
+      "noFounder": "—",
+      "differenceMore": "With the Business Booster, the estimated first statement would be {{amount}} higher.",
+      "differenceNone": "In this scenario the first month does not reach Target Level 2, the one of the first Fast Track bonus (100 €); the Fast Track stays open for the first 8 statements.",
+      "boostTitle": "The Fast Track boost",
+      "boostText": "Business Booster only: during the first 8 statements, an extra bonus every month the month's minimum Target Level is reached, up to {{max}} in one month (table on page 2).",
+      "boostExample": "Example: Target Level {{level}} with {{partners}} active partners in each of the first {{months}} statements: {{months}} × {{amount}} = {{total}} in Fast Track bonuses, on top of the commissions.",
+      "boostNote": "Example with the official Fast Track table; not a promise of income.",
+      "promoTitle": "New-partner promotion: gift with the registration",
+      "promoValue": "Catalogue value: {{amount}}",
+      "rowPromo": "Gift products (promotion)",
+      "promoRowValue": "value {{amount}}",
+      "roiTitle": "For the self-employed and companies: the ROI",
+      "roiText": "The ROI (Spanish register of intra-Community operators) is a Tax Agency register for the self-employed and companies that carry out certain commercial operations with companies in other European Union countries, such as RINGANA, based in Austria. If the person registering is self-employed, she may consider registering in it. General information: best checked with an adviser."
+    },
+    "promo": {
+      "toggle": "There is a new-partner promotion (gift products with the registration)",
+      "help": "There is not always a promotion. Gift products add no points; their catalogue value is shown.",
+      "empty": "Add the products the promotion gives away.",
+      "add": "Add a gift product…",
+      "remove": "Remove {{name}}",
+      "value": "Value of the gifts: {{amount}}"
     }
   }
 }

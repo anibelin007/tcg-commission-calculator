@@ -23,6 +23,14 @@ describe('orders data (D-027)', () => {
     expect(isOrdersData({ ...initialOrdersData(), planPartnerLevel: 4 })).toBe(false)
   })
 
+  it('keeps the optional new-partner promotion (D-034)', () => {
+    const data = { ...initialOrdersData(), promo: true, promoGifts: ['BAS', 'BAS'] }
+    expect(isOrdersData(data)).toBe(true)
+    expect(isEmptyOrdersData(data)).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), promo: 'yes' })).toBe(false)
+    expect(isOrdersData({ ...initialOrdersData(), promoGifts: [3] })).toBe(false)
+  })
+
   it.each([
     ['', 0],
     ['5', 5],

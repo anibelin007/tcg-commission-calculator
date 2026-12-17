@@ -1,6 +1,7 @@
 export { CAPS_MOVE_ID, FOUR_STEPS_ID, POINTS_TABLE_DATE, PRODUCT_CATEGORIES, PRODUCTS_ES, findProduct, type Product, type ProductCategory } from './catalog-es'
 export { FAST_TRACK_MONTHS, FAST_TRACK_TABLE_EUR, fastTrackMonth, fastTrackRequirement, type FastTrackMonth } from './fast-track'
 export { PARTNER_LEVELS, partnerPoints, simulateOrders, type OrderLine, type OrderSimulation, type PartnerLevel } from './simulate'
-export { FOUNDER_SETS, STARTER_SETS, findFounderSet, findStarterSet, type FounderSet, type StarterSetId } from './starter-sets'
+export { BUSINESS_BOOSTER_EXTRAS, FOUNDER_SETS, STARTER_SET_CONTENTS, STARTER_SET_ITEMS, STARTER_SETS, findFounderSet, findStarterSet, type FounderSet, type StarterSetId, type StarterSetItem } from './starter-sets'
+export { compareStarterSets, type StarterOutcome } from './starter-comparison'
 export { founderOption, startingCost, type FounderOption, type StartingCost } from './starting-cost'
 export { DEFAULT_FAST_TRACK_PLAN_LENGTH, FAST_TRACK_PLAN_LENGTHS, PLAN_FINAL_LEVEL, PLAN_LEVEL, planFastTrack, requiredOwnVolume, type FastTrackPlan, type FastTrackPlanRow } from './fast-track-plan'

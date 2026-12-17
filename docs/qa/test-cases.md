@@ -98,6 +98,18 @@ Derived from BR-07 (EU-ES p. 5–6) and BR-24 (EU-ES p. 17–22). Tests in `src/
 | FTP-04 | Length 2; length 8; length 1 | 2 months: level 3 (200 €) then level 4 (2,000 €); lengths are clamped to 2–4 |
 | FTP-05 | Simulation sheet with a 4-month plan | scenario «plan de 4 meses con una socia nueva cada mes»; «qué hacer» table («Conseguir 2870 puntos (≈ … € en pedidos)», «dar de alta a la socia 2»); result «En la 4.ª liquidación (abr 27) se conseguiría …»; no month 8 |
 
+## First page of the simulation PDF (D-033)
+
+Derived from BR-07, BR-10, BR-24 and the starter sets of S-18. Tests in `src/domain/orders/starter-comparison.test.ts` and `src/features/orders/StartSheet.test.tsx`.
+
+| ID | Case | Expected |
+|---|---|---|
+| SC-01 | 4 × «los 4 pasos» (302.8 points), Founder medium (139.2), no partners | Basic: CT 302.8, level 1, 75.94 €. Business Booster: investment 307.40 €, CT 442, level 2, 169.20 € + Fast Track 100 € = 269.20 € |
+| SC-02 | 2 × «los 4 pasos» (151.4), one partner at 110, no Founder | both 49.59 € (level 1; 110 × 8 % × 1.32 = 11.62); no bonus; Business Booster investment 34 € |
+| SC-03 | Page 1 with SC-01, Business Booster chosen | contents of both options, payment date, «ene 27 – ago 27», difference 193.26 €, example «4 × 2000,00 € = 8000,00 €», neutral tone |
+| SC-04 | Page 1, Basic chosen, below level 2 | «Sin Fast Track con el alta Basic»; month 1 does not reach level 2 |
+| SC-05 | Page 1 with two promo gifts (eye serum ×2) | promo strip and row with the catalogue value (2 × price, no points); ROI note; no promo row without gifts |
+
 ## Cross-plan and cross-locale checks
 
 - Same inputs ⇒ same level and points in every UI language; only the formatting changes.

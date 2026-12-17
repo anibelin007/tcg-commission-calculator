@@ -412,7 +412,8 @@
       "planStart": "Socia 1: alta en {{month}}, el mismo mes del alta. Cada socia cuenta como activa desde su primera liquidación; se suponen {{points}} puntos por socia.",
       "planResult": "En la {{count}}.ª liquidación ({{label}}) se conseguiría: comisión estimada {{commission}} + bono Fast Track {{bonus}} = {{amount}}",
       "planTotal": "En los {{count}} meses del plan: {{amount}} en total (comisiones estimadas y bonos Fast Track)",
-      "planDuplicate": "Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 ({{points}} puntos), dar de alta a una socia al mes y optar a su propio Fast Track. Un muy buen comienzo para todo el equipo."
+      "planDuplicate": "Cada socia nueva puede seguir este mismo plan: llegar a la meta 3 ({{points}} puntos), dar de alta a una socia al mes y optar a su propio Fast Track. Un muy buen comienzo para todo el equipo.",
+      "planTotalRow": "Total del plan ({{count}} meses)"
     },
     "quickAdd": "Añadir rápido",
     "quickAddItem": "Añadir {{name}}",
@@ -425,6 +426,63 @@
       "partnerLevel": "Puntos que aporta cada socia nueva",
       "partnersNote": "Con el plan activado, la socia activa del primer mes es la socia 1 del plan (entra el mismo mes del alta).",
       "note": "Estimación con la tabla de puntos de España y las metas de RINGANA. Los meses 2 y siguientes indican el mínimo de puntos para la meta (consumo propio y ventas a clientas); los euros se estiman con el precio medio por punto de los pedidos de ejemplo. No es una promesa de ingresos."
+    },
+    "start": {
+      "title": "Cómo arrancar el negocio",
+      "chosen": "Alta elegida",
+      "includes": "Incluye",
+      "onlyBooster": "Solo con Business Booster",
+      "items": {
+        "pin": "Pin RINGANA",
+        "folderDesign": "Carpeta de inicio diseño RINGANA",
+        "folderStarterbox": "Carpeta de inicio RINGANA starterbox",
+        "freshTakeOff": "RINGANA fresh take-off",
+        "freshChance": "RINGANA fresh chance ×2",
+        "freshMatters": "RINGANA fresh matters ×2",
+        "onlineOffice": "Acceso a la Online Office",
+        "fastTrack": "Programa de bonificación Fast Track",
+        "founderSets": "Founder Bonus Sets a un precio especial exclusivo (−30 %)",
+        "customerVouchers": "8 vales de 20 € para nuevos clientes",
+        "dateBag": "FRESH date bag gratis con la compra de un Founder Bonus Set",
+        "webshopVoucher": "Voucher digital de 3 meses gratis de Partner Webshop"
+      },
+      "timelineTitle": "Calendario",
+      "registration": "Alta",
+      "statement": "Primera liquidación",
+      "pay": "Pago",
+      "payValue": "como muy tarde el {{date}}",
+      "fastTrack": "Fast Track: 8 liquidaciones",
+      "noFastTrack": "Sin Fast Track con el alta Basic",
+      "compareTitle": "El mismo escenario con cada alta",
+      "compareIntro": "Mismos pedidos a clientas y mismas socias. El Founder Bonus Set solo existe con el Business Booster.",
+      "rowInvestment": "Inversión inicial",
+      "rowFounder": "Founder Bonus Set",
+      "rowCt": "VC del primer mes",
+      "rowLevel": "Meta",
+      "rowCommission": "Comisión estimada",
+      "rowFastTrack": "Bono Fast Track (mes 1)",
+      "rowTotal": "Primera liquidación estimada",
+      "noFounder": "—",
+      "differenceMore": "Con el Business Booster, la primera liquidación estimada sería {{amount}} más alta.",
+      "differenceNone": "En este escenario el primer mes no llega a la meta 2, la del primer bono Fast Track (100 €); el Fast Track sigue abierto durante las 8 primeras liquidaciones.",
+      "boostTitle": "El impulso del Fast Track",
+      "boostText": "Solo con el Business Booster: durante las 8 primeras liquidaciones, un bono extra cada mes en que se llega a la meta mínima del mes, hasta {{max}} en un mes (tabla en la página 2).",
+      "boostExample": "Ejemplo: meta {{level}} con {{partners}} socias activas en cada una de las {{months}} primeras liquidaciones: {{months}} × {{amount}} = {{total}} en bonos Fast Track, además de las comisiones.",
+      "boostNote": "Ejemplo con la tabla oficial del Fast Track; no es una promesa de ingresos.",
+      "promoTitle": "Promo de socias nuevas: regalo con el alta",
+      "promoValue": "Valor de catálogo: {{amount}}",
+      "rowPromo": "Productos de regalo (promo)",
+      "promoRowValue": "valor {{amount}}",
+      "roiTitle": "Para autónomas y empresas: el ROI",
+      "roiText": "El ROI (Registro de Operadores Intracomunitarios) es un registro de Hacienda para autónomos y empresas que realizan determinadas operaciones comerciales con empresas de otros países de la Unión Europea, como RINGANA, que está en Austria. Si la persona que se da de alta es autónoma, puede valorar darse de alta en él. Información general: conviene consultarlo con una asesoría."
+    },
+    "promo": {
+      "toggle": "Hay promo de socias nuevas (productos de regalo con el alta)",
+      "help": "No siempre hay promo. Los productos de regalo no suman puntos; se muestra su valor de catálogo.",
+      "empty": "Añade los productos que regala la promo.",
+      "add": "Añadir producto de regalo…",
+      "remove": "Quitar {{name}}",
+      "value": "Valor de los regalos: {{amount}}"
     }
   }
 }
