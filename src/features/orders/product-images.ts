@@ -4,6 +4,7 @@
  * shared on 2026-12-14. Products without a photo get a text tile.
  */
 const FILES = import.meta.glob<string>('../../assets/products/*.webp', { eager: true, query: '?url', import: 'default' })
+const FOUNDER_FILES = import.meta.glob<string>('../../assets/founder/*.webp', { eager: true, query: '?url', import: 'default' })
 
 const BY_ID = new Map(Object.entries(FILES).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.webp'.length), url]))
 
@@ -42,7 +43,7 @@ export function productImage(id: string): string | undefined {
 }
 
 export function founderImage(founderSetId: string): string | undefined {
-  return productImage(`founder:${founderSetId}`)
+  return FOUNDER_FILES[`../../assets/founder/${founderSetId}.webp`] ?? productImage(`founder:${founderSetId}`)
 }
 
 /** Ids with their own photo (not through an alias), in the given order. */

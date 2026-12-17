@@ -17,4 +17,4 @@ Photos with a white background need the background removed first.
 ## Coverage
 
 Every active Spanish catalog entry has a photo, including multipacks through aliases.
-Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
+Sport and Supplements use transparent compositions in `src/assets/founder`. Beauty Essentials still needs its own photo.

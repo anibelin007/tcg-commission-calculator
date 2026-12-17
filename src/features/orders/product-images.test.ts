@@ -16,7 +16,7 @@ describe('product images (D-029)', () => {
     expect(founderImage('fresh-light')).toBe(productImage('BP1'))
     expect(founderImage('fresh-medium')).toBe(productImage('BP2-BGL'))
     expect(founderImage('fresh-rich')).toBe(productImage('BP3'))
-    expect(founderImage('sport')).toBeUndefined()
+    for (const id of ['sport', 'supplements']) expect(founderImage(id)).toContain(id + '.webp')
   })
 
   it('every photo belongs to a product of the points table', () => {
@@ -28,7 +28,7 @@ describe('product images (D-029)', () => {
 
   it('lists the photos still missing, without multi-packs', () => {
     const missing = idsMissingImage(PRODUCTS_ES.map((product) => product.id))
-    expect(missing).toContain('CSP')
+    expect(missing).toEqual([])
     expect(missing).not.toContain('BP2-BGL')
     expect(missing).not.toContain('CDG3')
     expect(missing).not.toContain('CFM3')
