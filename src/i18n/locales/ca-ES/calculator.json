@@ -360,7 +360,10 @@
       "ftPartners": "Sòcies directes actives",
       "ftAmount": "Bonificació",
       "foundersTitle": "Compara les opcions d'inici",
-      "foundersIntro": "Amb l'{{starter}} ({{price}}) es pot començar amb un Founder Bonus Set amb un 30 % de descompte. Els seus punts compten a la primera liquidació. Així quedaria cadascun sol, sense vendes a clientes:",
+      "foundersSaving": "Estalvi del 30 %",
+      "foundersDiscount": "Els preus dels Founder Bonus Sets ja inclouen el descompte.",
+      "foundersGift": "Amb la compra de qualsevol dels sis sets, el FRESH Date Set ES és de regal.",
+      "foundersIntro": "Amb el {{starter}} ({{price}}) es pot triar un Founder Bonus Set. Els seus punts compten en la primera liquidació. La taula compara les sis opcions sense vendes a clientes.",
       "column": {
         "set": "Founder Bonus Set",
         "price": "Preu",

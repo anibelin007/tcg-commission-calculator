@@ -30,8 +30,15 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
   const columns = ['set', 'price', 'points', 'level', 'investment', 'commission', 'finalCost'] as const
 
   return (
-    <article className="flex flex-col gap-5 text-[9.5pt] leading-snug">
+    <article className="flex flex-col gap-3 text-[9.5pt] leading-snug">
       <SheetHeader title={t('orders.sheet.foundersTitle')} prospectName={prospectName} registration={registration} contact={contact} today={today} />
+      <div className="flex break-inside-avoid items-center gap-4 rounded border border-tcg-primary bg-tcg-surface px-3 py-2">
+        <strong className="shrink-0 text-[13pt] text-tcg-primary">{t('orders.sheet.foundersSaving')}</strong>
+        <div className="border-l border-tcg-border pl-4">
+          <p>{t('orders.sheet.foundersDiscount')}</p>
+          {market.country === 'ES' && <p className="font-semibold text-tcg-heading">{t('orders.sheet.foundersGift')}</p>}
+        </div>
+      </div>
       <p>{t('orders.sheet.foundersIntro', { starter: starter.name, price: money(starter.price) })}</p>
       <table className="w-full border-collapse text-left tabular-nums">
         <thead>

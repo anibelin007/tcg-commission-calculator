@@ -360,7 +360,10 @@
       "ftPartners": "Active direct partners",
       "ftAmount": "Bonus",
       "foundersTitle": "Compare the starting options",
-      "foundersIntro": "With the {{starter}} ({{price}}) it is possible to start with a Founder Bonus Set at 30 % off. Its points count in the first statement. This is each one on its own, without customer sales:",
+      "foundersSaving": "30% saving",
+      "foundersDiscount": "Founder Bonus Set prices already include the discount.",
+      "foundersGift": "Buy any of the six sets and receive the FRESH Date Set ES free.",
+      "foundersIntro": "The {{starter}} ({{price}}) allows a choice of one Founder Bonus Set. Its points count towards the first statement. The table compares all six options without customer sales.",
       "column": {
         "set": "Founder Bonus Set",
         "price": "Price",

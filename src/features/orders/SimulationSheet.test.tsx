@@ -134,4 +134,15 @@ describe('PDF sheets (D-028, D-029)', () => {
     for (const set of FOUNDER_SETS) expect(html).toContain(set.name)
     expect(html).toContain('272,49 €')
   })
+
+  it('shows the included discount and limits the Spanish gift to the ES market', async () => {
+    for (const market of [spain, findMarket('DE')!]) {
+      const options = FOUNDER_SETS.map((set) => founderOption(set, starter.price, market))
+      const html = await render(<FounderOptionsSheet {...header} options={options} market={market} starter={starter} selectedId="" />)
+      expect(html).toContain('Ahorro del 30 %')
+      expect(html).toContain('ya incluyen el descuento')
+      expect(html).toContain('269,90 €')
+      expect(html.includes('FRESH Date Set ES')).toBe(market.country === 'ES')
+    }
+  })
 })
