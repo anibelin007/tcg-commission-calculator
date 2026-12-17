@@ -2,8 +2,7 @@
 
 Photos of tab 4 and its PDF sheets live in `src/assets/products/<id>.webp` (id of the points
 table, cut out on a transparent background, award badges removed, at most 360 px, WebP).
-Multi-packs (sets of 3, drink sets) reuse the photo of the single product; the
-«fresh & beautiful light / medium / rich» Founder Bonus Sets reuse the skin care set light, medium with toner calm («los 4 pasos») and rich.
+Multi-packs (sets of 3, drink sets) reuse the photo of the single product.
 Products without a photo show a tile with their name.
 
 How to add one: a PNG/WebP with a transparent or white background, named after the product.
@@ -17,4 +16,4 @@ Photos with a white background need the background removed first.
 ## Coverage
 
 Every active Spanish catalog entry has a photo, including multipacks through aliases.
-Sport and Supplements use transparent compositions in `src/assets/founder`. Beauty Essentials still needs its own photo.
+All six Founder Bonus Sets use their own transparent compositions in `src/assets/founder/<id>.webp`.

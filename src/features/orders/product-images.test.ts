@@ -12,11 +12,11 @@ describe('product images (D-029)', () => {
     expect(productImage('CDG3')).toBe(productImage('CDG'))
   })
 
-  it('illustrates the fresh & beautiful Founder Bonus Sets with the skin care sets', () => {
-    expect(founderImage('fresh-light')).toBe(productImage('BP1'))
-    expect(founderImage('fresh-medium')).toBe(productImage('BP2-BGL'))
-    expect(founderImage('fresh-rich')).toBe(productImage('BP3'))
-    for (const id of ['sport', 'supplements']) expect(founderImage(id)).toContain(id + '.webp')
+  it('uses a dedicated image for each Founder Bonus Set', () => {
+    for (const { id } of FOUNDER_SETS) {
+      expect(founderImage(id)).toContain('/founder/' + id + '.webp')
+    }
+    expect(founderImage('unknown')).toBeUndefined()
   })
 
   it('every photo belongs to a product of the points table', () => {
