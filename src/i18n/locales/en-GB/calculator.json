@@ -269,7 +269,7 @@
     "removeLine": "Remove order {{number}}",
     "addFourSteps": "+ The 4 steps (set medium)",
     "addCapsMove": "+ CAPS move",
-    "addProduct": "Add another product…",
+    "addProduct": "Search and add a product (name, range…)",
     "category": {
       "sets": "Sets",
       "fresh": "FRESH",
@@ -480,9 +480,12 @@
       "toggle": "There is a new-partner promotion (gift products with the registration)",
       "help": "There is not always a promotion. Gift products add no points; their catalogue value is shown.",
       "empty": "Add the products the promotion gives away.",
-      "add": "Add a gift product…",
+      "add": "Search for a gift product…",
       "remove": "Remove {{name}}",
       "value": "Value of the gifts: {{amount}}"
+    },
+    "search": {
+      "noResults": "No product matches “{{query}}”."
     }
   }
 }

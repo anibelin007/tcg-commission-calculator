@@ -269,7 +269,7 @@
     "removeLine": "Treu la comanda {{number}}",
     "addFourSteps": "+ Els 4 passos (set medium)",
     "addCapsMove": "+ CAPS move",
-    "addProduct": "Afegeix un altre producte…",
+    "addProduct": "Cercar i afegir un producte (nom, gamma…)",
     "category": {
       "sets": "Sets",
       "fresh": "FRESH",
@@ -480,9 +480,12 @@
       "toggle": "Hi ha promo de sòcies noves (productes de regal amb l'alta)",
       "help": "No sempre hi ha promo. Els productes de regal no sumen punts; se'n mostra el valor de catàleg.",
       "empty": "Afegeix els productes que regala la promo.",
-      "add": "Afegir producte de regal…",
+      "add": "Cercar un producte de regal…",
       "remove": "Treure {{name}}",
       "value": "Valor dels regals: {{amount}}"
+    },
+    "search": {
+      "noResults": "Cap producte coincideix amb «{{query}}»."
     }
   }
 }
