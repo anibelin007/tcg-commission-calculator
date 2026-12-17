@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import freshDateSet from '../../assets/fresh-date-set-es.webp'
 import type { Market } from '../../domain/commission'
 import type { FounderOption } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
@@ -27,11 +28,20 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
   const { t, i18n } = useTranslation(['calculator', 'common'])
   const locale = i18n.language
   const money = (value: number) => formatAmount(locale, value, market.currency)
+  const giftValue = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(169)
   const columns = ['set', 'price', 'points', 'level', 'investment', 'commission', 'finalCost'] as const
 
   return (
-    <article className="flex flex-col gap-5 text-[9.5pt] leading-snug">
+    <article className="flex flex-col gap-3 text-[9.5pt] leading-snug">
       <SheetHeader title={t('orders.sheet.foundersTitle')} prospectName={prospectName} registration={registration} contact={contact} today={today} />
+      <div className="flex break-inside-avoid items-center gap-4 rounded border border-tcg-primary bg-tcg-surface px-3 py-2">
+        <strong className="shrink-0 text-[13pt] text-tcg-primary">{t('orders.sheet.foundersSaving')}</strong>
+        <div className="border-l border-tcg-border pl-4">
+          <p>{t('orders.sheet.foundersDiscount')}</p>
+          {market.country === 'ES' && <p className="font-semibold text-tcg-heading">{t('orders.sheet.foundersGift', { value: giftValue })}</p>}
+        </div>
+        {market.country === 'ES' && <img src={freshDateSet} alt="FRESH Date Set ES" className="size-24 shrink-0 object-contain" />}
+      </div>
       <p>{t('orders.sheet.foundersIntro', { starter: starter.name, price: money(starter.price) })}</p>
       <table className="w-full border-collapse text-left tabular-nums">
         <thead>

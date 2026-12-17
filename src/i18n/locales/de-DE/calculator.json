@@ -360,7 +360,10 @@
       "ftPartners": "Aktive direkte Partnerinnen",
       "ftAmount": "Bonus",
       "foundersTitle": "Vergleiche die Startoptionen",
-      "foundersIntro": "Mit dem {{starter}} ({{price}}) ist ein Start mit einem Founder Bonus Set mit 30 % Rabatt möglich. Seine Punkte zählen in der ersten Abrechnung. So sähe jedes allein aus, ohne Verkäufe an Kundinnen:",
+      "foundersSaving": "30 % Ersparnis",
+      "foundersDiscount": "Der Rabatt ist in den Preisen der Founder Bonus Sets bereits enthalten.",
+      "foundersGift": "Beim Kauf eines der sechs Sets gibt es das FRESH Date Set ES im Wert von {{value}} gratis dazu.",
+      "foundersIntro": "Mit dem {{starter}} ({{price}}) kann ein Founder Bonus Set gewählt werden. Seine Punkte zählen bei der ersten Abrechnung. Die Tabelle vergleicht alle sechs Optionen ohne Verkäufe an Kundinnen.",
       "column": {
         "set": "Founder Bonus Set",
         "price": "Preis",
