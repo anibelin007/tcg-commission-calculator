@@ -9,7 +9,6 @@ const BY_ID = new Map(Object.entries(FILES).map(([path, url]) => [path.slice(pat
 
 /** Multi-packs of one product (sets of 3, drink sets) show the photo of the single product. */
 const MULTIPACKS: Readonly<Record<string, string>> = {
-  FTLL3: 'FTLL',
   WP3: 'WP1',
   WPA3: 'WPA',
   WPB3: 'WPB',

@@ -15,7 +15,7 @@ from scipy import ndimage
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'src', 'assets', 'products')
 # Sets of several products: keep every piece, there are no badges to remove.
-KEEP_ALL_PREFIXES = ('BP', 'WP1')
+KEEP_ALL_PREFIXES = ('BP', 'WP1', 'BAS-BAC', 'CBI-WPC', 'FLN-BCN', 'RB12-CBH', 'RF12-CAV')
 # Drink boxes come with a bottle beside them: keep it too. Award badges always sit in the
 # top-right corner of RINGANA photos, so pieces starting there are dropped.
 SIDE_PIECE_PREFIXES = ('RB12', 'RD12', 'RE12', 'RF12', 'RI12')
