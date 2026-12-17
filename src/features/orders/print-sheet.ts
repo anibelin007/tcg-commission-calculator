@@ -22,27 +22,31 @@ export function fitZoom(contentHeight: number, pageHeight = PAGE_HEIGHT_PX): num
 }
 
 /**
- * Prints only the sheet `kind` (see the print rules in `index.css`). A sheet a little taller than
- * the page is shrunk to fit on one. The document title is the suggested PDF file name while the
- * dialog is open.
+ * Prints only the sheet `kind` (see the print rules in `index.css`). Each page of it (an
+ * `<article>`) starts on a new page; a page a little taller than A4 is shrunk to fit on one.
+ * The document title is the suggested PDF file name while the dialog is open.
  */
 export function printSheet(kind: SheetKind, title: string): void {
   const body = document.body
   const previousTitle = document.title
   const sheet = document.querySelector<HTMLElement>(`.print-sheet[data-sheet='${kind}']`)
+  // Each page of the sheet (one <article> each, D-033) is fitted on its own.
+  const pages = sheet ? Array.from(sheet.querySelectorAll<HTMLElement>(':scope > article')) : []
   if (sheet) {
-    sheet.style.zoom = ''
+    for (const page of pages) page.style.zoom = ''
     sheet.classList.add('print-sheet-measuring')
-    const zoom = fitZoom(sheet.scrollHeight)
+    const zooms = pages.map((page) => fitZoom(page.scrollHeight))
     sheet.classList.remove('print-sheet-measuring')
-    if (zoom < 1) sheet.style.zoom = String(zoom)
+    pages.forEach((page, index) => {
+      if (zooms[index]! < 1) page.style.zoom = String(zooms[index])
+    })
   }
   body.dataset.print = kind
   document.title = title
   const done = () => {
     delete body.dataset.print
     document.title = previousTitle
-    if (sheet) sheet.style.zoom = ''
+    for (const page of pages) page.style.zoom = ''
     window.removeEventListener('afterprint', done)
   }
   window.addEventListener('afterprint', done)

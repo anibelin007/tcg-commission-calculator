@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { findMarket } from '../../domain/commission'
-import { FAST_TRACK_MONTHS, FOUNDER_SETS, FOUR_STEPS_ID, findProduct, planFastTrack, PLAN_LEVEL, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
+import { compareStarterSets, FAST_TRACK_MONTHS, FOUNDER_SETS, FOUR_STEPS_ID, findProduct, planFastTrack, PLAN_LEVEL, POINTS_TABLE_DATE, STARTER_SETS, fastTrackMonth, findFounderSet, findStarterSet, simulateOrders } from '../../domain/orders'
 import { formatAmount, formatPoints } from '../../shared/format'
 import { addMonths, dayLabel, formatYearMonth, monthLabel, nextMonths, parseYearMonth, shortMonthLabel, yearMonthOf } from '../../shared/year-month'
 import { ORDERS_STORAGE_KEY, ORDER_MODES, initialOrdersData, isEmptyOrdersData, isOrdersData, parseOrdersData, type OrdersData } from '../../state/orders-data'
@@ -59,6 +59,7 @@ export function OrdersPage() {
     () => (planMonths > 0 ? planFastTrack(SPAIN, planMonths, simulation.partnerPoints[0] ?? 0, simulation.ct) : null),
     [planMonths, simulation],
   )
+  const comparison = useMemo(() => (prospect ? compareStarterSets(parsed.orders, founderSet, partners, SPAIN) : null), [prospect, parsed, founderSet, partners])
   // Euros per point of the example orders; without orders, those of «los 4 pasos».
   const fourSteps = findProduct(FOUR_STEPS_ID)!
   const euroPerPoint = simulation.customerPoints > 0 ? simulation.customerRevenue / simulation.customerPoints : fourSteps.price / fourSteps.points
@@ -179,6 +180,7 @@ export function OrdersPage() {
           registrationShort={shortMonthLabel(locale, registration)}
           plan={plan}
           euroPerPoint={euroPerPoint}
+          comparison={comparison}
           today={today}
         />
       )}

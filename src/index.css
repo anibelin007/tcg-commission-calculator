@@ -33,4 +33,8 @@
   body[data-print='founders'] .print-sheet[data-sheet='founders'] {
     display: block;
   }
+  /* A sheet with several pages (D-033): each <article> starts a new page. */
+  .print-sheet > article + article {
+    break-before: page;
+  }
 }
