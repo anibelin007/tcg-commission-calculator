@@ -362,7 +362,7 @@
       "foundersTitle": "Konparatu hasierako aukerak",
       "foundersSaving": "% 30eko aurrezkia",
       "foundersDiscount": "Founder Bonus Set guztien prezioek deskontua barne dute.",
-      "foundersGift": "Sei setetako edozein erosiz gero, FRESH Date Set ES opari jasoko da.",
+      "foundersGift": "Sei setetako edozein erosiz gero, {{value}}-ko balioa duen FRESH Date Set ES jasoko duzu opari.",
       "foundersIntro": "{{starter}}-ekin ({{price}}) Founder Bonus Set bat aukeratu daiteke. Haren puntuak lehen likidazioan kontuan hartzen dira. Taulak sei aukerak alderatzen ditu, bezeroei salmentarik egin gabe.",
       "column": {
         "set": "Founder Bonus Set",

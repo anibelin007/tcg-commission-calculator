@@ -362,7 +362,7 @@
       "foundersTitle": "Compare the starting options",
       "foundersSaving": "30% saving",
       "foundersDiscount": "Founder Bonus Set prices already include the discount.",
-      "foundersGift": "Buy any of the six sets and receive the FRESH Date Set ES free.",
+      "foundersGift": "Buy any of the six sets and receive the FRESH Date Set ES, worth {{value}}, free.",
       "foundersIntro": "The {{starter}} ({{price}}) allows a choice of one Founder Bonus Set. Its points count towards the first statement. The table compares all six options without customer sales.",
       "column": {
         "set": "Founder Bonus Set",

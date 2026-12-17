@@ -142,6 +142,8 @@ describe('PDF sheets (D-028, D-029)', () => {
       expect(html).toContain('Ahorro del 30 %')
       expect(html).toContain('ya incluyen el descuento')
       expect(html).toContain('269,90 €')
+      expect(html.includes('valorado en 169 €')).toBe(market.country === 'ES')
+      expect(html.includes('fresh-date-set-es.webp')).toBe(market.country === 'ES')
       expect(html.includes('FRESH Date Set ES')).toBe(market.country === 'ES')
     }
   })

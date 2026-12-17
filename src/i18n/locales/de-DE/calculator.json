@@ -362,7 +362,7 @@
       "foundersTitle": "Vergleiche die Startoptionen",
       "foundersSaving": "30 % Ersparnis",
       "foundersDiscount": "Der Rabatt ist in den Preisen der Founder Bonus Sets bereits enthalten.",
-      "foundersGift": "Beim Kauf eines der sechs Sets gibt es das FRESH Date Set ES gratis dazu.",
+      "foundersGift": "Beim Kauf eines der sechs Sets gibt es das FRESH Date Set ES im Wert von {{value}} gratis dazu.",
       "foundersIntro": "Mit dem {{starter}} ({{price}}) kann ein Founder Bonus Set gewählt werden. Seine Punkte zählen bei der ersten Abrechnung. Die Tabelle vergleicht alle sechs Optionen ohne Verkäufe an Kundinnen.",
       "column": {
         "set": "Founder Bonus Set",
