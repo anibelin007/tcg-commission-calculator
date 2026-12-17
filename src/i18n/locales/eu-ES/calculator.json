@@ -269,7 +269,7 @@
     "removeLine": "Kendu {{number}}. eskaera",
     "addFourSteps": "+ 4 urratsak (set medium)",
     "addCapsMove": "+ CAPS move",
-    "addProduct": "Gehitu beste produktu bat…",
+    "addProduct": "Bilatu eta gehitu produktu bat (izena, gama…)",
     "category": {
       "sets": "Setak",
       "fresh": "FRESH",
@@ -480,9 +480,12 @@
       "toggle": "Bazkide berrientzako promoa dago (opari-produktuak altarekin)",
       "help": "Ez dago beti promorik. Opari-produktuek ez dute punturik batzen; katalogoko balioa erakusten da.",
       "empty": "Gehitu promoak oparitzen dituen produktuak.",
-      "add": "Gehitu opari-produktua…",
+      "add": "Bilatu opari-produktu bat…",
       "remove": "Kendu {{name}}",
       "value": "Opariaren balioa: {{amount}}"
+    },
+    "search": {
+      "noResults": "Ez dago «{{query}}»-rekin bat datorren produkturik."
     }
   }
 }

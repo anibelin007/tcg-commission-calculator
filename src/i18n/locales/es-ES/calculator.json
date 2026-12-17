@@ -269,7 +269,7 @@
     "removeLine": "Quitar pedido {{number}}",
     "addFourSteps": "+ Los 4 pasos (set medium)",
     "addCapsMove": "+ CAPS move",
-    "addProduct": "Añadir otro producto…",
+    "addProduct": "Buscar y añadir un producto (nombre, gama…)",
     "category": {
       "sets": "Sets",
       "fresh": "FRESH",
@@ -480,9 +480,12 @@
       "toggle": "Hay promo de socias nuevas (productos de regalo con el alta)",
       "help": "No siempre hay promo. Los productos de regalo no suman puntos; se muestra su valor de catálogo.",
       "empty": "Añade los productos que regala la promo.",
-      "add": "Añadir producto de regalo…",
+      "add": "Buscar un producto de regalo…",
       "remove": "Quitar {{name}}",
       "value": "Valor de los regalos: {{amount}}"
+    },
+    "search": {
+      "noResults": "Ningún producto coincide con «{{query}}»."
     }
   }
 }

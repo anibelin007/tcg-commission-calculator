@@ -269,7 +269,7 @@
     "removeLine": "Bestellung {{number}} entfernen",
     "addFourSteps": "+ Die 4 Schritte (Set medium)",
     "addCapsMove": "+ CAPS move",
-    "addProduct": "Weiteres Produkt hinzufügen…",
+    "addProduct": "Produkt suchen und hinzufügen (Name, Linie…)",
     "category": {
       "sets": "Sets",
       "fresh": "FRESH",
@@ -480,9 +480,12 @@
       "toggle": "Es gibt eine Aktion für neue Partnerinnen (Geschenkprodukte zur Anmeldung)",
       "help": "Nicht immer gibt es eine Aktion. Geschenkprodukte bringen keine Punkte; gezeigt wird ihr Katalogwert.",
       "empty": "Füge die Produkte hinzu, die die Aktion verschenkt.",
-      "add": "Geschenkprodukt hinzufügen…",
+      "add": "Geschenkprodukt suchen…",
       "remove": "{{name}} entfernen",
       "value": "Wert der Geschenke: {{amount}}"
+    },
+    "search": {
+      "noResults": "Kein Produkt passt zu „{{query}}“."
     }
   }
 }
