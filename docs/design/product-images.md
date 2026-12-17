@@ -2,7 +2,7 @@
 
 Photos of tab 4 and its PDF sheets live in `src/assets/products/<id>.webp` (id of the points
 table, cut out on a transparent background, award badges removed, at most 360 px, WebP).
-Multi-packs (sets of 3 and 5, drink sets) reuse the photo of the single product; the
+Multi-packs (sets of 3, drink sets) reuse the photo of the single product; the
 «fresh & beautiful light / medium / rich» Founder Bonus Sets reuse the skin care set light, medium with toner calm («los 4 pasos») and rich.
 Products without a photo show a tile with their name.
 
@@ -14,7 +14,7 @@ Photos with a white background need the background removed first.
 
 `BAC`, `BAS`, `BCE`, `BCL`, `BCM`, `BDB`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BML`, `BP1`, `BP1-BGL`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BRM`, `BSA`, `CAV`, `CBH`, `CBI`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSV`, `CUV`, `FEM`, `FHT`, `FLB-P`, `FPEM`, `FPM`, `FSLP`, `FSLP-LE-PS`, `OME-SG`, `RAE`, `RB12`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RI12`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
 
-## Missing (53)
+## Missing (46)
 
 Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 
@@ -28,7 +28,7 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BP-MEN-BSA` | FRESH skin care set for men - alternative serum |
 | `RB12-CBH-FL` | FRESH timeless beauty set |
 
-### FRESH (39)
+### FRESH (32)
 
 | Id | Product |
 |---|---|
@@ -36,12 +36,9 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BCN` | FRESH overnight face treatment |
 | `BDO` | FRESH deodorant |
 | `BMF` | FRESH moisturiser for men |
-| `BML-SH` | FRESH body milk light shimmer |
 | `BMR` | FRESH body milk rich |
 | `BSB` | FRESH sunscreen medium SPF 25 |
 | `BSR` | FRESH soap |
-| `BSR-LE-LE` | FRESH soap lemon & elderberry |
-| `BSR-LE-MO` | FRESH soap mandarine & orange |
 | `BTF` | FRESH tinted moisturiser |
 | `BTF-N1` | FRESH tinted moisturiser SPF30 N1 |
 | `BTF-N2` | FRESH tinted moisturiser SPF30 N2 |
@@ -49,18 +46,14 @@ Founder Bonus Sets without a photo: BEAUTY ESSENTIALS, SUPPLEMENTS, Sport.
 | `BTF-N4` | FRESH tinted moisturiser SPF30 N4 |
 | `BTF-TAN` | FRESH tinted moisturiser tan |
 | `BZO` | FRESH tooth oil |
-| `FBO-LE-G` | FRESH bath & shower oil zest limited edition |
 | `FCW` | FRESH cleansing water |
 | `FDO50` | FRESH deodorant pocket |
 | `FHB50` | FRESH hand balm pocket |
 | `FHSR` | FRESH repair shampoo |
 | `FHSV` | FRESH volume shampoo |
 | `FLB` | FRESH lip balm classic |
-| `FLB-BE` | FRESH tinted balm l&c berry |
-| `FLB-GO` | FRESH lip balm glazed orange |
 | `FLB-RW` | FRESH lip balm l&c rosewood |
 | `FLB-SPF15` | FRESH lip balm nude SPF 15 |
-| `FLI-BP` | FRESH liquid blush poppy |
 | `FLL` | FRESH light legs |
 | `FLN` | FRESH skin perfection |
 | `FLN-BCN` | FRESH skin perfecting duo |

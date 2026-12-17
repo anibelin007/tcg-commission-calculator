@@ -7,10 +7,8 @@ const FILES = import.meta.glob<string>('../../assets/products/*.webp', { eager: 
 
 const BY_ID = new Map(Object.entries(FILES).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.webp'.length), url]))
 
-/** Multi-packs of one product (sets of 3 and 5, drink sets) show the photo of the single product. */
+/** Multi-packs of one product (sets of 3, drink sets) show the photo of the single product. */
 const MULTIPACKS: Readonly<Record<string, string>> = {
-  'BSR-LE-LE-5': 'BSR-LE-LE',
-  'BSR-LE-MO-5': 'BSR-LE-MO',
   FTLL3: 'FTLL',
   WP3: 'WP1',
   WPA3: 'WPA',
