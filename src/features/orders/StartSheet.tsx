@@ -43,6 +43,8 @@ export function StartSheet(props: StartSheetProps) {
   const points = (value: number) => formatPoints(locale, value)
   const { basic, businessBooster } = props.comparison
   const promoValue = Math.round(props.promoGifts.reduce((sum, product) => sum + product.price, 0) * 100) / 100
+  // Several gifts take smaller photos and text, so the strip stays on one line.
+  const manyGifts = props.promoGifts.length > 2
   const difference = Math.round((businessBooster.total - basic.total) * 100) / 100
   const chosen = (id: StarterSetId) => id === props.starter
   const columnTone = (id: StarterSetId) => (chosen(id) ? 'bg-tcg-accent/30 font-semibold text-tcg-heading' : '')
@@ -96,8 +98,8 @@ export function StartSheet(props: StartSheetProps) {
           <h2 className="text-[9pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('orders.start.promoTitle')}</h2>
           {props.promoGifts.map((product, index) => (
             <span key={`${product.id}-${index}`} className="flex items-center gap-1.5">
-              <ProductThumb src={productImage(product.id)} name={product.name} className="size-8" />
-              <span className="leading-tight">{product.name}</span>
+              <ProductThumb src={productImage(product.id)} name={product.name} className={manyGifts ? 'size-6' : 'size-8'} />
+              <span className={`leading-tight ${manyGifts ? 'text-[8pt]' : ''}`}>{product.name}</span>
             </span>
           ))}
           <span className="ml-auto font-semibold text-tcg-heading">{t('orders.start.promoValue', { amount: money(promoValue) })}</span>

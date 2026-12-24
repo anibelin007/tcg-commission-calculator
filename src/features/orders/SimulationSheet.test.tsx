@@ -148,3 +148,40 @@ describe('PDF sheets (D-028, D-029)', () => {
     }
   })
 })
+
+describe('compact simulation sheet for long scenarios', () => {
+  const sheet = async (lines: typeof orders, prospectName: string) => {
+    const simulation = simulateOrders({ orders: lines, founderSet: medium, partners: [] }, spain)
+    return render(
+      <SimulationSheet
+        {...header}
+        prospectName={prospectName}
+        simulation={simulation}
+        market={spain}
+        orders={lines}
+        starter={starter}
+        founderSet={medium}
+        fastTrack={null}
+        cost={startingCost(34, medium, simulation.result.amount)}
+        dates={{ statement: 'enero de 2027', payDate: '14 de febrero de 2027' }}
+        fastTrackMonths={months}
+        registrationShort="dic 26"
+        plan={null}
+        euroPerPoint={1}
+      />,
+    )
+  }
+
+  it('lists up to six order lines in two columns, with the usual title size', async () => {
+    const html = await sheet(orders, 'Empresa Ejemplo')
+    expect(html).toContain('grid-cols-2')
+    expect(html).toContain('text-[17pt]')
+  })
+
+  it('lists more order lines in three columns and shrinks a long title', async () => {
+    const many = ['BCE', 'BCL', 'BCM', 'BAC', 'BAS', 'CDG', 'CIV'].map((productId) => ({ productId, quantity: 1 }))
+    const html = await sheet(many, 'Nombre Muy Largo De Empresa Ejemplo Sociedad Limitada')
+    expect(html).toContain('grid-cols-3')
+    expect(html).toContain('text-[13pt]')
+  })
+})

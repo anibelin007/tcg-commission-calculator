@@ -60,6 +60,9 @@ const MONTHS = Array.from({ length: FAST_TRACK_MONTHS }, (_, index) => index + 1
  * own handout: products with photos (own consumption, customer sales, total CT), commissions,
  * team and Fast Track by month. Neutral tone and little text (PO, 2026-12-14).
  */
+/** Above this many order lines the products are listed in three columns with smaller photos. */
+export const DENSE_LINES = 6
+
 export function SimulationSheet(props: SimulationSheetProps) {
   const { simulation, market, orders, starter, founderSet, fastTrack, cost } = props
   const { t, i18n } = useTranslation(['calculator', 'common'])
@@ -75,6 +78,8 @@ export function SimulationSheet(props: SimulationSheetProps) {
     const product = findProduct(line.productId)
     return product && line.quantity > 0 ? [{ product, quantity: line.quantity }] : []
   })
+  // Many order lines go in three narrower columns, so the sheet still fits on one page.
+  const dense = lines.length > DENSE_LINES
   const teamRows = result.generations.filter((generation) => generation.volume > 0)
   const hasTeam = simulation.partnerPoints.length > 0
   const centre = props.prospectName.trim() || t('orders.sheet.newPartner')
@@ -105,9 +110,9 @@ export function SimulationSheet(props: SimulationSheetProps) {
         <table className="w-full table-fixed border-collapse tabular-nums">
           <thead>
             <tr>
-              <th scope="col" className={`${head} w-[27%]`}>{t('orders.sheet.own')}</th>
+              <th scope="col" className={`${head} ${dense ? 'w-[19%]' : 'w-[27%]'}`}>{t('orders.sheet.own')}</th>
               <th scope="col" className={head}>{t('orders.sheet.sales')}</th>
-              <th scope="col" className={`${head} w-[17%]`}>{t('orders.sheet.vcTotal')}</th>
+              <th scope="col" className={`${head} ${dense ? 'w-[13%]' : 'w-[17%]'}`}>{t('orders.sheet.vcTotal')}</th>
             </tr>
           </thead>
           <tbody>
@@ -116,7 +121,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 <div className="flex flex-col items-center gap-1 text-center">
                   {founderSet ? (
                     <>
-                      <ProductThumb src={founderImage(founderSet.id)} name={founderSet.name} className="h-16 w-28" />
+                      <ProductThumb src={founderImage(founderSet.id)} name={founderSet.name} className={dense ? 'h-12 w-20' : 'h-16 w-28'} />
                       <span className="italic">{founderSet.name}</span>
                       <span className="font-semibold">{money(founderSet.price)}</span>
                     </>
@@ -126,10 +131,10 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 </div>
               </td>
               <td className={`${cell} py-2`}>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <ul className={`grid gap-x-3 gap-y-1 ${dense ? 'grid-cols-3 text-[8pt] leading-tight' : 'grid-cols-2'}`}>
                   {lines.map(({ product, quantity }, index) => (
                     <li key={`${product.id}-${index}`} className="flex items-center gap-2">
-                      <ProductThumb src={productImage(product.id)} name={product.name} className="size-12" />
+                      <ProductThumb src={productImage(product.id)} name={product.name} className={dense ? 'size-8' : 'size-12'} />
                       <span className="flex flex-col">
                         <span className="font-semibold text-tcg-heading">{t('orders.sheet.lineCaption', { quantity, name: product.name })}</span>
                         <span>{pointsText(Math.round(product.points * quantity * 100) / 100)}</span>
@@ -140,7 +145,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 {lines.length === 0 && <span className="italic">—</span>}
               </td>
               <td rowSpan={2} className={`${cell} bg-tcg-surface text-center align-middle`}>
-                <span className="block text-[16pt] font-semibold text-tcg-primary">{points(simulation.ct)}</span>
+                <span className={`block font-semibold text-tcg-primary ${dense ? 'text-[12pt]' : 'text-[16pt]'}`}>{points(simulation.ct)}</span>
                 <span className="block">{t('orders.sheet.pointsUnit')}</span>
                 <span className="mt-2 inline-block rounded bg-tcg-heading px-2 py-0.5 font-semibold text-white">{levelText(result.level)}</span>
               </td>
