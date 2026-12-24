@@ -1,27 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import { findMarket } from '../commission'
-import { CAPS_MOVE_ID, FOUR_STEPS_ID, PRODUCTS_ES, findProduct } from './catalog-es'
+import { CAPS_MOVE_ID, FOUR_STEPS_ID, POINTS_TABLE_DATE, PRODUCT_CATEGORIES, PRODUCTS_ES, findProduct } from './catalog-es'
 import { fastTrackMonth } from './fast-track'
 import { partnerPoints, simulateOrders } from './simulate'
 import { FOUNDER_SETS, findFounderSet } from './starter-sets'
 
 const spain = findMarket('ES')!
 
-describe('points table ES (S-07)', () => {
-  it('has unique IDs and positive prices and points', () => {
+describe('catalogue ES from ringana-knowledge-base (D-036)', () => {
+  it('has unique SKUs, known categories, positive prices and points of zero or more', () => {
     expect(new Set(PRODUCTS_ES.map((p) => p.id)).size).toBe(PRODUCTS_ES.length)
-    expect(PRODUCTS_ES.every((p) => p.price > 0 && p.points > 0)).toBe(true)
+    expect(PRODUCTS_ES.every((p) => (PRODUCT_CATEGORIES as readonly string[]).includes(p.category))).toBe(true)
+    expect(PRODUCTS_ES.every((p) => p.price > 0 && p.points >= 0 && p.productId.startsWith('prd-'))).toBe(true)
+    expect(POINTS_TABLE_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })
 
-  it('knows «los 4 pasos» and CAPS move', () => {
-    expect(findProduct(FOUR_STEPS_ID)).toMatchObject({ price: 152.8, points: 75.7 })
-    expect(findProduct(CAPS_MOVE_ID)).toMatchObject({ price: 46.2, points: 23.9 })
+  it('still has the products of the quick-add presets', () => {
+    expect(findProduct(FOUR_STEPS_ID)?.points).toBeGreaterThan(0)
+    expect(findProduct(CAPS_MOVE_ID)?.points).toBeGreaterThan(0)
   })
 
-  it('has CAPS fem meno apart from CAPS fem (PO, RINGANA shop ES, 2026-12-16)', () => {
-    expect(findProduct('CFM')).toMatchObject({ name: 'CAPS fem meno', price: 61.7, points: 32.9 })
-    expect(findProduct('CFM3')).toMatchObject({ price: 166.6, points: 79.9 })
-    expect(findProduct('CFV')).toMatchObject({ price: 56.7, points: 30.6 })
+  it('formats of one product share it (CAPS move and its Set of 3)', () => {
+    expect(findProduct('CAV3')?.productId).toBe(findProduct(CAPS_MOVE_ID)?.productId)
   })
 
   it('every Founder Bonus Set reaches level 1 on its own (S-18)', () => {

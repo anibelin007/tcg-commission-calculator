@@ -239,7 +239,7 @@
     "prospectingLate_other": "Tu plan cuenta con {{count}} socias que aún no han entrado, pero ya no llegan a tiempo: para contar en {{month}} tendrían que haber entrado en {{joinMonth}}. Elige un mes posterior o quítalas del plan."
   },
   "orders": {
-    "intro": "Simula una comisión con pedidos de ejemplo (tabla de puntos de España del {{date}}). Es un ejemplo ficticio para enseñar cómo funciona, no una promesa de ingresos.",
+    "intro": "Simula una comisión con pedidos de ejemplo (precios y puntos de la tienda de España a {{date}}). Es un ejemplo ficticio para enseñar cómo funciona, no una promesa de ingresos.",
     "mode": {
       "label": "Qué quieres simular",
       "prospect": "Futura socia (primer mes)",
@@ -277,7 +277,9 @@
       "caps": "CAPS y BEYOND",
       "drinks": "Bebidas",
       "sport": "SPORT",
-      "complete": "RINGANA COMPLETE"
+      "complete": "RINGANA COMPLETE",
+      "samples": "Muestras",
+      "accessories": "Accesorios"
     },
     "partners": {
       "legend": "Socias directas activas",
@@ -388,7 +390,7 @@
       "ftMinLevel": "Meta mínima",
       "ftSummary_one": "Mes 1 ({{month}}): meta {{level}} con {{count}} socia activa → {{amount}}",
       "ftSummary_other": "Mes 1 ({{month}}): meta {{level}} con {{count}} socias activas → {{amount}}",
-      "source": "Tabla de puntos de España del {{date}} · 1 punto = {{value}}",
+      "source": "Precios y puntos de la tienda de España a {{date}} · 1 punto = {{value}}",
       "disclaimer": "Ejemplo ficticio y estimado, no es una promesa de ingresos: la liquidación oficial es la de RINGANA. Herramienta no oficial del equipo TCG.",
       "scenarioTitle": "Escenario simulado",
       "scenarioStart": "Alta con {{starter}}",

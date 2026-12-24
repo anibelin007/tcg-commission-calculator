@@ -151,7 +151,7 @@ same orders»:
 | **Futura socia (primer mes)** | Registration option (Basic / Business Booster), Founder Bonus Set (Business Booster only), registration month, orders, active partners | Customers' revenue and points, CT (orders + Founder Bonus Set), level, estimated commission, Fast Track month 1 and total, first statement month and payment date, with / without Founder Bonus Set comparison |
 | **Un mes cualquiera** | Orders, active partners | CT, level, estimated commission |
 
-- Data: `src/domain/orders/` (points table ES, starter and Founder Bonus Sets, Fast Track table,
+- Data: `src/domain/orders/` (catalogue ES generated from ringana-knowledge-base, D-036, starter and Founder Bonus Sets, Fast Track table,
   `simulateOrders` on top of the commission engine). Spain only until other points tables exist (Q-15).
 - Each simulated partner adds the own-CT minimum of her level to generation 1 (provisional).
 - **Fast Track plan (D-030, PF-10):** Business Booster only. A checkbox adds a «what to do month

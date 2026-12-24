@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "sync:kb": "python3 scripts/sync-knowledge-base.py"
   },
   "dependencies": {
     "@anibelin007/tcg-ui": "^0.1.0",

@@ -75,7 +75,7 @@ and `src/features/target/`.
 
 ## Order simulator (D-027)
 
-Spain, points table S-07, Founder Bonus Sets S-18. Tests in `src/domain/orders/`.
+Spain, catalogue from ringana-knowledge-base S-21 (D-036), Founder Bonus Sets S-18. Tests in `src/domain/orders/`.
 
 | ID | Case | Expected |
 |---|---|---|

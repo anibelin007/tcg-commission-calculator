@@ -239,7 +239,7 @@
     "prospectingLate_other": "Your plan counts on {{count}} partners who have not joined yet, but it is too late: to count in {{month}} they should have joined in {{joinMonth}}. Choose a later month or remove them from the plan."
   },
   "orders": {
-    "intro": "Simulate a commission with example orders (Spanish points table of {{date}}). It is a fictitious example to show how it works, not a promise of income.",
+    "intro": "Simulate a commission with example orders (prices and points of the Spanish shop as of {{date}}). It is a fictitious example to show how it works, not a promise of income.",
     "mode": {
       "label": "What do you want to simulate",
       "prospect": "Prospective partner (first month)",
@@ -277,7 +277,9 @@
       "caps": "CAPS and BEYOND",
       "drinks": "Drinks",
       "sport": "SPORT",
-      "complete": "RINGANA COMPLETE"
+      "complete": "RINGANA COMPLETE",
+      "samples": "Samples",
+      "accessories": "Accessories"
     },
     "partners": {
       "legend": "Active direct partners",
@@ -388,7 +390,7 @@
       "ftMinLevel": "Minimum level",
       "ftSummary_one": "Month 1 ({{month}}): level {{level}} with {{count}} active partner → {{amount}}",
       "ftSummary_other": "Month 1 ({{month}}): level {{level}} with {{count}} active partners → {{amount}}",
-      "source": "Spanish points table of {{date}} · 1 point = {{value}}",
+      "source": "Prices and points of the Spanish shop as of {{date}} · 1 point = {{value}}",
       "disclaimer": "Fictitious, estimated example, not a promise of earnings: the official statement is RINGANA's. Unofficial tool of the TCG team.",
       "scenarioTitle": "Simulated scenario",
       "scenarioStart": "Registration with {{starter}}",
