@@ -239,7 +239,7 @@
     "prospectingLate_other": "El teu pla compta amb {{count}} sòcies que encara no han entrat, però ja no arriben a temps: per comptar a {{month}} haurien d'haver entrat a {{joinMonth}}. Tria un mes posterior o treu-les del pla."
   },
   "orders": {
-    "intro": "Simula una comissió amb comandes d'exemple (taula de punts d'Espanya del {{date}}). És un exemple fictici per ensenyar com funciona, no una promesa d'ingressos.",
+    "intro": "Simula una comissió amb comandes d'exemple (preus i punts de la botiga d'Espanya a {{date}}). És un exemple fictici per ensenyar com funciona, no una promesa d'ingressos.",
     "mode": {
       "label": "Què vols simular",
       "prospect": "Futura sòcia (primer mes)",
@@ -277,7 +277,9 @@
       "caps": "CAPS i BEYOND",
       "drinks": "Begudes",
       "sport": "SPORT",
-      "complete": "RINGANA COMPLETE"
+      "complete": "RINGANA COMPLETE",
+      "samples": "Mostres",
+      "accessories": "Accessoris"
     },
     "partners": {
       "legend": "Sòcies directes actives",
@@ -388,7 +390,7 @@
       "ftMinLevel": "Meta mínima",
       "ftSummary_one": "Mes 1 ({{month}}): meta {{level}} amb {{count}} sòcia activa → {{amount}}",
       "ftSummary_other": "Mes 1 ({{month}}): meta {{level}} amb {{count}} sòcies actives → {{amount}}",
-      "source": "Taula de punts d'Espanya del {{date}} · 1 punt = {{value}}",
+      "source": "Preus i punts de la botiga d'Espanya a {{date}} · 1 punt = {{value}}",
       "disclaimer": "Exemple fictici i estimat, no és una promesa d'ingressos: la liquidació oficial és la de RINGANA. Eina no oficial de l'equip TCG.",
       "scenarioTitle": "Escenari simulat",
       "scenarioStart": "Alta amb {{starter}}",

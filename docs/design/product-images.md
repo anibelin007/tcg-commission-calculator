@@ -1,19 +1,32 @@
-# Product photos (D-029)
+# Product photos (D-029, D-036)
 
-Photos of tab 4 and its PDF sheets live in `src/assets/products/<id>.webp` (id of the points
-table, cut out on a transparent background, award badges removed, at most 360 px, WebP).
-Multi-packs (sets of 3, drink sets) reuse the photo of the single product.
-Products without a photo show a tile with their name.
+Photos of tab 4 and its PDF sheets come from `ringana-knowledge-base` (S-21). There is one photo
+per product of the knowledge base, in `src/assets/products/<productId>.webp` (e.g.
+`prd-fresh-eye-serum.webp`). It is the first gallery image, cut out on a transparent background,
+with award badges removed, at most 360 px, WebP. All formats of one product (sets of 3, drink sets,
+samples) share it. Products without a photo show a tile with their name.
 
-How to add one: a PNG/WebP with a transparent or white background, named after the product.
-Then run `python3 scripts/reduce-product-images.py <folder>` (crop, remove badges, 360 px, WebP).
-Photos with a white background need the background removed first.
+## Updating
 
-## Available (98)
+Photos are never added by hand. Update the knowledge base, then run:
 
-`BAC`, `BAS`, `BAS-BAC`, `BCE`, `BCL`, `BCM`, `BCN`, `BDB`, `BDO`, `BFB`, `BGL`, `BGS`, `BHB`, `BHC`, `BHS`, `BMF`, `BML`, `BMR`, `BP-MEN-BHS`, `BP-MEN-BSA`, `BP1`, `BP1-BGL`, `BP1-BSA`, `BP2`, `BP2-BGL`, `BP2-BSA`, `BP2-BSA-BGL`, `BP3`, `BP3-BGS`, `BP3-BHS`, `BRM`, `BSA`, `BSB`, `BSR`, `BTF`, `BTF-N1`, `BTF-N2`, `BTF-N3`, `BTF-N4`, `BTF-TAN`, `BZO`, `CAV`, `CBH`, `CBI`, `CBI-WPC`, `CCB`, `CDG`, `CFM`, `CFV`, `CIV`, `CMO`, `CMV`, `CSP`, `CSV`, `CUV`, `D-EAT`, `FCW`, `FDO50`, `FEM`, `FHB50`, `FHSR`, `FHSV`, `FHT`, `FLB`, `FLB-P`, `FLB-RW`, `FLB-SPF15`, `FLL`, `FLN`, `FLN-BCN`, `FPEM`, `FPM`, `FSC`, `FSLP`, `FSLP-LE-PS`, `FTB`, `OME-SG`, `RAE`, `RAG`, `RAR`, `RB12`, `RB12-CBH`, `RD12`, `RE12`, `RE12-LE-PS`, `RF12`, `RF12-CAV`, `RI12`, `SBA`, `SEN`, `SPR`, `SPU`, `SSF`, `STF`, `WP1`, `WPA`, `WPB`, `WPC`
+```bash
+npm run sync:kb -- ../ringana-knowledge-base
+```
+
+The sync regenerates only the photos whose source image changed (`src/assets/products/sources.json`
+records the source of each one) and deletes the photos of products that are gone. It needs Python
+3 with Pillow, NumPy and SciPy.
+
+How a photo is cut:
+
+- **Bundles** (skin care sets, duos, packs ABC, sample sets) keep every piece.
+- **Drinks** keep the bottle beside the box.
+- **Everything else** keeps the biggest piece and whatever lies inside it. Stickers and badges that
+  stand apart are removed.
 
 ## Coverage
 
-Every active Spanish catalog entry has a photo, including multipacks through aliases.
-All six Founder Bonus Sets use their own transparent compositions in `src/assets/founder/<id>.webp`.
+Every product of the catalogue has a photo; `src/features/orders/product-images.test.ts` fails if
+one is missing. The six Founder Bonus Sets keep their own compositions in
+`src/assets/founder/<id>.webp` (they are not products of the knowledge base).

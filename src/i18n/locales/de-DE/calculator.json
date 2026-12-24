@@ -239,7 +239,7 @@
     "prospectingLate_other": "Dein Plan rechnet mit {{count}} Partnerinnen, die noch nicht eingestiegen sind, aber es ist zu spät: Um im {{month}} zu zählen, hätten sie im {{joinMonth}} einsteigen müssen. Wähle einen späteren Monat oder nimm sie aus dem Plan."
   },
   "orders": {
-    "intro": "Simuliere eine Provision mit Beispielbestellungen (spanische Punktetabelle vom {{date}}). Es ist ein fiktives Beispiel, um zu zeigen, wie es funktioniert – kein Einkommensversprechen.",
+    "intro": "Simuliere eine Provision mit Beispielbestellungen (Preise und Punkte des spanischen Shops, Stand {{date}}). Es ist ein fiktives Beispiel, um zu zeigen, wie es funktioniert – kein Einkommensversprechen.",
     "mode": {
       "label": "Was möchtest du simulieren",
       "prospect": "Zukünftige Partnerin (erster Monat)",
@@ -277,7 +277,9 @@
       "caps": "CAPS und BEYOND",
       "drinks": "Getränke",
       "sport": "SPORT",
-      "complete": "RINGANA COMPLETE"
+      "complete": "RINGANA COMPLETE",
+      "samples": "Proben",
+      "accessories": "Zubehör"
     },
     "partners": {
       "legend": "Aktive direkte Partnerinnen",
@@ -388,7 +390,7 @@
       "ftMinLevel": "Mindest-Zielstufe",
       "ftSummary_one": "Monat 1 ({{month}}): Zielstufe {{level}} mit {{count}} aktiven Partnerin → {{amount}}",
       "ftSummary_other": "Monat 1 ({{month}}): Zielstufe {{level}} mit {{count}} aktiven Partnerinnen → {{amount}}",
-      "source": "Spanische Punktetabelle vom {{date}} · 1 Punkt = {{value}}",
+      "source": "Preise und Punkte des spanischen Shops, Stand {{date}} · 1 Punkt = {{value}}",
       "disclaimer": "Fiktives, geschätztes Beispiel, kein Einkommensversprechen: Maßgeblich ist die offizielle Abrechnung von RINGANA. Inoffizielles Tool des TCG-Teams.",
       "scenarioTitle": "Simuliertes Szenario",
       "scenarioStart": "Einstieg mit {{starter}}",

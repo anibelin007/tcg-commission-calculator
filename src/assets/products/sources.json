@@ -1,0 +1,498 @@
+{
+  "prd-beyond-biotic": {
+    "resource_id": "res-beyond-biotic-01",
+    "sha256": "50b29be0a2f077f2ddd3ae7f23eedd7ffd24d682f055235fb266fd8aa7248db6"
+  },
+  "prd-beyond-omega": {
+    "resource_id": "res-beyond-omega-01",
+    "sha256": "22a9d775327df69ee6f657d81a388e9c0ab0ad2146d52eaa192fbf879a04299a"
+  },
+  "prd-beyond-spermidine": {
+    "resource_id": "res-beyond-spermidine-01",
+    "sha256": "d55fca5cca92eaf1efa1c202b6819a64e170e0d33eb075361e69426da1dc7fe2"
+  },
+  "prd-caps-beautyhair": {
+    "resource_id": "res-caps-beautyhair-01",
+    "sha256": "ede3cad55ab004597e8e4e92965833ca4663294e3cc2a9e496efc3d8128f6b5f"
+  },
+  "prd-caps-cerebro": {
+    "resource_id": "res-caps-cerebro-01",
+    "sha256": "4751f13ccf6ded8f2465d311542504bb8c674c63cee70c77a51e3176102939e1"
+  },
+  "prd-caps-d-gest": {
+    "resource_id": "res-caps-d-gest-01",
+    "sha256": "b40e2b7f607b02587d31cbb97ac25ba97bdb39964fde9a04d90f30f3db340be8"
+  },
+  "prd-caps-fem": {
+    "resource_id": "res-caps-fem-01",
+    "sha256": "c376082e6149900003beea2ae1ed534d0a137d1cf987febafd1a3b5ecedfca31"
+  },
+  "prd-caps-fem-meno": {
+    "resource_id": "res-caps-fem-meno-01",
+    "sha256": "387d043e717d23addfa4e5ffdffde8ea60c29ab2d0d9e16bce04448a6bb0d9c6"
+  },
+  "prd-caps-hydro": {
+    "resource_id": "res-caps-hydro-01",
+    "sha256": "2fe251e0d6ad19ec4ca38ce6cac41dc9e90075e20a136d59b4809497785e8a27"
+  },
+  "prd-caps-immu": {
+    "resource_id": "res-caps-immu-01",
+    "sha256": "e8bc6d3eb71342d0d1f1a43fc0b6ccdfa3181b22b7563746e1831c327b5b328f"
+  },
+  "prd-caps-mascu": {
+    "resource_id": "res-caps-mascu-01",
+    "sha256": "851478f187774f255e26f8ca843f932acadc73b42e7d6f6cc14af6dd842164c2"
+  },
+  "prd-caps-moodoo": {
+    "resource_id": "res-caps-moodoo-01",
+    "sha256": "b3330ba6585eda5eff35b143c87c7c3b54f82558dd4f94aa2bae4ef5c7f8e31f"
+  },
+  "prd-caps-move": {
+    "resource_id": "res-caps-move-01",
+    "sha256": "5d8e57057c442cbeaaf0e3eda0935d51ee14802585689b1f1f1cc5014fd81c9e"
+  },
+  "prd-caps-protect": {
+    "resource_id": "res-caps-protect-01",
+    "sha256": "49e3d4732ad603064b9de81af751cc046673fe31af5a3162ff27dec5f1a002e4"
+  },
+  "prd-complete-d-eat": {
+    "resource_id": "res-complete-d-eat-01",
+    "sha256": "681a8b673f92aff077ad405bf7fc7b9a9f5edf39ea16d6bcd29754cdf98a8ffb"
+  },
+  "prd-fresh-adds-effect": {
+    "resource_id": "res-fresh-adds-effect-01",
+    "sha256": "538df09f0d6e73129b215775dacd7aae673a2e3a8232b54cb4b0144cb6ddd664"
+  },
+  "prd-fresh-adds-glow": {
+    "resource_id": "res-fresh-adds-glow-01",
+    "sha256": "9a461c17ae79fc5ca351bf9950afe594065e95483ef00bc80b1cf6332839f8f0"
+  },
+  "prd-fresh-adds-repair": {
+    "resource_id": "res-fresh-adds-repair-01",
+    "sha256": "4c5337bfd2c313509c1893da852261e8fc1ac0eb67629ed196f40ebd1ab79b7f"
+  },
+  "prd-fresh-after-sun": {
+    "resource_id": "res-fresh-after-sun-01",
+    "sha256": "945b6f572d0d7a77decb5141211c9b855896c994fba7895410ea35bfd51ba1dc"
+  },
+  "prd-fresh-anti-wrinkle-serum": {
+    "resource_id": "res-fresh-anti-wrinkle-serum-01",
+    "sha256": "2ca130c85f1f71a22582a9ff4b24dddb40b93a32703a84ec86181cacfef1885b"
+  },
+  "prd-fresh-body-milk-light": {
+    "resource_id": "res-fresh-body-milk-light-01",
+    "sha256": "7265e2042d5ef884637dc2f36dd4b1056b32e0e497d6ff6c8cfba2dc1012bcae"
+  },
+  "prd-fresh-body-milk-light-shimmer": {
+    "resource_id": "res-fresh-body-milk-light-shimmer-01",
+    "sha256": "c5907cebe700ced9918f78c640555b3b924aeca2643a8868c0a3651068f1ff32"
+  },
+  "prd-fresh-body-milk-rich": {
+    "resource_id": "res-fresh-body-milk-rich-01",
+    "sha256": "4eb11218febaaf79ea138682651633a19ca99740ff86697a5a1fc8387807e9ee"
+  },
+  "prd-fresh-body-wash-nbc": {
+    "resource_id": "res-fresh-body-wash-nbc-01",
+    "sha256": "fc9f546b7395cd701ff2b12dbae0eb62eceda5a810e7f21b224a7c2dc8646227"
+  },
+  "prd-fresh-cleanser": {
+    "resource_id": "res-fresh-cleanser-01",
+    "sha256": "d019e89df01b75a68aa5aeaba21991a70d8287df8d31aa3482071f8b7dd81051"
+  },
+  "prd-fresh-cleansing-water": {
+    "resource_id": "res-fresh-cleansing-water-01",
+    "sha256": "46e9a966a9c94720be9a0cd53af0118474f183d8385f1010dbbefd0f5cad8c58"
+  },
+  "prd-fresh-cream-light": {
+    "resource_id": "res-fresh-cream-light-01",
+    "sha256": "da7fd0103487a69b500d3c2ca64ed36527563013e30fa435216e496f153f1446"
+  },
+  "prd-fresh-cream-medium": {
+    "resource_id": "res-fresh-cream-medium-01",
+    "sha256": "5f117c54e3b45b6e5c078cd8feaabd0776fbb6026f5c78aadeabee122251c42a"
+  },
+  "prd-fresh-cream-rich": {
+    "resource_id": "res-fresh-cream-rich-01",
+    "sha256": "3b64a5b9b20713f44deb00d25c0e29f9be971fe84f1692b86ee7a6ba352b1bef"
+  },
+  "prd-fresh-deodorant": {
+    "resource_id": "res-fresh-deodorant-01",
+    "sha256": "80738451a9d674c3e654ade1463efe0959095b54852fdcdc08bc00382c7ec95c"
+  },
+  "prd-fresh-deodorant-pocket": {
+    "resource_id": "res-fresh-deodorant-pocket-01",
+    "sha256": "494d937d994a868039a24f85387b12cb72d089a6fafcc41aa27c5a9550a79f08"
+  },
+  "prd-fresh-exfoliating-mask": {
+    "resource_id": "res-fresh-exfoliating-mask-01",
+    "sha256": "45076289a53a0dac00a09f2e5433bac5e455d9901acd519e4ec3e861f920a4fc"
+  },
+  "prd-fresh-eye-cream": {
+    "resource_id": "res-fresh-eye-cream-01",
+    "sha256": "6b27fec508f1faad7f3b106962f6728daafedd3ee8c8de992e0dddbbd5db014e"
+  },
+  "prd-fresh-eye-serum": {
+    "resource_id": "res-fresh-eye-serum-01",
+    "sha256": "ea5dc160b3a8049f9baa48de94e8034fc3e87ef51554d5eebb11fae3d7481791"
+  },
+  "prd-fresh-eyeconic-duo": {
+    "resource_id": "res-fresh-eyeconic-duo-01",
+    "sha256": "30830a7fbe7be527c9aeb1aaa1079d3de227a1d06d3475f0439a453edb7e696b"
+  },
+  "prd-fresh-foot-balm": {
+    "resource_id": "res-fresh-foot-balm-01",
+    "sha256": "b990028a899923f854d60660703a45917d3a68d636b7b4341d0cb609b221fd09"
+  },
+  "prd-fresh-hair-treatment": {
+    "resource_id": "res-fresh-hair-treatment-01",
+    "sha256": "e015118b6235401735b875e76517d574426157ed4548b5d7e6394c7736f1f8dc"
+  },
+  "prd-fresh-hand-balm": {
+    "resource_id": "res-fresh-hand-balm-01",
+    "sha256": "aac5093c65941d936585d4dec3a70f7bc159bb8f65eac4e6d47967c9f9b589bf"
+  },
+  "prd-fresh-hand-balm-pocket": {
+    "resource_id": "res-fresh-hand-balm-pocket-01",
+    "sha256": "c4bf3521cdfc0b09e0a826f8d155cdc082638dbc70c69fa2732cff2b219a4bd9"
+  },
+  "prd-fresh-hydro-serum": {
+    "resource_id": "res-fresh-hydro-serum-01",
+    "sha256": "4a9557357662b5c74ef071059619dd8688c48b5940957c4a8bd1a3adbd6760b9"
+  },
+  "prd-fresh-intensive-hand-cream": {
+    "resource_id": "res-fresh-intensive-hand-cream-01",
+    "sha256": "702cb706a21693085c54154258f561a229553f75e98c69052deac51e0bf5016a"
+  },
+  "prd-fresh-light-legs": {
+    "resource_id": "res-fresh-light-legs-01",
+    "sha256": "06408c8b67d133d6b002f4098b6ac0161990931fe08187e3828db34a51dc22c5"
+  },
+  "prd-fresh-lip-balm-classic": {
+    "resource_id": "res-fresh-lip-balm-classic-01",
+    "sha256": "983376edbfe7c3127693940b7275b5683d215609b6b8ce2b2fa5561608411b02"
+  },
+  "prd-fresh-lip-balm-glazed-orange": {
+    "resource_id": "res-fresh-lip-balm-glazed-orange-01",
+    "sha256": "e051dd28280861f0c758db8416a8d63a14c411ef2ce80fc298eefe1d007b31c6"
+  },
+  "prd-fresh-lip-balm-nude-spf-15": {
+    "resource_id": "res-fresh-lip-balm-nude-spf-15-01",
+    "sha256": "529197505b8cabd5a43a86359cb90049e668679e4e9e409d4c5d18a86d35288c"
+  },
+  "prd-fresh-lip-balm-plump": {
+    "resource_id": "res-fresh-lip-balm-plump-01",
+    "sha256": "ed98b70a8253ea7a94d1a2f078a17e9f11ef8948d7d9dd1396384a2e40f607b8"
+  },
+  "prd-fresh-liquid-blush-poppy": {
+    "resource_id": "res-fresh-liquid-blush-poppy-01",
+    "sha256": "efd9189a7ba907ed2489e6666044d884d9ee7f17539f70046548c405b3d45ca5"
+  },
+  "prd-fresh-moisturiser-for-men": {
+    "resource_id": "res-fresh-moisturiser-for-men-01",
+    "sha256": "0a53db28899eb86b19b0cbef74ed3227f16455ca73531ecd730b712e24d02724"
+  },
+  "prd-fresh-overnight-face-treatment": {
+    "resource_id": "res-fresh-overnight-face-treatment-01",
+    "sha256": "756ab779eb5fd6697eb15b6f3cb9f591129a4c68fc8387d9b9a942dff4e32273"
+  },
+  "prd-fresh-peptide-performance-mask": {
+    "resource_id": "res-fresh-peptide-performance-mask-01",
+    "sha256": "c4d05c41677590de72b116888957da2be6c6338158f6e1bab26ab8902016f2b6"
+  },
+  "prd-fresh-purifying-mask": {
+    "resource_id": "res-fresh-purifying-mask-01",
+    "sha256": "c9cdbdc8d423cf83931a5e1354f9476506434ddf54e34982c71c9ae20a4158fe"
+  },
+  "prd-fresh-repair-shampoo": {
+    "resource_id": "res-fresh-repair-shampoo-01",
+    "sha256": "0b99ea84baa46a54164e5329adee8ae61d6c27db5ccd70c12442e41515d07921"
+  },
+  "prd-fresh-sample-set-face-light": {
+    "resource_id": "res-fresh-sample-set-face-light-01",
+    "sha256": "59937d1fc0e243d2a13bb3c6c72406b1ca194a7fdd071d7526f2a792b5df0327"
+  },
+  "prd-fresh-sample-set-face-medium": {
+    "resource_id": "res-fresh-sample-set-face-medium-01",
+    "sha256": "39a3e127c1ac8cda053964c6b825408b44505395f9d441bee2cdcea927febc3a"
+  },
+  "prd-fresh-sample-set-face-rich": {
+    "resource_id": "res-fresh-sample-set-face-rich-01",
+    "sha256": "d72cf9ec417e057c75832e1bc2220efd38d774e956179461b66517bfec4560e0"
+  },
+  "prd-fresh-sample-set-for-men": {
+    "resource_id": "res-fresh-sample-set-for-men-01",
+    "sha256": "35c0c3e08a97876aeb5f318bd9073901daf9182db225881d81997140090561cf"
+  },
+  "prd-fresh-scrub": {
+    "resource_id": "res-fresh-scrub-01",
+    "sha256": "aa1dc89f8927733505e03063addab8442ca5427473cc23b68f153fcb17d57f65"
+  },
+  "prd-fresh-skin-care-set-light": {
+    "resource_id": "res-fresh-skin-care-set-light-01",
+    "sha256": "ee903424b42d4fe4b630ab9f20192ac585ba4615ff193bf4fa642cdb7b8feac4"
+  },
+  "prd-fresh-skin-care-set-light-alternative-serum": {
+    "resource_id": "res-fresh-skin-care-set-light-alternative-serum-01",
+    "sha256": "ae49dfb6e8ab6e838c6ff35a85ae6cb746512161106eccb345691d755236c3cd"
+  },
+  "prd-fresh-skin-care-set-light-alternative-tonic": {
+    "resource_id": "res-fresh-skin-care-set-light-alternative-tonic-01",
+    "sha256": "100f6f003550a0a81e2b0bda019e4a81cb7507858a392c2e53dd29cf95eeba69"
+  },
+  "prd-fresh-skin-care-set-medium": {
+    "resource_id": "res-fresh-skin-care-set-medium-01",
+    "sha256": "a098c911d70641e6df96f17f285e3a93c9d7f93f58f500617ad0448ff7806c42"
+  },
+  "prd-fresh-skin-care-set-medium-alternative-serum": {
+    "resource_id": "res-fresh-skin-care-set-medium-alternative-serum-01",
+    "sha256": "d346b88c7fa9f5832fd8494a1d6b2c41bd1ef58c866dd3ec7707893e761930d5"
+  },
+  "prd-fresh-skin-care-set-medium-alternative-serum-tonic": {
+    "resource_id": "res-fresh-skin-care-set-medium-alternative-serum-tonic-01",
+    "sha256": "7081e85ce795eb3bd873b092cf43f262040cf06ba47fb7e72788aa36a43f8918"
+  },
+  "prd-fresh-skin-care-set-medium-alternative-tonic": {
+    "resource_id": "res-fresh-skin-care-set-medium-alternative-tonic-01",
+    "sha256": "8c951616286e3cd0a8a284e53c2ccf2e142bf382a6b432a761b85801093ad9fc"
+  },
+  "prd-fresh-skin-care-set-rich": {
+    "resource_id": "res-fresh-skin-care-set-rich-01",
+    "sha256": "0c1fe2ac40659247f2b7235dee9fd8f3202d4ffbc2340151028655500d9c5b97"
+  },
+  "prd-fresh-skin-care-set-rich-alternative-serum": {
+    "resource_id": "res-fresh-skin-care-set-rich-alternative-serum-01",
+    "sha256": "09e1459683554833b48000d89cb74bf4796b832d27741ae25c820d275018667d"
+  },
+  "prd-fresh-skin-care-set-rich-alternative-tonic": {
+    "resource_id": "res-fresh-skin-care-set-rich-alternative-tonic-01",
+    "sha256": "49c27f76597a05dab9bb2908852b474c8408ff2b5a3398581d64b11d801875c8"
+  },
+  "prd-fresh-skin-perfecting-duo": {
+    "resource_id": "res-fresh-skin-perfecting-duo-01",
+    "sha256": "47a76f577ddc3e29cf2fe7315f6654386bb8c5e6ba6b8d80eeef4567d121bfdf"
+  },
+  "prd-fresh-skin-perfection": {
+    "resource_id": "res-fresh-skin-perfection-01",
+    "sha256": "e80a6727c4c5ea84be7bf8ffdb94cd81b6a350bc1228ba4b570335d0f1b0ab05"
+  },
+  "prd-fresh-soap": {
+    "resource_id": "res-fresh-soap-01",
+    "sha256": "77fe6702b3b0c56293cae23cf89e49c0854700964d6bdb0d90f49c3ae0a362ea"
+  },
+  "prd-fresh-soap-liquid": {
+    "resource_id": "res-fresh-soap-liquid-01",
+    "sha256": "4db81dc73ed6427e16699ea5c7e5ae482b1adc836046b2cdc7b3ccf001988365"
+  },
+  "prd-fresh-stay-fresh": {
+    "resource_id": "res-fresh-stay-fresh-01",
+    "sha256": "fbd0b01e6785d262f5da4c2710fb79de8b20e3214290068cf61ba2daf22064a0"
+  },
+  "prd-fresh-sunscreen-face": {
+    "resource_id": "res-fresh-sunscreen-face-01",
+    "sha256": "b5729393a862dbedd6a3a447f7cb9fe1a514122516f3a7ab1454f87f8ff85292"
+  },
+  "prd-fresh-sunscreen-spf-25": {
+    "resource_id": "res-fresh-sunscreen-spf-25-01",
+    "sha256": "9c0de2e78aff647ffd14f9397b83d7c4e215689da15fe29ca7e6c90885ad7a0b"
+  },
+  "prd-fresh-tinted-balm-rosewood": {
+    "resource_id": "res-fresh-tinted-balm-rosewood-01",
+    "sha256": "003838b342d106272f2f054019e8d11c397237202ade6f33f8b85dc7fc22ee1f"
+  },
+  "prd-fresh-tinted-moisturiser": {
+    "resource_id": "res-fresh-tinted-moisturiser-01",
+    "sha256": "cf0ecad835132b09074ce4a7ff596bf050cd80b940400b70fd0911678f099658"
+  },
+  "prd-fresh-tinted-moisturiser-n1": {
+    "resource_id": "res-fresh-tinted-moisturiser-n1-01",
+    "sha256": "13c9b929f3e29381dc3d7b504362ca8201d5bf87d99d821b4add914813207b41"
+  },
+  "prd-fresh-tinted-moisturiser-n2": {
+    "resource_id": "res-fresh-tinted-moisturiser-n2-01",
+    "sha256": "ad0a23ce42ecad84e461fa0c9f0d5ebfb6ad1421ca7ade6dbe9895be690c1cef"
+  },
+  "prd-fresh-tinted-moisturiser-n3": {
+    "resource_id": "res-fresh-tinted-moisturiser-n3-01",
+    "sha256": "9353ba056d4b5c3636898678dc1bbd67423a0e95633eee753495e6cc1a511f7c"
+  },
+  "prd-fresh-tinted-moisturiser-n4": {
+    "resource_id": "res-fresh-tinted-moisturiser-n4-01",
+    "sha256": "c1b4f5c35ec5d44f9f8c0945d1a7d92db30ef619f954b6d874515751b0fa0132"
+  },
+  "prd-fresh-tinted-moisturiser-tan": {
+    "resource_id": "res-fresh-tinted-moisturiser-tan-01",
+    "sha256": "ff8cfafea3d322299a406f13e5e50925fee1af3912f1f6e47560da088b69d885"
+  },
+  "prd-fresh-toner-calm": {
+    "resource_id": "res-fresh-toner-calm-01",
+    "sha256": "ec005ed3a3c48504cb29286896245f084b26b10b17319a5b439c7f41a1dd7412"
+  },
+  "prd-fresh-toner-pure": {
+    "resource_id": "res-fresh-toner-pure-01",
+    "sha256": "837027f0c185eb14ccc6afeabe59fb21e29674b15956e140e3f9e1dd9f471286"
+  },
+  "prd-fresh-tooth-balm": {
+    "resource_id": "res-fresh-tooth-balm-01",
+    "sha256": "fc9d251b59414251f5b5e48a2acee7f8e4a35f1185480a74a24ef847581e2a65"
+  },
+  "prd-fresh-tooth-oil": {
+    "resource_id": "res-fresh-tooth-oil-01",
+    "sha256": "5070109618810a68bdbccee58ad378ce6ae52b57ddc9c4eff002a4b174a28ce0"
+  },
+  "prd-fresh-volume-shampoo": {
+    "resource_id": "res-fresh-volume-shampoo-01",
+    "sha256": "103bb025c332042f314265fb9b715bb37db89c533898f57285b127c6bddb0750"
+  },
+  "prd-glass-straws": {
+    "resource_id": "res-glass-straws-01",
+    "sha256": "769e6af0b2e0cc697cdc6df0c6a0e79d52aa8caeb64c97ca2b09d0e0290d9f6f"
+  },
+  "prd-happy-gut-duo": {
+    "resource_id": "res-happy-gut-duo-01",
+    "sha256": "bcc8db1463de42094a63a2efe5b30582191fbcaceebb1d09cbd2b1a514547989"
+  },
+  "prd-inner-beauty-duo": {
+    "resource_id": "res-inner-beauty-duo-01",
+    "sha256": "33ddf598b73f1ba6642ea3f948e0a8c404fd4b9bde7c1e91ebd48d97bf2356b3"
+  },
+  "prd-pack-antiox": {
+    "resource_id": "res-pack-antiox-01",
+    "sha256": "ff3bcab82929db26311762333e2d27070d6a2a23cad1b534f2694a2e9234e4e8"
+  },
+  "prd-pack-balancing": {
+    "resource_id": "res-pack-balancing-01",
+    "sha256": "89016a30eb82015a7735f5c44940c82c79497780129c710e2a5d8b1b36d6797b"
+  },
+  "prd-pack-cleansing": {
+    "resource_id": "res-pack-cleansing-01",
+    "sha256": "061fe2c1190803f076169d74ab00307bae41914ac0325a448eca63c0b71e1f72"
+  },
+  "prd-pack-shaker": {
+    "resource_id": "res-pack-shaker-01",
+    "sha256": "129a1e9b458cdf7f4714a9efce49738d2391f299d1922c61b64357a0177d2a10"
+  },
+  "prd-packs-abc": {
+    "resource_id": "res-packs-abc-01",
+    "sha256": "452a0290c39c8d2ea5325c71a949a8f6ca059c216e200892d8e65147981429d0"
+  },
+  "prd-ringana-beauty-bag": {
+    "resource_id": "res-ringana-beauty-bag-01",
+    "sha256": "75c420c61fb08ec7ef66e278392eab5887b0caa88e0d85d1d74fb6ded1259906"
+  },
+  "prd-ringana-candle-mandarine-tonka": {
+    "resource_id": "res-ringana-candle-mandarine-tonka-01",
+    "sha256": "35c1cdfe031052f18c6587aabb594a33ae850d33eca5499befac6f1e5434b643"
+  },
+  "prd-ringana-drink-cup": {
+    "resource_id": "res-ringana-drink-cup-01",
+    "sha256": "2d19b77a37749326b347721af7f7949f66af90ca82f6cef87d8382dce430e087"
+  },
+  "prd-ringana-drink-holder": {
+    "resource_id": "res-ringana-drink-holder-01",
+    "sha256": "b20052fb3434c077e67d88012b674d9b40d6b365b2ffe833c77b8de22e7a7f25"
+  },
+  "prd-ringana-dry-brush": {
+    "resource_id": "res-ringana-dry-brush-01",
+    "sha256": "0e05d0862c2009225b1e9edeea7a585e36420a3696bbbd8d95880bcf0d7021e4"
+  },
+  "prd-ringana-foundation-brush": {
+    "resource_id": "res-ringana-foundation-brush-01",
+    "sha256": "b03a53952ad116dba3dd57308c38351c8433e970ddb9f18659ad5d801a4d5e3e"
+  },
+  "prd-ringana-mask-brush": {
+    "resource_id": "res-ringana-mask-brush-01",
+    "sha256": "0249c63f1a6dfc3bc44b5b0bdadd307f5440d0e6dd450cb8a0ed2f92cd27e9ab"
+  },
+  "prd-ringana-move-your-way-duo": {
+    "resource_id": "res-ringana-move-your-way-duo-01",
+    "sha256": "b8d4e4b7438d46e4143688ecfc16a5b8a4321f936d583baeda98c0afbe9e0af8"
+  },
+  "prd-ringana-reusable-eye-patches": {
+    "resource_id": "res-ringana-reusable-eye-patches-01",
+    "sha256": "e59608ef54d8f589eaa90beb720907dbc97c2c8da53804021c0a5d41f8cdb9a9"
+  },
+  "prd-ringana-scalp-comb": {
+    "resource_id": "res-ringana-scalp-comb-01",
+    "sha256": "293ee6f839c1a386a0c5a571aba58e8a94557de73efe457686b8671b8143032f"
+  },
+  "prd-ringana-shaker-buddy": {
+    "resource_id": "res-ringana-shaker-buddy-01",
+    "sha256": "9922f2cd732063884b6e1aa971c45ba49c592e25f0d8dfd2e8e8f74d9a23488f"
+  },
+  "prd-ringana-shopper": {
+    "resource_id": "res-ringana-shopper-01",
+    "sha256": "8d4205775ba27338aa21c877b0d28b6344a46036c8080cb31a36286c55bdffce"
+  },
+  "prd-ringana-sport-bottle": {
+    "resource_id": "res-ringana-sport-bottle-01",
+    "sha256": "a08bacbe4d898a59f01249a74da5ebd168794cfa65c0051244ad07fe2fc47c83"
+  },
+  "prd-ringana-towel-large": {
+    "resource_id": "res-ringana-towel-large-01",
+    "sha256": "459eb0e93fd75bfd3a19dae390fd332ec37329fe64fff15248ac010f147f1d91"
+  },
+  "prd-ringana-towel-medium": {
+    "resource_id": "res-ringana-towel-medium-01",
+    "sha256": "4d5202dc4884c94af2a465b0d87fe965628744dd08e7b9dfd89609b4b5fe7b44"
+  },
+  "prd-ringanabty": {
+    "resource_id": "res-ringanabty-01",
+    "sha256": "93e409c01655adc7305f266608af899d38a605bd97b673ec6a86d6fc6f359b94"
+  },
+  "prd-ringanachi": {
+    "resource_id": "res-ringanachi-01",
+    "sha256": "9831a3d0c4fdd718e4795b3f550e1e91c228d667ffad917ef4e8e488772621c5"
+  },
+  "prd-ringanachi-bandana": {
+    "resource_id": "res-ringanachi-bandana-01",
+    "sha256": "f5ee62b7ef7e09570e190ed3b6bbb044e3788e4c72ccebf277ca9cd851c57b4e"
+  },
+  "prd-ringanachi-pumpkin-spice": {
+    "resource_id": "res-ringanachi-pumpkin-spice-01",
+    "sha256": "7f774ac5ed4ee979e24946423d4072d0bf6fc95f26f74c526939745171c891e3"
+  },
+  "prd-ringanadea": {
+    "resource_id": "res-ringanadea-01",
+    "sha256": "19983a81924082ff0aefb2e8134a839d557f55e5f167931f2032c873eb1906eb"
+  },
+  "prd-ringanaflx": {
+    "resource_id": "res-ringanaflx-01",
+    "sha256": "1495c23f58d1d5686be73320a34705367a2ce07423c5127b3ca1c7e9f60eb851"
+  },
+  "prd-ringanaisi": {
+    "resource_id": "res-ringanaisi-01",
+    "sha256": "b9baea558c6a483a980fc7d62d2f7e1a9f0bdcac01d57e268680dce42a5b9315"
+  },
+  "prd-set-for-men": {
+    "resource_id": "res-set-for-men-01",
+    "sha256": "3c5051279540346e033b9fa7bcb9f1bcd87d3c861e56f73fb0476d8cdda8951c"
+  },
+  "prd-set-for-men-alternative": {
+    "resource_id": "res-set-for-men-alternative-01",
+    "sha256": "aa27fae862313bbf00b069954eeb79c681aead6b7d9a38383ce9dca4fa2a306a"
+  },
+  "prd-shaker-ball": {
+    "resource_id": "res-shaker-ball-01",
+    "sha256": "cc296692dd7c453d702578061fdbc36ba6fb23efd86ec278b2bac98874cc4f03"
+  },
+  "prd-soap-lemon-elderberry": {
+    "resource_id": "res-soap-lemon-elderberry-01",
+    "sha256": "0dcd2c2a2f9f95308f21ba8f0a884b136a0e2375e7c71cfd3418a3ae4b38674e"
+  },
+  "prd-sport-endurance": {
+    "resource_id": "res-sport-endurance-01",
+    "sha256": "4fa872c63067593fd7e1c60edd408f5d43b10def7dae420cdeb72b249a37b2e6"
+  },
+  "prd-sport-protein": {
+    "resource_id": "res-sport-protein-01",
+    "sha256": "7ac519dc4bde1e69723a1d0bbd259f97d75163593a10e86f92070c7c6e70f405"
+  },
+  "prd-sport-push": {
+    "resource_id": "res-sport-push-01",
+    "sha256": "0475bdeaf84764ab6c8e7b1865593989d125ea9667c01ebbaebcdb0528aa7f7c"
+  },
+  "prd-sunglasses": {
+    "resource_id": "res-sunglasses-01",
+    "sha256": "0011f9844b73a422c5b2a096bab39ed0d38c4c353bc75c292f5c7c6da245e6b8"
+  }
+}

@@ -53,7 +53,8 @@ she needs for the next target level and how many points she would need for a tar
 - `src/domain/commission/`: pure rules, no I/O, no React, no i18n. Plans as data.
 - One page, four tabs synced with the URL hash (D-019, D-027): `src/features/current/`,
   `src/features/plan/`, `src/features/target/`, `src/features/orders/` (order simulator; data in
-  `src/domain/orders/`, Spain only). Shared real data in `src/state/`
+  `src/domain/orders/`, Spain only; products, prices, points and photos generated from
+  `ringana-knowledge-base` with `npm run sync:kb`, never edited by hand, D-036). Shared real data in `src/state/`
   (`usePartnerData()`); scenarios are separate and never modify it. Shared form components in
   `src/components/`. Design: `docs/architecture/three-tabs-design.md`.
 - `src/i18n/`: app-specific texts (shared setup in `tcg-ui`).

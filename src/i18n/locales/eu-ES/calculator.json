@@ -239,7 +239,7 @@
     "prospectingLate_other": "Zure planak oraindik sartu ez diren {{count}} bazkide ditu, baina ez dira garaiz iristen: {{month}} hilabetean kontatzeko {{joinMonth}} hilabetean sartu beharko zuten. Aukeratu geroagoko hilabete bat edo kendu plangintzatik."
   },
   "orders": {
-    "intro": "Simulatu komisio bat adibide-eskaerekin (Espainiako puntu-taula, {{date}}). Adibide fiktizio bat da, nola funtzionatzen duen erakusteko, ez diru-sarreren promesa bat.",
+    "intro": "Simulatu komisio bat adibide-eskaerekin (Espainiako dendako prezioak eta puntuak, {{date}}). Adibide fiktizio bat da, nola funtzionatzen duen erakusteko, ez diru-sarreren promesa bat.",
     "mode": {
       "label": "Zer simulatu nahi duzu",
       "prospect": "Etorkizuneko bazkidea (lehen hilabetea)",
@@ -277,7 +277,9 @@
       "caps": "CAPS eta BEYOND",
       "drinks": "Edariak",
       "sport": "SPORT",
-      "complete": "RINGANA COMPLETE"
+      "complete": "RINGANA COMPLETE",
+      "samples": "Laginak",
+      "accessories": "Osagarriak"
     },
     "partners": {
       "legend": "Zuzeneko bazkide aktiboak",
@@ -388,7 +390,7 @@
       "ftMinLevel": "Gutxieneko helburua",
       "ftSummary_one": "1. hilabetea ({{month}}): {{level}}. helburua, bazkide aktibo {{count}}ekin → {{amount}}",
       "ftSummary_other": "1. hilabetea ({{month}}): {{level}}. helburua, {{count}} bazkide aktiborekin → {{amount}}",
-      "source": "Espainiako puntu-taula ({{date}}) · 1 puntu = {{value}}",
+      "source": "Espainiako dendako prezioak eta puntuak ({{date}}) · 1 puntu = {{value}}",
       "disclaimer": "Adibide fiktizio eta estimatua, ez da diru-sarreren promesa: likidazio ofiziala RINGANArena da. TCG taldearen tresna ez-ofiziala.",
       "scenarioTitle": "Simulatutako egoera",
       "scenarioStart": "Alta {{starter}}-ekin",
