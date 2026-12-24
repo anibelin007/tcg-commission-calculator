@@ -418,7 +418,8 @@
       "planResult": "Statement of month {{count}} ({{label}}) would bring: estimated commission {{commission}} + Fast Track bonus {{bonus}} = {{amount}}",
       "planTotal": "Over the {{count}} months of the plan: {{amount}} in total (estimated commissions and Fast Track bonuses)",
       "planDuplicate": "Every new partner can follow this same plan: reach level 3 ({{points}} points), register one partner a month and aim for her own Fast Track. A very good start for the whole team.",
-      "planTotalRow": "Plan total ({{count}} months)"
+      "planTotalRow": "Plan total ({{count}} months)",
+      "page": "Page {{page}}"
     },
     "quickAdd": "Quick add",
     "quickAddItem": "Add {{name}}",

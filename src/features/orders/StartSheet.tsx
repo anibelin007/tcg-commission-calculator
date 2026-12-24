@@ -4,6 +4,7 @@ import { BUSINESS_BOOSTER_EXTRAS, FAST_TRACK_TABLE_EUR, STARTER_SET_CONTENTS, ST
 import { formatAmount, formatPoints } from '../../shared/format'
 import type { SheetContact } from '../../state/sheet-contact'
 import { SheetFooter } from './SheetFooter'
+import { calloutCream, calloutGreen, calloutTitle, cell, head, headHighlight, sectionTitle, stepBadge, table } from './sheet-style'
 import { productImage } from './product-images'
 import { ProductThumb } from './ProductThumb'
 import { SheetHeader } from './SheetHeader'
@@ -24,9 +25,6 @@ interface StartSheetProps {
   today: Date
 }
 
-const sectionTitle = 'mb-1.5 text-[12pt] font-semibold uppercase tracking-wide text-tcg-heading'
-const head = 'border border-tcg-border bg-tcg-surface-strong px-2 py-1 text-center text-[8pt] font-semibold uppercase text-tcg-heading'
-const cell = 'border border-tcg-border px-2 py-1'
 /** Example of the boost: level 4 with 2 partners in each of the first 4 statements (PO, 2026-12-17). */
 const EXAMPLE_MONTHS = 4
 const EXAMPLE_ROW = FAST_TRACK_TABLE_EUR.find((row) => row.level === EXAMPLE_MONTHS)!
@@ -75,16 +73,16 @@ export function StartSheet(props: StartSheetProps) {
 
       <section className="grid break-inside-avoid grid-cols-2 gap-4">
         {STARTER_SETS.map((set) => (
-          <div key={set.id} className={`flex flex-col gap-1 rounded px-4 py-2 ${chosen(set.id) ? 'border-2 border-tcg-accent bg-tcg-accent/10' : 'border border-tcg-border'}`}>
+          <div key={set.id} className={`flex flex-col gap-1 rounded-lg px-4 py-2 ${chosen(set.id) ? 'bg-tcg-primary text-white' : 'border border-tcg-border'}`}>
             <div className="flex items-start justify-between gap-2">
-              <h2 className="text-[12pt] leading-tight">{t(`orders.modality.${set.id}`)}</h2>
-              <span className="text-[14pt] font-semibold text-tcg-primary tabular-nums">{money(set.price)}</span>
+              <h2 className={`text-[12pt] leading-tight ${chosen(set.id) ? 'text-white' : ''}`}>{t(`orders.modality.${set.id}`)}</h2>
+              <span className={`text-[14pt] font-semibold tabular-nums ${chosen(set.id) ? 'text-white' : 'text-tcg-primary'}`}>{money(set.price)}</span>
             </div>
-            {chosen(set.id) && <p className="self-start rounded bg-tcg-accent px-2 text-[8pt] font-semibold uppercase text-tcg-heading">{t('orders.start.chosen')}</p>}
-            <p className="text-[8pt] font-semibold uppercase tracking-wide">{t('orders.start.includes')}</p>
+            {chosen(set.id) && <p className="self-start rounded bg-tcg-accent px-2 text-[8pt] font-semibold text-tcg-heading">{t('orders.start.chosen')}</p>}
+            <p className="text-[8pt] font-semibold">{t('orders.start.includes')}</p>
             <ul className="flex list-disc flex-col pl-4">
               {STARTER_SET_CONTENTS[set.id].map((item) => (
-                <li key={item} className={BUSINESS_BOOSTER_EXTRAS.includes(item) ? 'font-semibold text-tcg-heading' : undefined}>
+                <li key={item} className={BUSINESS_BOOSTER_EXTRAS.includes(item) ? `font-semibold ${chosen(set.id) ? 'text-white' : 'text-tcg-heading'}` : undefined}>
                   {t(`orders.start.items.${item}`)}
                 </li>
               ))}
@@ -94,8 +92,8 @@ export function StartSheet(props: StartSheetProps) {
       </section>
 
       {props.promoGifts.length > 0 && (
-        <section className="flex break-inside-avoid flex-wrap items-center gap-x-4 gap-y-1 rounded border-2 border-tcg-accent px-4 py-1.5">
-          <h2 className="text-[9pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('orders.start.promoTitle')}</h2>
+        <section className={`flex break-inside-avoid flex-wrap items-center gap-x-4 gap-y-1 ${calloutCream} py-1.5`}>
+          <h2 className="text-[9pt] font-semibold text-tcg-heading">{t('orders.start.promoTitle')}</h2>
           {props.promoGifts.map((product, index) => (
             <span key={`${product.id}-${index}`} className="flex items-center gap-1.5">
               <ProductThumb src={productImage(product.id)} name={product.name} className={manyGifts ? 'size-6' : 'size-8'} />
@@ -110,11 +108,12 @@ export function StartSheet(props: StartSheetProps) {
         <h2 className={sectionTitle}>{t('orders.start.timelineTitle')}</h2>
         <ol className="grid grid-cols-4 gap-2">
           {timeline.map(([label, value], index) => (
-            <li key={label} className="flex flex-col gap-0.5 border-t-4 border-tcg-primary pt-1.5">
-              <span className="text-[8pt] font-semibold uppercase text-tcg-primary">
-                {index + 1} · {label}
+            <li key={label} className="flex items-start gap-1.5">
+              <span className={stepBadge}>{index + 1}</span>
+              <span className="flex flex-col">
+                <span className="text-[8pt] font-semibold text-tcg-primary">{label}</span>
+                <span className="font-semibold text-tcg-heading">{value}</span>
               </span>
-              <span className="font-semibold text-tcg-heading">{value}</span>
             </li>
           ))}
         </ol>
@@ -123,14 +122,14 @@ export function StartSheet(props: StartSheetProps) {
       <section className="break-inside-avoid">
         <h2 className={sectionTitle}>{t('orders.start.compareTitle')}</h2>
         <p className="mb-1.5">{t('orders.start.compareIntro')}</p>
-        <table className="w-full table-fixed border-collapse tabular-nums">
+        <table className={`${table} table-fixed`}>
           <thead>
             <tr>
               <th scope="col" className={`${head} w-[40%] text-left`} />
               {outcomes.map((o) => (
-                <th key={o.starter} scope="col" className={`${head} ${chosen(o.starter) ? 'bg-tcg-accent' : ''}`}>
+                <th key={o.starter} scope="col" className={chosen(o.starter) ? headHighlight : head}>
                   {t(`orders.modality.${o.starter}`)}
-                  {chosen(o.starter) && <span className="block font-normal normal-case">{t('orders.start.chosen')}</span>}
+                  {chosen(o.starter) && <span className="block font-normal">{t('orders.start.chosen')}</span>}
                 </th>
               ))}
             </tr>
@@ -157,8 +156,8 @@ export function StartSheet(props: StartSheetProps) {
         </p>
       </section>
 
-      <section className="flex break-inside-avoid flex-col gap-1.5 rounded border-l-4 border-tcg-accent bg-tcg-surface px-4 py-3">
-        <h2 className="text-[12pt] font-semibold uppercase tracking-wide text-tcg-heading">{t('orders.start.boostTitle')}</h2>
+      <section className={`flex break-inside-avoid flex-col gap-1.5 ${calloutGreen} py-3`}>
+        <h2 className="text-[12pt] font-semibold text-tcg-heading">{t('orders.start.boostTitle')}</h2>
         <p>{t('orders.start.boostText', { max: money(FAST_TRACK_TABLE_EUR.at(-1)!.amount) })}</p>
         <p className="font-semibold text-tcg-heading">
           {t('orders.start.boostExample', {
@@ -172,12 +171,12 @@ export function StartSheet(props: StartSheetProps) {
         <p className="text-[8pt]">{t('orders.start.boostNote')}</p>
       </section>
 
-      <section className="break-inside-avoid rounded border border-tcg-border px-4 py-2 text-[8.5pt]">
-        <h2 className="text-[9pt] font-semibold uppercase tracking-wide text-tcg-heading">{t('orders.start.roiTitle')}</h2>
+      <section className={`break-inside-avoid ${calloutCream} text-[8.5pt]`}>
+        <h2 className={calloutTitle}>{t('orders.start.roiTitle')}</h2>
         <p>{t('orders.start.roiText')}</p>
       </section>
 
-      <SheetFooter factor={money(props.market.pointsFactor)} />
+      <SheetFooter factor={money(props.market.pointsFactor)} title={t('orders.start.title')} prospectName={props.prospectName} page={1} />
     </article>
   )
 }

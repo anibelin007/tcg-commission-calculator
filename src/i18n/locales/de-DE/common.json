@@ -4,7 +4,8 @@
     "unofficial": "Inoffizielles Tool des TCG-Teams. Die Ergebnisse sind Schätzungen: Maßgeblich ist die offizielle Abrechnung von RINGANA."
   },
   "brand": {
-    "logoAlt": "Logo von The Crazy Greens"
+    "logoAlt": "Logo von The Crazy Greens",
+    "name": "The Crazy Greens"
   },
   "languageSelector": {
     "label": "Sprache"

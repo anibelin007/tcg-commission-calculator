@@ -418,7 +418,8 @@
       "planResult": "A la {{count}}a liquidació ({{label}}) s’aconseguiria: comissió estimada {{commission}} + bo Fast Track {{bonus}} = {{amount}}",
       "planTotal": "En els {{count}} mesos del pla: {{amount}} en total (comissions estimades i bons Fast Track)",
       "planDuplicate": "Cada sòcia nova pot seguir aquest mateix pla: arribar a la meta 3 ({{points}} punts), donar d'alta una sòcia al mes i optar al seu propi Fast Track. Un molt bon començament per a tot l'equip.",
-      "planTotalRow": "Total del pla ({{count}} mesos)"
+      "planTotalRow": "Total del pla ({{count}} mesos)",
+      "page": "Pàgina {{page}}"
     },
     "quickAdd": "Afegeix ràpidament",
     "quickAddItem": "Afegeix {{name}}",

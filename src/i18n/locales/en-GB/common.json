@@ -4,7 +4,8 @@
     "unofficial": "Unofficial tool of the TCG team. Results are estimates: the official settlement is RINGANA's."
   },
   "brand": {
-    "logoAlt": "The Crazy Greens logo"
+    "logoAlt": "The Crazy Greens logo",
+    "name": "The Crazy Greens"
   },
   "languageSelector": {
     "label": "Language"

@@ -8,6 +8,9 @@ import { founderImage } from './product-images'
 import { ProductThumb } from './ProductThumb'
 import { SheetFooter } from './SheetFooter'
 import { SheetHeader } from './SheetHeader'
+import { calloutGreen, head, table } from './sheet-style'
+
+const cell = 'border-t border-tcg-border px-2 py-1.5'
 
 interface FounderOptionsSheetProps {
   options: readonly FounderOption[]
@@ -21,7 +24,6 @@ interface FounderOptionsSheetProps {
   today: Date
 }
 
-const cell = 'border border-tcg-border px-2 py-1.5'
 
 /** Printable sheet «Compara las opciones de inicio»: every Founder Bonus Set on its own, with photos where available (D-028, D-029). */
 export function FounderOptionsSheet({ options, market, starter, selectedId, registration, prospectName, contact, today }: FounderOptionsSheetProps) {
@@ -34,20 +36,20 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
   return (
     <article className="flex flex-col gap-3 text-[9.5pt] leading-snug">
       <SheetHeader title={t('orders.sheet.foundersTitle')} prospectName={prospectName} registration={registration} contact={contact} today={today} />
-      <div className="flex break-inside-avoid items-center gap-4 rounded border border-tcg-primary bg-tcg-surface px-3 py-2">
+      <div className={`flex break-inside-avoid items-center gap-4 ${calloutGreen}`}>
         <strong className="shrink-0 text-[13pt] text-tcg-primary">{t('orders.sheet.foundersSaving')}</strong>
-        <div className="border-l border-tcg-border pl-4">
+        <div className="border-l border-tcg-primary/30 pl-4">
           <p>{t('orders.sheet.foundersDiscount')}</p>
           {market.country === 'ES' && <p className="font-semibold text-tcg-heading">{t('orders.sheet.foundersGift', { value: giftValue })}</p>}
         </div>
         {market.country === 'ES' && <img src={freshDateSet} alt="FRESH Date Set ES" className="size-24 shrink-0 object-contain" />}
       </div>
       <p>{t('orders.sheet.foundersIntro', { starter: starter.name, price: money(starter.price) })}</p>
-      <table className="w-full border-collapse text-left tabular-nums">
+      <table className={`${table} text-left`}>
         <thead>
-          <tr className="bg-tcg-surface-strong text-tcg-heading">
+          <tr>
             {columns.map((column) => (
-              <th key={column} scope="col" className={`border border-tcg-border px-2 py-1.5 align-bottom text-[8pt] uppercase ${column === 'set' ? '' : 'text-right'}`}>
+              <th key={column} scope="col" className={`${head} align-bottom ${column === 'set' ? 'text-left' : 'text-right'}`}>
                 {t(`orders.sheet.column.${column}`)}
               </th>
             ))}
@@ -76,7 +78,7 @@ export function FounderOptionsSheet({ options, market, starter, selectedId, regi
         <li>{t('orders.sheet.foundersFormula', { starter: starter.name })}</li>
         <li>{t('orders.sheet.foundersMore')}</li>
       </ul>
-      <SheetFooter factor={money(market.pointsFactor)} />
+      <SheetFooter factor={money(market.pointsFactor)} title={t('orders.sheet.foundersTitle')} prospectName={prospectName} page={1} />
     </article>
   )
 }

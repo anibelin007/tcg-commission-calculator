@@ -184,4 +184,12 @@ describe('compact simulation sheet for long scenarios', () => {
     expect(html).toContain('grid-cols-3')
     expect(html).toContain('text-[13pt]')
   })
+
+  it('names the brand, the document and the page in the footer (D-038)', async () => {
+    const html = await sheet(orders, 'Empresa Ejemplo')
+    expect(html).toContain('The Crazy Greens · Calculadora de comisiones')
+    expect(html).toContain('The Crazy Greens · Simulación para Empresa Ejemplo · Precios y puntos de la tienda de España')
+    expect(html).toContain('Página 2')
+    expect(html).not.toContain('uppercase tracking-wide text-tcg-heading')
+  })
 })

@@ -4,7 +4,8 @@
     "unofficial": "Eina no oficial de l'equip TCG. Els resultats són estimacions: la liquidació oficial és la de RINGANA."
   },
   "brand": {
-    "logoAlt": "Logotip de The Crazy Greens"
+    "logoAlt": "Logotip de The Crazy Greens",
+    "name": "The Crazy Greens"
   },
   "languageSelector": {
     "label": "Idioma"

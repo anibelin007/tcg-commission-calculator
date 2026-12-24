@@ -21,6 +21,7 @@ import { planStep } from './plan-text'
 import { ProductThumb } from './ProductThumb'
 import { scenarioParts } from './scenario'
 import { SheetFooter } from './SheetFooter'
+import { calloutCream, calloutGreen, cell, head, headHighlight, rowHead, sectionTitle, table } from './sheet-style'
 import { SheetHeader } from './SheetHeader'
 import { TeamDiagram } from './TeamDiagram'
 
@@ -47,12 +48,7 @@ interface SimulationSheetProps {
   today: Date
 }
 
-const sectionTitle = 'mb-1.5 text-[12pt] font-semibold uppercase tracking-wide text-tcg-heading'
-const headBase = 'border border-tcg-border px-2 py-1 text-center text-[8pt] font-semibold uppercase text-tcg-heading'
-const head = `${headBase} bg-tcg-surface-strong`
-const cell = 'border border-tcg-border px-2 py-1'
-const rowHead = `${cell} text-left font-semibold text-tcg-heading`
-const tight = 'border border-tcg-border px-2 text-[8pt] leading-tight'
+const tight = 'border-t border-tcg-border px-2 text-[8pt] leading-tight'
 const MONTHS = Array.from({ length: FAST_TRACK_MONTHS }, (_, index) => index + 1)
 
 /**
@@ -99,15 +95,15 @@ export function SimulationSheet(props: SimulationSheetProps) {
     <article className="flex flex-col gap-3 text-[9pt] leading-snug">
       <SheetHeader title={t('orders.sheet.title')} prospectName={props.prospectName} registration={props.registration} contact={props.contact} today={props.today} />
 
-      <section className="break-inside-avoid rounded border-l-4 border-tcg-primary bg-tcg-surface px-4 py-1.5">
-        <h2 className="text-[8pt] font-semibold uppercase tracking-wide text-tcg-primary">{t('orders.sheet.scenarioTitle')}</h2>
+      <section className={`break-inside-avoid ${calloutGreen} py-1.5`}>
+        <h2 className="text-[8pt] font-semibold text-tcg-primary">{t('orders.sheet.scenarioTitle')}</h2>
         <p className="text-[10.5pt] font-semibold text-tcg-heading">{scenario.join(' · ')}</p>
         <p className="text-[8pt]">{t('orders.sheet.firstMonthHelp', { payDate: props.dates.payDate })}</p>
       </section>
 
       <section className="break-inside-avoid">
         <h2 className={sectionTitle}>{t('orders.sheet.firstMonth', { statement: props.dates.statement })}</h2>
-        <table className="w-full table-fixed border-collapse tabular-nums">
+        <table className={`${table} table-fixed`}>
           <thead>
             <tr>
               <th scope="col" className={`${head} ${dense ? 'w-[19%]' : 'w-[27%]'}`}>{t('orders.sheet.own')}</th>
@@ -167,7 +163,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
       <div className={hasTeam ? 'grid grid-cols-[1.2fr_1fr] items-start gap-6' : ''}>
         <section className="break-inside-avoid">
           <h2 className={sectionTitle}>{t('orders.sheet.commissionsTitle')}</h2>
-          <table className="w-full border-collapse tabular-nums">
+          <table className={table}>
             <tbody>
               <tr>
                 <th scope="row" className={rowHead}>{t('orders.sheet.ownRow', { points: points(result.ownVolume), rate: formatRate(locale, result.ownRate) })}</th>
@@ -221,7 +217,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
           {plan ? (
             <>
               <h3 className="mb-1 text-[10pt] font-semibold text-tcg-heading">{t('orders.sheet.planTitle')}</h3>
-              <table className="w-full border-collapse tabular-nums">
+              <table className={table}>
                 <thead>
                   <tr>
                     <th scope="col" className={`${head} w-[12%]`}>{t('orders.sheet.ftMonth')}</th>
@@ -267,14 +263,14 @@ export function SimulationSheet(props: SimulationSheetProps) {
               </p>
             </>
           ) : (
-            <table className="w-full table-fixed border-collapse text-center tabular-nums">
+            <table className={`${table} table-fixed text-center`}>
               <thead>
                 <tr>
                   <th scope="row" className={`${head} w-[24%] text-left`}>{t('orders.sheet.ftMonth')}</th>
                   {MONTHS.map((month, index) => (
-                    <th key={month} scope="col" className={`${headBase} ${month === fastTrack.month ? 'bg-tcg-accent' : 'bg-tcg-surface-strong'}`}>
+                    <th key={month} scope="col" className={month === fastTrack.month ? headHighlight : head}>
                       <span className="block text-[10pt]">{month}</span>
-                      <span className="block font-normal normal-case">{props.fastTrackMonths[index]}</span>
+                      <span className="block font-normal">{props.fastTrackMonths[index]}</span>
                     </th>
                   ))}
                 </tr>
@@ -297,7 +293,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
           )}
 
           <div className="mt-2 grid grid-cols-[1fr_1fr] items-start gap-6">
-            <table className="w-full border-collapse text-center tabular-nums">
+            <table className={`${table} text-center`}>
               <thead>
                 <tr>
                   <th scope="col" className={head}>{t('orders.sheet.ftLevel')}</th>
@@ -315,7 +311,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
                 ))}
               </tbody>
             </table>
-            <div className="flex flex-col gap-2 rounded border-2 border-tcg-accent px-4 py-3">
+            <div className={`flex flex-col gap-2 ${calloutCream} py-3`}>
               {plan && planLast ? (
                 <>
                   <p className="font-semibold text-tcg-heading">
@@ -351,7 +347,7 @@ export function SimulationSheet(props: SimulationSheetProps) {
         </section>
       )}
 
-      <SheetFooter factor={money(factor)} />
+      <SheetFooter factor={money(factor)} title={t('orders.sheet.title')} prospectName={props.prospectName} page={2} />
     </article>
   )
 }
