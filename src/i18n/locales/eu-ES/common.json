@@ -4,7 +4,8 @@
     "unofficial": "TCG taldearen tresna ez-ofiziala. Emaitzak estimazioak dira: likidazio ofiziala RINGANArena da."
   },
   "brand": {
-    "logoAlt": "The Crazy Greens logotipoa"
+    "logoAlt": "The Crazy Greens logotipoa",
+    "name": "The Crazy Greens"
   },
   "languageSelector": {
     "label": "Hizkuntza"

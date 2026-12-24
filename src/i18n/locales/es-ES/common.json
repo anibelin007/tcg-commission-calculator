@@ -4,7 +4,8 @@
     "unofficial": "Herramienta no oficial del equipo TCG. Los resultados son estimaciones: la liquidación oficial es la de RINGANA."
   },
   "brand": {
-    "logoAlt": "Logotipo The Crazy Greens"
+    "logoAlt": "Logotipo The Crazy Greens",
+    "name": "The Crazy Greens"
   },
   "languageSelector": {
     "label": "Idioma"
